@@ -1,0 +1,8 @@
+# Deny direct access to SQL files
+<Files "*.sql">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# Prevent directory browsing
+Options -Indexes

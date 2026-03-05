@@ -1,0 +1,193 @@
+/* Dark Theme Support */
+.dark-theme {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #f1f5f9;
+}
+
+.dark-theme .settings-card {
+    background: #1e293b;
+    border-color: #334155;
+    color: #cbd5e1;
+}
+
+.dark-theme .settings-card h2,
+.dark-theme .settings-card .card-header h2 {
+    color: #f8fafc;
+}
+
+.dark-theme .settings-header h1 {
+    color: #f8fafc;
+}
+
+.dark-theme .settings-header p {
+    color: #94a3b8;
+}
+
+.dark-theme .form-control {
+    background: #334155;
+    border-color: #475569;
+    color: #f1f5f9;
+}
+
+.dark-theme .form-control:focus {
+    background: #475569;
+    border-color: #22c55e;
+}
+
+.dark-theme .toggle-label span {
+    color: #e2e8f0;
+}
+
+.dark-theme .toggle-label small {
+    color: #94a3b8;
+}
+
+.dark-theme .btn-secondary {
+    background: #334155;
+    color: #cbd5e1;
+    border-color: #475569;
+}
+
+.dark-theme .btn-secondary:hover {
+    background: #475569;
+    color: #f1f5f9;
+}
+
+/* System theme detection */
+@media (prefers-color-scheme: dark) {
+    body:not(.light-theme) {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    }
+    
+    body:not(.light-theme) .settings-card {
+        background: #1e293b;
+        border-color: #334155;
+    }
+}
+/* Dark Theme Support */
+[data-theme="dark"] {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-card: #1e293b;
+    --border-color: #334155;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+}
+
+[data-theme="dark"] .main-content {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #f1f5f9;
+}
+
+[data-theme="dark"] .settings-card {
+    background: #1e293b;
+    border-color: #334155;
+    color: #cbd5e1;
+}
+
+[data-theme="dark"] .settings-header h1 {
+    color: #f8fafc;
+}
+
+[data-theme="dark"] .settings-header p {
+    color: #94a3b8;
+}
+
+[data-theme="dark"] .form-control {
+    background: #334155;
+    border-color: #475569;
+    color: #f1f5f9;
+}
+
+[data-theme="dark"] .form-control:focus {
+    background: #475569;
+    border-color: #22c55e;
+}
+
+[data-theme="dark"] .toggle-label span {
+    color: #e2e8f0;
+}
+
+[data-theme="dark"] .toggle-label small {
+    color: #94a3b8;
+}
+
+[data-theme="dark"] .btn-secondary {
+    background: #334155;
+    color: #cbd5e1;
+    border-color: #475569;
+}
+
+[data-theme="dark"] .btn-secondary:hover {
+    background: #475569;
+    color: #f1f5f9;
+}
+
+/* System theme detection */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --bg-primary: #0f172a;
+        --bg-secondary: #1e293b;
+    }
+}
+/* Dark Theme Support for Whole App */
+:root[data-theme="dark"] {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --border-color: #334155;
+}
+
+/* Apply dark theme to main content area */
+:root[data-theme="dark"] .main-content {
+    background: var(--bg-primary) !important;
+    color: var(--text-primary);
+}
+
+/* Apply dark theme to all cards in the app */
+:root[data-theme="dark"] .profile-container,
+:root[data-theme="dark"] .dashboard-container,
+:root[data-theme="dark"] .ojtentries-container,
+:root[data-theme="dark"] .reports-container,
+:root[data-theme="dark"] .progress-container,
+:root[data-theme="dark"] .calendar-container {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+/* Dark theme for cards */
+:root[data-theme="dark"] .profile-card,
+:root[data-theme="dark"] .dashboard-card,
+:root[data-theme="dark"] .ojt-entry-card,
+:root[data-theme="dark"] .report-card,
+:root[data-theme="dark"] .progress-card {
+    background: var(--bg-secondary);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+/* Dark theme for form elements */
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] select {
+    background: var(--bg-secondary);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+/* Dark theme for buttons */
+:root[data-theme="dark"] .btn-secondary {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+/* System preference for dark mode */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --bg-primary: #0f172a;
+        --bg-secondary: #1e293b;
+    }
+}

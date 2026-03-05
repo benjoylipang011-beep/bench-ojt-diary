@@ -1,0 +1,1460 @@
+[01-Feb-2026 11:34:52 Asia/Manila] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'deleted_at' in 'where clause' in C:\xampp\htdocs\bench_ojt_journey\test_dashboard.php:43
+Stack trace:
+#0 C:\xampp\htdocs\bench_ojt_journey\test_dashboard.php(43): mysqli->query('SELECT COUNT(*)...')
+#1 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\test_dashboard.php on line 43
+[01-Feb-2026 11:34:59 Asia/Manila] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'deleted_at' in 'where clause' in C:\xampp\htdocs\bench_ojt_journey\test_dashboard.php:43
+Stack trace:
+#0 C:\xampp\htdocs\bench_ojt_journey\test_dashboard.php(43): mysqli->query('SELECT COUNT(*)...')
+#1 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\test_dashboard.php on line 43
+[01-Feb-2026 11:40:00 Asia/Manila] PHP Warning:  Undefined property: mysqli_result::$num_fields in C:\xampp\htdocs\bench_ojt_journey\debug_ojt_entries.php on line 33
+[01-Feb-2026 11:40:00 Asia/Manila] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'total_hours' in 'field list' in C:\xampp\htdocs\bench_ojt_journey\debug_ojt_entries.php:75
+Stack trace:
+#0 C:\xampp\htdocs\bench_ojt_journey\debug_ojt_entries.php(75): mysqli->query('SELECT COALESCE...')
+#1 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\debug_ojt_entries.php on line 75
+[01-Feb-2026 11:52:37 Asia/Manila] ==== PROFILE PICTURE UPLOAD ATTEMPT ====
+[01-Feb-2026 11:52:37 Asia/Manila] File error code: 0
+[01-Feb-2026 11:52:37 Asia/Manila] File type: image/jpeg
+[01-Feb-2026 11:52:37 Asia/Manila] File size: 144675
+[01-Feb-2026 11:52:37 Asia/Manila] File name: WIN_20231217_13_19_26_Pro.jpg
+[01-Feb-2026 11:52:37 Asia/Manila] Temp file: C:\xampp\tmp\phpB224.tmp
+[01-Feb-2026 11:52:37 Asia/Manila] Temp file exists: YES
+[01-Feb-2026 11:52:37 Asia/Manila] Upload dir writable: YES
+[01-Feb-2026 11:52:37 Asia/Manila] Target file path: ../uploads/profile_pictures/profile_5_1769917957.jpg
+[01-Feb-2026 11:52:37 Asia/Manila] File successfully moved to: ../uploads/profile_pictures/profile_5_1769917957.jpg
+[01-Feb-2026 11:52:37 Asia/Manila] File exists at location: YES
+[01-Feb-2026 11:52:37 Asia/Manila] Web path: uploads/profile_pictures/profile_5_1769917957.jpg
+[01-Feb-2026 11:52:37 Asia/Manila] Database updated successfully
+[01-Feb-2026 11:52:37 Asia/Manila] User data refreshed. Profile picture: uploads/profile_pictures/profile_5_1769917957.jpg
+[01-Feb-2026 11:52:37 Asia/Manila] SUCCESS: Profile picture updated
+[01-Feb-2026 11:57:53 Asia/Manila] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in C:\xampp\htdocs\bench_ojt_journey\user\progress.php on line 501
+[01-Feb-2026 11:57:57 Asia/Manila] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in C:\xampp\htdocs\bench_ojt_journey\user\progress.php on line 501
+[01-Feb-2026 12:24:08 Asia/Manila] PHP Warning:  Trying to access array offset on value of type bool in C:\xampp\htdocs\bench_ojt_journey\user\progress.php on line 29
+[01-Feb-2026 12:24:08 Asia/Manila] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in C:\xampp\htdocs\bench_ojt_journey\user\progress.php on line 501
+[01-Feb-2026 12:25:45 Asia/Manila] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in C:\xampp\htdocs\bench_ojt_journey\user\progress.php on line 501
+[01-Feb-2026 13:39:40 Asia/Manila] PDO Connection Error: SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it
+[01-Feb-2026 14:02:29 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function getUnreadNotificationCount() in C:\xampp\htdocs\bench_ojt_journey\includes\sidebar.php:24
+Stack trace:
+#0 C:\xampp\htdocs\bench_ojt_journey\user\dashboard.php(132): include()
+#1 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\includes\sidebar.php on line 24
+[01-Feb-2026 14:02:43 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function getUnreadNotificationCount() in C:\xampp\htdocs\bench_ojt_journey\includes\sidebar.php:24
+Stack trace:
+#0 C:\xampp\htdocs\bench_ojt_journey\user\dashboard.php(132): include()
+#1 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\includes\sidebar.php on line 24
+[01-Feb-2026 14:03:14 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function getUnreadNotificationCount() in C:\xampp\htdocs\bench_ojt_journey\includes\sidebar.php:24
+Stack trace:
+#0 C:\xampp\htdocs\bench_ojt_journey\user\dashboard.php(132): include()
+#1 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\includes\sidebar.php on line 24
+[01-Feb-2026 14:29:22 Asia/Manila] ==== PROFILE PICTURE UPLOAD ATTEMPT ====
+[01-Feb-2026 14:29:22 Asia/Manila] File error code: 0
+[01-Feb-2026 14:29:22 Asia/Manila] File type: image/png
+[01-Feb-2026 14:29:22 Asia/Manila] File size: 70589
+[01-Feb-2026 14:29:22 Asia/Manila] File name: Screenshot 2026-01-31 150121.png
+[01-Feb-2026 14:29:22 Asia/Manila] Temp file: C:\xampp\tmp\php73A0.tmp
+[01-Feb-2026 14:29:22 Asia/Manila] Temp file exists: YES
+[01-Feb-2026 14:29:22 Asia/Manila] Upload dir writable: YES
+[01-Feb-2026 14:29:22 Asia/Manila] Target file path: ../uploads/profile_pictures/profile_5_1769927362.png
+[01-Feb-2026 14:29:22 Asia/Manila] File successfully moved to: ../uploads/profile_pictures/profile_5_1769927362.png
+[01-Feb-2026 14:29:22 Asia/Manila] File exists at location: YES
+[01-Feb-2026 14:29:22 Asia/Manila] Web path: uploads/profile_pictures/profile_5_1769927362.png
+[01-Feb-2026 14:29:22 Asia/Manila] Database updated successfully
+[01-Feb-2026 14:29:22 Asia/Manila] User data refreshed. Profile picture: uploads/profile_pictures/profile_5_1769927362.png
+[01-Feb-2026 14:29:22 Asia/Manila] SUCCESS: Profile picture updated
+[01-Feb-2026 15:16:51 Asia/Manila] ==== PROFILE PICTURE UPLOAD ATTEMPT ====
+[01-Feb-2026 15:16:51 Asia/Manila] File error code: 0
+[01-Feb-2026 15:16:51 Asia/Manila] File type: image/jpeg
+[01-Feb-2026 15:16:51 Asia/Manila] File size: 2072335
+[01-Feb-2026 15:16:51 Asia/Manila] File name: IMG_20260201_053357.jpg
+[01-Feb-2026 15:16:51 Asia/Manila] Temp file: C:\xampp\tmp\phpEA87.tmp
+[01-Feb-2026 15:16:51 Asia/Manila] Temp file exists: YES
+[01-Feb-2026 15:16:51 Asia/Manila] Upload dir writable: YES
+[01-Feb-2026 15:16:51 Asia/Manila] Target file path: ../uploads/profile_pictures/profile_5_1769930211.jpg
+[01-Feb-2026 15:16:51 Asia/Manila] File successfully moved to: ../uploads/profile_pictures/profile_5_1769930211.jpg
+[01-Feb-2026 15:16:51 Asia/Manila] File exists at location: YES
+[01-Feb-2026 15:16:51 Asia/Manila] Web path: uploads/profile_pictures/profile_5_1769930211.jpg
+[01-Feb-2026 15:16:51 Asia/Manila] Database updated successfully
+[01-Feb-2026 15:16:51 Asia/Manila] User data refreshed. Profile picture: uploads/profile_pictures/profile_5_1769930211.jpg
+[01-Feb-2026 15:16:51 Asia/Manila] SUCCESS: Profile picture updated
+[01-Feb-2026 17:15:14 Asia/Manila] PDO Connection Error: SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it
+[02-Feb-2026 09:41:26 Asia/Manila] PDO Connection Error: SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it
+[02-Feb-2026 10:58:57 Asia/Manila] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in C:\xampp\htdocs\bench_ojt_journey\user\progress.php on line 501
+[03-Feb-2026 09:37:39 Asia/Manila] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in C:\xampp\htdocs\bench_ojt_journey\user\progress.php on line 501
+[03-Feb-2026 09:43:10 Asia/Manila] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in C:\xampp\htdocs\bench_ojt_journey\user\progress.php on line 501
+[03-Feb-2026 10:31:47 Asia/Manila] ==== PROFILE PICTURE UPLOAD ATTEMPT ====
+[03-Feb-2026 10:31:47 Asia/Manila] File error code: 0
+[03-Feb-2026 10:31:47 Asia/Manila] File type: image/png
+[03-Feb-2026 10:31:47 Asia/Manila] File size: 325059
+[03-Feb-2026 10:31:47 Asia/Manila] File name: Screenshot 2023-10-28 142415.png
+[03-Feb-2026 10:31:47 Asia/Manila] Temp file: C:\xampp\tmp\php30EF.tmp
+[03-Feb-2026 10:31:47 Asia/Manila] Temp file exists: YES
+[03-Feb-2026 10:31:47 Asia/Manila] Upload dir writable: YES
+[03-Feb-2026 10:31:47 Asia/Manila] Target file path: ../uploads/profile_pictures/profile_32_1770085907.png
+[03-Feb-2026 10:31:47 Asia/Manila] File successfully moved to: ../uploads/profile_pictures/profile_32_1770085907.png
+[03-Feb-2026 10:31:47 Asia/Manila] File exists at location: YES
+[03-Feb-2026 10:31:47 Asia/Manila] Web path: uploads/profile_pictures/profile_32_1770085907.png
+[03-Feb-2026 10:31:47 Asia/Manila] Database updated successfully
+[03-Feb-2026 10:31:47 Asia/Manila] User data refreshed. Profile picture: uploads/profile_pictures/profile_32_1770085907.png
+[03-Feb-2026 10:31:47 Asia/Manila] SUCCESS: Profile picture updated
+[03-Feb-2026 10:43:20 Asia/Manila] API Error: SQLSTATE[23000]: Integrity constraint violation: 1452 Cannot add or update a child row: a foreign key constraint fails (`bench_ojt_journey`.`ojt_entries`, CONSTRAINT `ojt_entries_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE)
+[03-Feb-2026 10:43:57 Asia/Manila] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in C:\xampp\htdocs\bench_ojt_journey\user\progress.php on line 501
+[03-Feb-2026 10:48:22 Asia/Manila] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in C:\xampp\htdocs\bench_ojt_journey\user\progress.php on line 501
+[03-Feb-2026 13:03:45 Asia/Manila] PHP Warning:  Undefined variable $user_theme in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 127
+[03-Feb-2026 13:03:45 Asia/Manila] PHP Warning:  include(C:\xampp\htdocs\bench_ojt_journey\admin/../../includes/header.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 733
+[03-Feb-2026 13:03:45 Asia/Manila] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\bench_ojt_journey\admin/../../includes/header.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 733
+[03-Feb-2026 13:03:45 Asia/Manila] PHP Warning:  include(C:\xampp\htdocs\bench_ojt_journey\admin/../admin_sidebar.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 734
+[03-Feb-2026 13:03:45 Asia/Manila] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\bench_ojt_journey\admin/../admin_sidebar.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 734
+[03-Feb-2026 13:04:48 Asia/Manila] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\bench_ojt_journey\admin\admin_sidebar.php:184) in C:\xampp\htdocs\bench_ojt_journey\config\config.php on line 38
+[03-Feb-2026 13:04:48 Asia/Manila] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\bench_ojt_journey\admin\admin_sidebar.php:184) in C:\xampp\htdocs\bench_ojt_journey\config\config.php on line 39
+[03-Feb-2026 13:04:48 Asia/Manila] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\bench_ojt_journey\admin\admin_sidebar.php:184) in C:\xampp\htdocs\bench_ojt_journey\config\config.php on line 40
+[03-Feb-2026 13:04:48 Asia/Manila] PHP Warning:  include(C:\xampp\htdocs\bench_ojt_journey\admin/../../includes/header.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 734
+[03-Feb-2026 13:04:48 Asia/Manila] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\bench_ojt_journey\admin/../../includes/header.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 734
+[03-Feb-2026 13:04:48 Asia/Manila] PHP Warning:  include(C:\xampp\htdocs\bench_ojt_journey\admin/../admin_sidebar.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 735
+[03-Feb-2026 13:04:48 Asia/Manila] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\bench_ojt_journey\admin/../admin_sidebar.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 735
+[03-Feb-2026 13:05:38 Asia/Manila] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\bench_ojt_journey\admin\admin_sidebar.php:184) in C:\xampp\htdocs\bench_ojt_journey\config\config.php on line 38
+[03-Feb-2026 13:05:38 Asia/Manila] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\bench_ojt_journey\admin\admin_sidebar.php:184) in C:\xampp\htdocs\bench_ojt_journey\config\config.php on line 39
+[03-Feb-2026 13:05:38 Asia/Manila] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\bench_ojt_journey\admin\admin_sidebar.php:184) in C:\xampp\htdocs\bench_ojt_journey\config\config.php on line 40
+[03-Feb-2026 13:05:38 Asia/Manila] PHP Warning:  include(C:\xampp\htdocs\bench_ojt_journey\admin/../../includes/header.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 734
+[03-Feb-2026 13:05:38 Asia/Manila] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\bench_ojt_journey\admin/../../includes/header.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 734
+[03-Feb-2026 13:05:38 Asia/Manila] PHP Warning:  include(C:\xampp\htdocs\bench_ojt_journey\admin/../admin_sidebar.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 735
+[03-Feb-2026 13:05:38 Asia/Manila] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\bench_ojt_journey\admin/../admin_sidebar.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 735
+[03-Feb-2026 13:05:46 Asia/Manila] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\bench_ojt_journey\admin\admin_sidebar.php:184) in C:\xampp\htdocs\bench_ojt_journey\config\config.php on line 38
+[03-Feb-2026 13:05:46 Asia/Manila] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\bench_ojt_journey\admin\admin_sidebar.php:184) in C:\xampp\htdocs\bench_ojt_journey\config\config.php on line 39
+[03-Feb-2026 13:05:46 Asia/Manila] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\bench_ojt_journey\admin\admin_sidebar.php:184) in C:\xampp\htdocs\bench_ojt_journey\config\config.php on line 40
+[03-Feb-2026 13:05:46 Asia/Manila] PHP Warning:  include(C:\xampp\htdocs\bench_ojt_journey\admin/../../includes/header.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 734
+[03-Feb-2026 13:05:46 Asia/Manila] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\bench_ojt_journey\admin/../../includes/header.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 734
+[03-Feb-2026 13:05:46 Asia/Manila] PHP Warning:  include(C:\xampp\htdocs\bench_ojt_journey\admin/../admin_sidebar.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 735
+[03-Feb-2026 13:05:46 Asia/Manila] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\bench_ojt_journey\admin/../admin_sidebar.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 735
+[03-Feb-2026 13:07:22 Asia/Manila] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\bench_ojt_journey\admin\admin_sidebar.php:184) in C:\xampp\htdocs\bench_ojt_journey\config\config.php on line 38
+[03-Feb-2026 13:07:22 Asia/Manila] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\bench_ojt_journey\admin\admin_sidebar.php:184) in C:\xampp\htdocs\bench_ojt_journey\config\config.php on line 39
+[03-Feb-2026 13:07:22 Asia/Manila] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\bench_ojt_journey\admin\admin_sidebar.php:184) in C:\xampp\htdocs\bench_ojt_journey\config\config.php on line 40
+[03-Feb-2026 13:07:22 Asia/Manila] PHP Warning:  include(C:\xampp\htdocs\bench_ojt_journey\admin/../../includes/header.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 734
+[03-Feb-2026 13:07:22 Asia/Manila] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\bench_ojt_journey\admin/../../includes/header.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 734
+[03-Feb-2026 13:07:22 Asia/Manila] PHP Warning:  include(C:\xampp\htdocs\bench_ojt_journey\admin/../admin_sidebar.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 735
+[03-Feb-2026 13:07:22 Asia/Manila] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\bench_ojt_journey\admin/../admin_sidebar.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 735
+[03-Feb-2026 13:08:51 Asia/Manila] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\bench_ojt_journey\admin\admin_sidebar.php:184) in C:\xampp\htdocs\bench_ojt_journey\config\config.php on line 38
+[03-Feb-2026 13:08:51 Asia/Manila] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\bench_ojt_journey\admin\admin_sidebar.php:184) in C:\xampp\htdocs\bench_ojt_journey\config\config.php on line 39
+[03-Feb-2026 13:08:51 Asia/Manila] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\bench_ojt_journey\admin\admin_sidebar.php:184) in C:\xampp\htdocs\bench_ojt_journey\config\config.php on line 40
+[03-Feb-2026 13:08:51 Asia/Manila] PHP Warning:  include(C:\xampp\htdocs\bench_ojt_journey\admin/../../includes/header.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 734
+[03-Feb-2026 13:08:51 Asia/Manila] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\bench_ojt_journey\admin/../../includes/header.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 734
+[03-Feb-2026 13:08:51 Asia/Manila] PHP Warning:  include(C:\xampp\htdocs\bench_ojt_journey\admin/../admin_sidebar.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 735
+[03-Feb-2026 13:08:51 Asia/Manila] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\bench_ojt_journey\admin/../admin_sidebar.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 735
+[03-Feb-2026 13:09:25 Asia/Manila] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\bench_ojt_journey\admin\admin_sidebar.php:184) in C:\xampp\htdocs\bench_ojt_journey\config\config.php on line 38
+[03-Feb-2026 13:09:25 Asia/Manila] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\bench_ojt_journey\admin\admin_sidebar.php:184) in C:\xampp\htdocs\bench_ojt_journey\config\config.php on line 39
+[03-Feb-2026 13:09:25 Asia/Manila] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\bench_ojt_journey\admin\admin_sidebar.php:184) in C:\xampp\htdocs\bench_ojt_journey\config\config.php on line 40
+[03-Feb-2026 13:09:25 Asia/Manila] PHP Warning:  include(C:\xampp\htdocs\bench_ojt_journey\admin/../../includes/header.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 734
+[03-Feb-2026 13:09:25 Asia/Manila] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\bench_ojt_journey\admin/../../includes/header.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 734
+[03-Feb-2026 13:09:25 Asia/Manila] PHP Warning:  include(C:\xampp\htdocs\bench_ojt_journey\admin/../admin_sidebar.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 735
+[03-Feb-2026 13:09:25 Asia/Manila] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\bench_ojt_journey\admin/../admin_sidebar.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 735
+[03-Feb-2026 13:11:43 Asia/Manila] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\bench_ojt_journey\admin\admin_sidebar.php:184) in C:\xampp\htdocs\bench_ojt_journey\config\config.php on line 38
+[03-Feb-2026 13:11:43 Asia/Manila] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\bench_ojt_journey\admin\admin_sidebar.php:184) in C:\xampp\htdocs\bench_ojt_journey\config\config.php on line 39
+[03-Feb-2026 13:11:43 Asia/Manila] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\bench_ojt_journey\admin\admin_sidebar.php:184) in C:\xampp\htdocs\bench_ojt_journey\config\config.php on line 40
+[03-Feb-2026 13:11:43 Asia/Manila] PHP Warning:  include(C:\xampp\htdocs\bench_ojt_journey\admin/../../includes/header.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 734
+[03-Feb-2026 13:11:43 Asia/Manila] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\bench_ojt_journey\admin/../../includes/header.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 734
+[03-Feb-2026 13:11:43 Asia/Manila] PHP Warning:  include(C:\xampp\htdocs\bench_ojt_journey\admin/../admin_sidebar.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 735
+[03-Feb-2026 13:11:43 Asia/Manila] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\bench_ojt_journey\admin/../admin_sidebar.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 735
+[03-Feb-2026 13:15:23 Asia/Manila] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\bench_ojt_journey\admin\admin_sidebar.php:184) in C:\xampp\htdocs\bench_ojt_journey\config\config.php on line 38
+[03-Feb-2026 13:15:23 Asia/Manila] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\bench_ojt_journey\admin\admin_sidebar.php:184) in C:\xampp\htdocs\bench_ojt_journey\config\config.php on line 39
+[03-Feb-2026 13:15:23 Asia/Manila] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\bench_ojt_journey\admin\admin_sidebar.php:184) in C:\xampp\htdocs\bench_ojt_journey\config\config.php on line 40
+[03-Feb-2026 13:15:23 Asia/Manila] PHP Warning:  include(C:\xampp\htdocs\bench_ojt_journey\admin/../../includes/header.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 734
+[03-Feb-2026 13:15:23 Asia/Manila] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\bench_ojt_journey\admin/../../includes/header.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 734
+[03-Feb-2026 13:15:23 Asia/Manila] PHP Warning:  include(C:\xampp\htdocs\bench_ojt_journey\admin/../admin_sidebar.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 735
+[03-Feb-2026 13:15:23 Asia/Manila] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\bench_ojt_journey\admin/../admin_sidebar.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 735
+[03-Feb-2026 13:36:28 Asia/Manila] PHP Warning:  include(C:\xampp\htdocs\bench_ojt_journey\admin/../admin_sidebar.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\calendar.php on line 780
+[03-Feb-2026 13:36:28 Asia/Manila] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\bench_ojt_journey\admin/../admin_sidebar.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\calendar.php on line 780
+[03-Feb-2026 13:38:17 Asia/Manila] PHP Warning:  include(C:\xampp\htdocs\bench_ojt_journey\admin/../admin_sidebar.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\calendar.php on line 780
+[03-Feb-2026 13:38:17 Asia/Manila] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\bench_ojt_journey\admin/../admin_sidebar.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\calendar.php on line 780
+[03-Feb-2026 13:38:18 Asia/Manila] PHP Warning:  include(C:\xampp\htdocs\bench_ojt_journey\admin/../admin_sidebar.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\calendar.php on line 780
+[03-Feb-2026 13:38:18 Asia/Manila] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\bench_ojt_journey\admin/../admin_sidebar.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\calendar.php on line 780
+[03-Feb-2026 13:38:38 Asia/Manila] PHP Warning:  include(C:\xampp\htdocs\bench_ojt_journey\admin/../admin_sidebar.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\calendar.php on line 780
+[03-Feb-2026 13:38:38 Asia/Manila] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\bench_ojt_journey\admin/../admin_sidebar.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\calendar.php on line 780
+[03-Feb-2026 13:38:39 Asia/Manila] PHP Warning:  include(C:\xampp\htdocs\bench_ojt_journey\admin/../admin_sidebar.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\calendar.php on line 780
+[03-Feb-2026 13:38:39 Asia/Manila] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\bench_ojt_journey\admin/../admin_sidebar.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\calendar.php on line 780
+[03-Feb-2026 13:38:45 Asia/Manila] PHP Warning:  include(C:\xampp\htdocs\bench_ojt_journey\admin/../admin_sidebar.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\calendar.php on line 780
+[03-Feb-2026 13:38:45 Asia/Manila] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\bench_ojt_journey\admin/../admin_sidebar.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\calendar.php on line 780
+[03-Feb-2026 13:46:43 Asia/Manila] PHP Warning:  include(C:\xampp\htdocs\bench_ojt_journey\admin/../admin_sidebar.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\calendar.php on line 780
+[03-Feb-2026 13:46:43 Asia/Manila] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\bench_ojt_journey\admin/../admin_sidebar.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\calendar.php on line 780
+[03-Feb-2026 13:47:19 Asia/Manila] PHP Warning:  require_once(C:\xampp\htdocs\bench_ojt_journey\includes./config/config.php): Failed to open stream: Permission denied in C:\xampp\htdocs\bench_ojt_journey\includes\sidebar.php on line 4
+[03-Feb-2026 13:47:19 Asia/Manila] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\bench_ojt_journey\includes./config/config.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\includes\sidebar.php:4
+Stack trace:
+#0 C:\xampp\htdocs\bench_ojt_journey\user\dashboard.php(132): include()
+#1 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\includes\sidebar.php on line 4
+[03-Feb-2026 13:47:26 Asia/Manila] PHP Warning:  require_once(C:\xampp\htdocs\bench_ojt_journey\includes./config/config.php): Failed to open stream: Permission denied in C:\xampp\htdocs\bench_ojt_journey\includes\sidebar.php on line 4
+[03-Feb-2026 13:47:26 Asia/Manila] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\bench_ojt_journey\includes./config/config.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\includes\sidebar.php:4
+Stack trace:
+#0 C:\xampp\htdocs\bench_ojt_journey\user\dashboard.php(132): include()
+#1 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\includes\sidebar.php on line 4
+[03-Feb-2026 13:47:29 Asia/Manila] PHP Warning:  require_once(C:\xampp\htdocs\bench_ojt_journey\includes./config/config.php): Failed to open stream: Permission denied in C:\xampp\htdocs\bench_ojt_journey\includes\sidebar.php on line 4
+[03-Feb-2026 13:47:29 Asia/Manila] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\bench_ojt_journey\includes./config/config.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\includes\sidebar.php:4
+Stack trace:
+#0 C:\xampp\htdocs\bench_ojt_journey\user\dashboard.php(132): include()
+#1 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\includes\sidebar.php on line 4
+[03-Feb-2026 14:20:15 Asia/Manila] PHP Warning:  include(C:\xampp\htdocs\bench_ojt_journey\admin/../admin_sidebar.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\calendar.php on line 780
+[03-Feb-2026 14:20:15 Asia/Manila] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\bench_ojt_journey\admin/../admin_sidebar.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\calendar.php on line 780
+[03-Feb-2026 15:15:58 Asia/Manila] PHP Warning:  require_once(C:\xampp\htdocs\bench_ojt_journey\admin\reports/../includes/header.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\reports\index.php on line 8
+[03-Feb-2026 15:15:58 Asia/Manila] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\bench_ojt_journey\admin\reports/../includes/header.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\reports\index.php:8
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\admin\reports\index.php on line 8
+[03-Feb-2026 15:16:05 Asia/Manila] PHP Warning:  require_once(C:\xampp\htdocs\bench_ojt_journey\admin\reports/../includes/header.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\reports\index.php on line 8
+[03-Feb-2026 15:16:05 Asia/Manila] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\bench_ojt_journey\admin\reports/../includes/header.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\reports\index.php:8
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\admin\reports\index.php on line 8
+[03-Feb-2026 15:27:43 Asia/Manila] PHP Warning:  include(C:\xampp\htdocs\bench_ojt_journey\admin\reports/../../includes/topbar.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\reports\index.php on line 12
+[03-Feb-2026 15:27:43 Asia/Manila] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\bench_ojt_journey\admin\reports/../../includes/topbar.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\reports\index.php on line 12
+[03-Feb-2026 15:27:51 Asia/Manila] PHP Warning:  include(C:\xampp\htdocs\bench_ojt_journey\admin\reports/../../includes/topbar.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\reports\index.php on line 12
+[03-Feb-2026 15:27:51 Asia/Manila] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\bench_ojt_journey\admin\reports/../../includes/topbar.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\reports\index.php on line 12
+[03-Feb-2026 15:31:24 Asia/Manila] PHP Warning:  include(C:\xampp\htdocs\bench_ojt_journey\admin\reports/../../includes/topbar.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\reports\index.php on line 12
+[03-Feb-2026 15:31:24 Asia/Manila] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\bench_ojt_journey\admin\reports/../../includes/topbar.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\reports\index.php on line 12
+[03-Feb-2026 15:37:39 Asia/Manila] PHP Warning:  include(C:\xampp\htdocs\bench_ojt_journey\admin\reports/../../includes/topbar.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\reports\index.php on line 12
+[03-Feb-2026 15:37:39 Asia/Manila] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\bench_ojt_journey\admin\reports/../../includes/topbar.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\reports\index.php on line 12
+[03-Feb-2026 15:39:21 Asia/Manila] PHP Warning:  include(C:\xampp\htdocs\bench_ojt_journey\admin\reports/../../includes/topbar.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\reports\index.php on line 12
+[03-Feb-2026 15:39:21 Asia/Manila] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\bench_ojt_journey\admin\reports/../../includes/topbar.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\reports\index.php on line 12
+[03-Feb-2026 15:53:06 Asia/Manila] PHP Warning:  include(C:\xampp\htdocs\bench_ojt_journey\admin\reports/../../includes/topbar.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\reports\index.php on line 12
+[03-Feb-2026 15:53:06 Asia/Manila] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\bench_ojt_journey\admin\reports/../../includes/topbar.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\reports\index.php on line 12
+[03-Feb-2026 15:53:49 Asia/Manila] PHP Warning:  include(C:\xampp\htdocs\bench_ojt_journey\admin\reports/../../includes/topbar.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\reports\index.php on line 12
+[03-Feb-2026 15:53:49 Asia/Manila] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\bench_ojt_journey\admin\reports/../../includes/topbar.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\reports\index.php on line 12
+[03-Feb-2026 16:05:58 Asia/Manila] PHP Warning:  include(C:\xampp\htdocs\bench_ojt_journey\admin\reports/../../includes/topbar.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\reports\index.php on line 12
+[03-Feb-2026 16:05:58 Asia/Manila] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\bench_ojt_journey\admin\reports/../../includes/topbar.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\reports\index.php on line 12
+[03-Feb-2026 16:06:06 Asia/Manila] PHP Warning:  include(C:\xampp\htdocs\bench_ojt_journey\admin\reports/../../includes/topbar.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\reports\index.php on line 12
+[03-Feb-2026 16:06:06 Asia/Manila] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\bench_ojt_journey\admin\reports/../../includes/topbar.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\reports\index.php on line 12
+[03-Feb-2026 16:06:10 Asia/Manila] PHP Warning:  include(C:\xampp\htdocs\bench_ojt_journey\admin\reports/../../includes/topbar.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\reports\index.php on line 12
+[03-Feb-2026 16:06:10 Asia/Manila] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\bench_ojt_journey\admin\reports/../../includes/topbar.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\reports\index.php on line 12
+[03-Feb-2026 16:06:21 Asia/Manila] PHP Warning:  include(C:\xampp\htdocs\bench_ojt_journey\admin\reports/../../includes/topbar.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\reports\index.php on line 12
+[03-Feb-2026 16:06:21 Asia/Manila] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\bench_ojt_journey\admin\reports/../../includes/topbar.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\reports\index.php on line 12
+[03-Feb-2026 16:09:19 Asia/Manila] PHP Warning:  include(C:\xampp\htdocs\bench_ojt_journey\admin\reports/../../includes/topbar.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\reports\index.php on line 12
+[03-Feb-2026 16:09:19 Asia/Manila] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\bench_ojt_journey\admin\reports/../../includes/topbar.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\reports\index.php on line 12
+[03-Feb-2026 16:16:32 Asia/Manila] PHP Warning:  include(C:\xampp\htdocs\bench_ojt_journey\admin\reports/../../includes/topbar.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\reports\index.php on line 12
+[03-Feb-2026 16:16:32 Asia/Manila] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\bench_ojt_journey\admin\reports/../../includes/topbar.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\reports\index.php on line 12
+[03-Feb-2026 16:20:14 Asia/Manila] PHP Warning:  include(C:\xampp\htdocs\bench_ojt_journey\admin\reports/../../includes/topbar.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\reports\index.php on line 12
+[03-Feb-2026 16:20:14 Asia/Manila] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\bench_ojt_journey\admin\reports/../../includes/topbar.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\reports\index.php on line 12
+[03-Feb-2026 16:24:06 Asia/Manila] PHP Warning:  include(C:\xampp\htdocs\bench_ojt_journey\admin\reports/../../includes/topbar.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\reports\index.php on line 12
+[03-Feb-2026 16:24:06 Asia/Manila] PHP Warning:  include(): Failed opening 'C:\xampp\htdocs\bench_ojt_journey\admin\reports/../../includes/topbar.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\reports\index.php on line 12
+[03-Feb-2026 16:41:13 Asia/Manila] PHP Warning:  Trying to access array offset on value of type bool in C:\xampp\htdocs\bench_ojt_journey\user\progress.php on line 29
+[03-Feb-2026 16:41:13 Asia/Manila] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in C:\xampp\htdocs\bench_ojt_journey\user\progress.php on line 501
+[03-Feb-2026 20:02:04 Asia/Manila] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in C:\xampp\htdocs\bench_ojt_journey\api\realtime_stats.php on line 16
+[03-Feb-2026 20:02:04 Asia/Manila] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in C:\xampp\htdocs\bench_ojt_journey\api\realtime_stats.php on line 16
+[03-Feb-2026 20:02:04 Asia/Manila] PHP Deprecated:  Creation of dynamic property DateInterval::$w is deprecated in C:\xampp\htdocs\bench_ojt_journey\api\realtime_stats.php on line 439
+[03-Feb-2026 20:02:04 Asia/Manila] PHP Deprecated:  Creation of dynamic property DateInterval::$w is deprecated in C:\xampp\htdocs\bench_ojt_journey\api\realtime_stats.php on line 439
+[03-Feb-2026 20:02:04 Asia/Manila] PHP Deprecated:  Creation of dynamic property DateInterval::$w is deprecated in C:\xampp\htdocs\bench_ojt_journey\api\realtime_stats.php on line 439
+[03-Feb-2026 20:02:04 Asia/Manila] PHP Deprecated:  Creation of dynamic property DateInterval::$w is deprecated in C:\xampp\htdocs\bench_ojt_journey\api\realtime_stats.php on line 439
+[03-Feb-2026 20:02:04 Asia/Manila] PHP Deprecated:  Creation of dynamic property DateInterval::$w is deprecated in C:\xampp\htdocs\bench_ojt_journey\api\realtime_stats.php on line 439
+[03-Feb-2026 20:02:04 Asia/Manila] PHP Deprecated:  Creation of dynamic property DateInterval::$w is deprecated in C:\xampp\htdocs\bench_ojt_journey\api\realtime_stats.php on line 439
+[03-Feb-2026 20:02:04 Asia/Manila] PHP Deprecated:  Creation of dynamic property DateInterval::$w is deprecated in C:\xampp\htdocs\bench_ojt_journey\api\realtime_stats.php on line 439
+[03-Feb-2026 20:02:04 Asia/Manila] PHP Deprecated:  Creation of dynamic property DateInterval::$w is deprecated in C:\xampp\htdocs\bench_ojt_journey\api\realtime_stats.php on line 439
+[03-Feb-2026 20:02:04 Asia/Manila] PHP Deprecated:  Creation of dynamic property DateInterval::$w is deprecated in C:\xampp\htdocs\bench_ojt_journey\api\realtime_stats.php on line 439
+[03-Feb-2026 20:02:04 Asia/Manila] PHP Deprecated:  Creation of dynamic property DateInterval::$w is deprecated in C:\xampp\htdocs\bench_ojt_journey\api\realtime_stats.php on line 439
+[03-Feb-2026 20:02:04 Asia/Manila] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in C:\xampp\htdocs\bench_ojt_journey\api\realtime_stats.php on line 16
+[03-Feb-2026 20:02:04 Asia/Manila] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in C:\xampp\htdocs\bench_ojt_journey\api\realtime_stats.php on line 16
+[03-Feb-2026 20:02:16 Asia/Manila] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in C:\xampp\htdocs\bench_ojt_journey\api\realtime_stats.php on line 16
+[03-Feb-2026 20:02:19 Asia/Manila] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in C:\xampp\htdocs\bench_ojt_journey\api\realtime_stats.php on line 16
+[03-Feb-2026 20:02:19 Asia/Manila] PHP Deprecated:  Creation of dynamic property DateInterval::$w is deprecated in C:\xampp\htdocs\bench_ojt_journey\api\realtime_stats.php on line 439
+[03-Feb-2026 20:02:19 Asia/Manila] PHP Deprecated:  Creation of dynamic property DateInterval::$w is deprecated in C:\xampp\htdocs\bench_ojt_journey\api\realtime_stats.php on line 439
+[03-Feb-2026 20:02:19 Asia/Manila] PHP Deprecated:  Creation of dynamic property DateInterval::$w is deprecated in C:\xampp\htdocs\bench_ojt_journey\api\realtime_stats.php on line 439
+[03-Feb-2026 20:02:19 Asia/Manila] PHP Deprecated:  Creation of dynamic property DateInterval::$w is deprecated in C:\xampp\htdocs\bench_ojt_journey\api\realtime_stats.php on line 439
+[03-Feb-2026 20:02:19 Asia/Manila] PHP Deprecated:  Creation of dynamic property DateInterval::$w is deprecated in C:\xampp\htdocs\bench_ojt_journey\api\realtime_stats.php on line 439
+[03-Feb-2026 20:02:19 Asia/Manila] PHP Deprecated:  Creation of dynamic property DateInterval::$w is deprecated in C:\xampp\htdocs\bench_ojt_journey\api\realtime_stats.php on line 439
+[03-Feb-2026 20:02:19 Asia/Manila] PHP Deprecated:  Creation of dynamic property DateInterval::$w is deprecated in C:\xampp\htdocs\bench_ojt_journey\api\realtime_stats.php on line 439
+[03-Feb-2026 20:02:19 Asia/Manila] PHP Deprecated:  Creation of dynamic property DateInterval::$w is deprecated in C:\xampp\htdocs\bench_ojt_journey\api\realtime_stats.php on line 439
+[03-Feb-2026 20:02:19 Asia/Manila] PHP Deprecated:  Creation of dynamic property DateInterval::$w is deprecated in C:\xampp\htdocs\bench_ojt_journey\api\realtime_stats.php on line 439
+[03-Feb-2026 20:02:19 Asia/Manila] PHP Deprecated:  Creation of dynamic property DateInterval::$w is deprecated in C:\xampp\htdocs\bench_ojt_journey\api\realtime_stats.php on line 439
+[03-Feb-2026 20:02:24 Asia/Manila] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in C:\xampp\htdocs\bench_ojt_journey\api\realtime_stats.php on line 16
+[03-Feb-2026 20:02:28 Asia/Manila] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in C:\xampp\htdocs\bench_ojt_journey\api\realtime_stats.php on line 16
+[03-Feb-2026 20:57:05 Asia/Manila] API Error: Invalid action
+[03-Feb-2026 20:57:56 Asia/Manila] API Error: Invalid action
+[03-Feb-2026 20:58:10 Asia/Manila] API Error: Invalid action
+[03-Feb-2026 21:00:05 Asia/Manila] API Error: Invalid action
+[03-Feb-2026 21:06:19 Asia/Manila] API Error: Invalid action
+[03-Feb-2026 21:16:09 Asia/Manila] API Error: Invalid action
+[03-Feb-2026 21:24:53 Asia/Manila] API Error: Invalid action
+[04-Feb-2026 00:57:07 Asia/Manila] API Error: Invalid action
+[04-Feb-2026 00:57:47 Asia/Manila] API Error: Invalid action
+[04-Feb-2026 01:34:32 Asia/Manila] Task 28 progress updated: 0/1 = 0%
+[04-Feb-2026 01:34:37 Asia/Manila] Task 28 progress updated: 0/2 = 0%
+[04-Feb-2026 01:34:51 Asia/Manila] Task 28 progress updated: 0/3 = 0%
+[04-Feb-2026 01:35:39 Asia/Manila] Task 28 progress updated: 0/4 = 0%
+[04-Feb-2026 01:38:50 Asia/Manila] Task 28 progress updated: 0/3 = 0%
+[04-Feb-2026 01:38:52 Asia/Manila] Task 28 progress updated: 0/2 = 0%
+[04-Feb-2026 01:38:55 Asia/Manila] Task 28 progress updated: 0/1 = 0%
+[04-Feb-2026 01:38:57 Asia/Manila] Task 28 progress updated: 0/0 = 0%
+[04-Feb-2026 01:39:18 Asia/Manila] Task 28 progress updated: 1/1 = 100%
+[04-Feb-2026 01:40:25 Asia/Manila] Task 28 progress updated: 0/0 = 0%
+[04-Feb-2026 01:42:09 Asia/Manila] Task 29 progress updated: 1/1 = 100%
+[04-Feb-2026 02:10:35 Asia/Manila] Task 30: Using date range (1 working days = 8 hrs). Worked: 12 hrs = 100%
+[04-Feb-2026 02:10:35 Asia/Manila] Task 30 progress updated: 12 hrs worked, 100% complete (0/1 entries completed)
+[04-Feb-2026 02:15:25 Asia/Manila] Task 32: Using date range (2 working days = 16 hrs). Worked: 4 hrs = 25%
+[04-Feb-2026 02:15:25 Asia/Manila] Task 32 progress updated: 4 hrs worked, 25% complete (0/1 entries completed)
+[04-Feb-2026 02:16:10 Asia/Manila] Task 32: Using date range (2 working days = 16 hrs). Worked: 0 hrs = 0%
+[04-Feb-2026 02:16:10 Asia/Manila] Task 32 progress updated: 0 hrs worked, 0% complete (0/0 entries completed)
+[04-Feb-2026 02:18:03 Asia/Manila] Task 32: Using date range (2 working days = 16 hrs). Worked: 4 hrs = 25%
+[04-Feb-2026 02:18:03 Asia/Manila] Task 32 progress updated: 4 hrs worked, 25% complete (0/1 entries completed)
+[04-Feb-2026 02:26:27 Asia/Manila] API Error: Invalid action
+[04-Feb-2026 02:27:32 Asia/Manila] API Error: Invalid action
+[04-Feb-2026 02:27:52 Asia/Manila] API Error: Invalid action
+[04-Feb-2026 02:28:00 Asia/Manila] API Error: Entry ID is required
+[04-Feb-2026 02:28:03 Asia/Manila] API Error: Entry ID is required
+[04-Feb-2026 02:28:06 Asia/Manila] API Error: Invalid action
+[04-Feb-2026 02:28:11 Asia/Manila] API Error: Entry ID is required
+[04-Feb-2026 02:28:15 Asia/Manila] API Error: Invalid action
+[04-Feb-2026 02:28:29 Asia/Manila] API Error: Invalid action
+[04-Feb-2026 02:28:35 Asia/Manila] API Error: Entry ID is required
+[04-Feb-2026 02:29:00 Asia/Manila] Task 33: Using date range (2 working days = 16 hrs). Completed hours: 4 hrs = 25%
+[04-Feb-2026 02:29:00 Asia/Manila] Task 33 progress updated: 4 completed hrs, 25% complete (1/1 entries completed)
+[04-Feb-2026 02:29:00 Asia/Manila] API Error: Invalid action
+[04-Feb-2026 02:29:24 Asia/Manila] API Error: Invalid action
+[04-Feb-2026 02:29:32 Asia/Manila] API Error: Invalid action
+[04-Feb-2026 02:30:31 Asia/Manila] API Error: Entry ID is required
+[04-Feb-2026 02:31:32 Asia/Manila] API Error: Invalid action
+[04-Feb-2026 02:31:40 Asia/Manila] Task 33: Using date range (2 working days = 16 hrs). Completed hours: 0 hrs = 0%
+[04-Feb-2026 02:31:40 Asia/Manila] Task 33 progress updated: 0 completed hrs, 0% complete (0/0 entries completed)
+[04-Feb-2026 02:31:40 Asia/Manila] API Error: Invalid action
+[04-Feb-2026 02:35:32 Asia/Manila] Task 33: Using date range (2 working days = 16 hrs). Completed hours: 14 hrs = 87.5%
+[04-Feb-2026 02:35:32 Asia/Manila] Task 33 progress updated: 14 completed hrs, 87.5% complete (1/1 entries completed)
+[04-Feb-2026 02:36:36 Asia/Manila] Task 33: Using date range (2 working days = 16 hrs). Completed hours: 14 hrs = 87.5%
+[04-Feb-2026 02:36:36 Asia/Manila] Task 33 progress updated: 14 completed hrs, 87.5% complete (1/1 entries completed)
+[04-Feb-2026 02:37:06 Asia/Manila] Task 33: Using date range (2 working days = 16 hrs). Completed hours: 18 hrs = 100%
+[04-Feb-2026 02:37:06 Asia/Manila] Task 33 progress updated: 18 completed hrs, 100% complete (2/2 entries completed)
+[04-Feb-2026 02:39:33 Asia/Manila] Task 33: Using date range (2 working days = 16 hrs). Completed hours: 14 hrs = 87.5%
+[04-Feb-2026 02:39:33 Asia/Manila] Task 33 progress updated: 14 completed hrs, 87.5% complete (1/1 entries completed)
+[04-Feb-2026 02:45:00 Asia/Manila] Task 33: Using date range (2 working days = 16 hrs). Completed hours: 26 hrs = 100%
+[04-Feb-2026 02:45:00 Asia/Manila] Task 33 progress updated: 26 completed hrs, 100% complete (2/2 entries completed)
+[04-Feb-2026 03:00:13 Asia/Manila] ==== PROFILE PICTURE UPLOAD ATTEMPT ====
+[04-Feb-2026 03:00:13 Asia/Manila] File error code: 0
+[04-Feb-2026 03:00:13 Asia/Manila] File type: image/png
+[04-Feb-2026 03:00:13 Asia/Manila] File size: 609076
+[04-Feb-2026 03:00:13 Asia/Manila] File name: Screenshot 2023-10-28 141609.png
+[04-Feb-2026 03:00:13 Asia/Manila] Temp file: C:\xampp\tmp\php414E.tmp
+[04-Feb-2026 03:00:13 Asia/Manila] Temp file exists: YES
+[04-Feb-2026 03:00:13 Asia/Manila] Upload dir writable: YES
+[04-Feb-2026 03:00:13 Asia/Manila] Target file path: ../uploads/profile_pictures/profile_32_1770145213.png
+[04-Feb-2026 03:00:13 Asia/Manila] File successfully moved to: ../uploads/profile_pictures/profile_32_1770145213.png
+[04-Feb-2026 03:00:13 Asia/Manila] File exists at location: YES
+[04-Feb-2026 03:00:13 Asia/Manila] Web path: uploads/profile_pictures/profile_32_1770145213.png
+[04-Feb-2026 03:00:13 Asia/Manila] Database updated successfully
+[04-Feb-2026 03:00:13 Asia/Manila] User data refreshed. Profile picture: uploads/profile_pictures/profile_32_1770145213.png
+[04-Feb-2026 03:00:13 Asia/Manila] SUCCESS: Profile picture updated
+[04-Feb-2026 03:19:28 Asia/Manila] PHP Warning:  Undefined array key "period" in C:\xampp\htdocs\bench_ojt_journey\user\reports.php on line 716
+[04-Feb-2026 03:19:28 Asia/Manila] PHP Deprecated:  htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in C:\xampp\htdocs\bench_ojt_journey\user\reports.php on line 716
+[04-Feb-2026 07:01:52 Asia/Manila] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in C:\xampp\htdocs\bench_ojt_journey\user\progress.php on line 501
+[04-Feb-2026 08:40:48 Asia/Manila] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in C:\xampp\htdocs\bench_ojt_journey\user\progress.php on line 501
+[04-Feb-2026 08:42:35 Asia/Manila] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in C:\xampp\htdocs\bench_ojt_journey\user\progress.php on line 501
+[04-Feb-2026 08:43:01 Asia/Manila] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in C:\xampp\htdocs\bench_ojt_journey\user\progress.php on line 501
+[04-Feb-2026 08:43:09 Asia/Manila] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in C:\xampp\htdocs\bench_ojt_journey\user\progress.php on line 501
+[04-Feb-2026 09:24:42 Asia/Manila] PHP Deprecated:  DateTime::__construct(): Passing null to parameter #1 ($datetime) of type string is deprecated in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 1094
+[04-Feb-2026 09:24:42 Asia/Manila] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 1118
+[04-Feb-2026 09:24:42 Asia/Manila] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 1119
+[04-Feb-2026 09:32:49 Asia/Manila] Task 34: Using date range (2 working days = 16 hrs). Completed hours: 12 hrs = 75%
+[04-Feb-2026 09:32:49 Asia/Manila] Task 34 progress updated: 12 completed hrs, 75% complete (1/1 entries completed)
+[04-Feb-2026 09:35:10 Asia/Manila] Task 34: Using date range (2 working days = 16 hrs). Completed hours: 22 hrs = 100%
+[04-Feb-2026 09:35:10 Asia/Manila] Task 34 progress updated: 22 completed hrs, 100% complete (2/2 entries completed)
+[04-Feb-2026 09:57:04 Asia/Manila] Task 35: Using date range (2 working days = 16 hrs). Completed hours: 10 hrs = 62.5%
+[04-Feb-2026 09:57:04 Asia/Manila] Task 35 progress updated: 10 completed hrs, 62.5% complete (1/1 entries completed)
+[04-Feb-2026 09:58:17 Asia/Manila] Task 35: Using date range (2 working days = 16 hrs). Completed hours: 30 hrs = 100%
+[04-Feb-2026 09:58:17 Asia/Manila] Task 35 progress updated: 30 completed hrs, 100% complete (2/2 entries completed)
+[04-Feb-2026 13:15:12 Asia/Manila] Task 37: Using date range (2 working days = 16 hrs). Completed hours: 0 hrs = 0%
+[04-Feb-2026 13:15:12 Asia/Manila] Task 37 progress updated: 0 completed hrs, 0% complete (0/0 entries completed)
+[04-Feb-2026 13:15:57 Asia/Manila] Task 37: Using date range (2 working days = 16 hrs). Completed hours: 12 hrs = 75%
+[04-Feb-2026 13:15:57 Asia/Manila] Task 37 progress updated: 12 completed hrs, 75% complete (1/1 entries completed)
+[04-Feb-2026 13:17:22 Asia/Manila] Task 36: Using date range (2 working days = 16 hrs). Completed hours: 14 hrs = 87.5%
+[04-Feb-2026 13:17:22 Asia/Manila] Task 36 progress updated: 14 completed hrs, 87.5% complete (1/1 entries completed)
+[04-Feb-2026 13:19:21 Asia/Manila] Task 36: Using date range (2 working days = 16 hrs). Completed hours: 28 hrs = 100%
+[04-Feb-2026 13:19:21 Asia/Manila] Task 36 progress updated: 28 completed hrs, 100% complete (2/2 entries completed)
+[04-Feb-2026 13:20:54 Asia/Manila] Task 37: Using date range (2 working days = 16 hrs). Completed hours: 12 hrs = 75%
+[04-Feb-2026 13:20:54 Asia/Manila] Task 37 progress updated: 12 completed hrs, 75% complete (1/1 entries completed)
+[04-Feb-2026 13:21:26 Asia/Manila] Task 37: Using date range (2 working days = 16 hrs). Completed hours: 24 hrs = 100%
+[04-Feb-2026 13:21:26 Asia/Manila] Task 37 progress updated: 24 completed hrs, 100% complete (2/2 entries completed)
+[05-Feb-2026 03:59:51 Asia/Manila] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in C:\xampp\htdocs\bench_ojt_journey\user\progress.php on line 501
+[05-Feb-2026 04:00:15 Asia/Manila] ==== PROFILE PICTURE UPLOAD ATTEMPT ====
+[05-Feb-2026 04:00:15 Asia/Manila] File error code: 0
+[05-Feb-2026 04:00:15 Asia/Manila] File type: image/jpeg
+[05-Feb-2026 04:00:15 Asia/Manila] File size: 282428
+[05-Feb-2026 04:00:15 Asia/Manila] File name: 1770036070288.jpg
+[05-Feb-2026 04:00:15 Asia/Manila] Temp file: C:\xampp\tmp\php3B41.tmp
+[05-Feb-2026 04:00:15 Asia/Manila] Temp file exists: YES
+[05-Feb-2026 04:00:15 Asia/Manila] Upload dir writable: YES
+[05-Feb-2026 04:00:15 Asia/Manila] Target file path: ../uploads/profile_pictures/profile_35_1770235215.jpg
+[05-Feb-2026 04:00:15 Asia/Manila] File successfully moved to: ../uploads/profile_pictures/profile_35_1770235215.jpg
+[05-Feb-2026 04:00:15 Asia/Manila] File exists at location: YES
+[05-Feb-2026 04:00:15 Asia/Manila] Web path: uploads/profile_pictures/profile_35_1770235215.jpg
+[05-Feb-2026 04:00:15 Asia/Manila] Database updated successfully
+[05-Feb-2026 04:00:15 Asia/Manila] User data refreshed. Profile picture: uploads/profile_pictures/profile_35_1770235215.jpg
+[05-Feb-2026 04:00:15 Asia/Manila] SUCCESS: Profile picture updated
+[05-Feb-2026 04:03:01 Asia/Manila] Task 43: Using date range (1 working days = 8 hrs). Completed hours: 0 hrs = 0%
+[05-Feb-2026 04:03:01 Asia/Manila] Task 43 progress updated: 0 completed hrs, 0% complete (0/0 entries completed)
+[05-Feb-2026 04:04:06 Asia/Manila] Task 43: Using date range (1 working days = 8 hrs). Completed hours: 12 hrs = 100%
+[05-Feb-2026 04:04:06 Asia/Manila] Task 43 progress updated: 12 completed hrs, 100% complete (1/1 entries completed)
+[05-Feb-2026 11:50:49 Asia/Manila] PDO Connection Error: SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it
+[05-Feb-2026 12:19:48 Asia/Manila] Task 42: Using date range (1 working days = 8 hrs). Completed hours: 12 hrs = 100%
+[05-Feb-2026 12:19:48 Asia/Manila] Task 42 progress updated: 12 completed hrs, 100% complete (1/1 entries completed)
+[05-Feb-2026 12:31:12 Asia/Manila] PHP Deprecated:  round(): Passing null to parameter #1 ($num) of type int|float is deprecated in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 127
+[05-Feb-2026 12:31:20 Asia/Manila] PHP Deprecated:  round(): Passing null to parameter #1 ($num) of type int|float is deprecated in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 127
+[05-Feb-2026 12:47:13 Asia/Manila] PHP Deprecated:  round(): Passing null to parameter #1 ($num) of type int|float is deprecated in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 127
+[05-Feb-2026 12:56:04 Asia/Manila] PHP Deprecated:  round(): Passing null to parameter #1 ($num) of type int|float is deprecated in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 127
+[05-Feb-2026 13:01:02 Asia/Manila] Task 46: Using date range (2 working days = 16 hrs). Completed hours: 0 hrs = 0%
+[05-Feb-2026 13:01:02 Asia/Manila] Task 46 progress updated: 0 completed hrs, 0% complete (0/0 entries completed)
+[05-Feb-2026 13:01:39 Asia/Manila] Task 46: Using date range (2 working days = 16 hrs). Completed hours: 4 hrs = 25%
+[05-Feb-2026 13:01:39 Asia/Manila] Task 46 progress updated: 4 completed hrs, 25% complete (1/1 entries completed)
+[05-Feb-2026 15:27:13 Asia/Manila] ==== PROFILE PICTURE UPLOAD ATTEMPT ====
+[05-Feb-2026 15:27:13 Asia/Manila] File error code: 0
+[05-Feb-2026 15:27:13 Asia/Manila] File type: image/png
+[05-Feb-2026 15:27:13 Asia/Manila] File size: 609076
+[05-Feb-2026 15:27:13 Asia/Manila] File name: Screenshot 2023-10-28 141609.png
+[05-Feb-2026 15:27:13 Asia/Manila] Temp file: C:\xampp\tmp\phpC1A5.tmp
+[05-Feb-2026 15:27:13 Asia/Manila] Temp file exists: YES
+[05-Feb-2026 15:27:13 Asia/Manila] Upload dir writable: YES
+[05-Feb-2026 15:27:13 Asia/Manila] Target file path: ../uploads/profile_pictures/profile_41_1770276433.png
+[05-Feb-2026 15:27:13 Asia/Manila] File successfully moved to: ../uploads/profile_pictures/profile_41_1770276433.png
+[05-Feb-2026 15:27:13 Asia/Manila] File exists at location: YES
+[05-Feb-2026 15:27:13 Asia/Manila] Web path: uploads/profile_pictures/profile_41_1770276433.png
+[05-Feb-2026 15:27:13 Asia/Manila] Database updated successfully
+[05-Feb-2026 15:27:13 Asia/Manila] User data refreshed. Profile picture: uploads/profile_pictures/profile_41_1770276433.png
+[05-Feb-2026 15:27:13 Asia/Manila] SUCCESS: Profile picture updated
+[05-Feb-2026 15:37:02 Asia/Manila] Task 54: Using date range (6 working days = 48 hrs). Completed hours: 12 hrs = 25%
+[05-Feb-2026 15:37:02 Asia/Manila] Task 54 progress updated: 12 completed hrs, 25% complete (1/1 entries completed)
+[05-Feb-2026 19:44:05 Asia/Manila] Task 59: Using date range (22 working days = 176 hrs). Completed hours: 4 hrs = 2.27%
+[05-Feb-2026 19:44:05 Asia/Manila] Task 59 progress updated: 4 completed hrs, 2.27% complete (1/1 entries completed)
+[05-Feb-2026 20:06:44 Asia/Manila] PHP Deprecated:  round(): Passing null to parameter #1 ($num) of type int|float is deprecated in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 127
+[05-Feb-2026 20:06:52 Asia/Manila] PHP Deprecated:  round(): Passing null to parameter #1 ($num) of type int|float is deprecated in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 127
+[05-Feb-2026 20:10:01 Asia/Manila] Task 62: Using date range (6 working days = 48 hrs). Completed hours: 4 hrs = 8.33%
+[05-Feb-2026 20:10:01 Asia/Manila] Task 62 progress updated: 4 completed hrs, 8.33% complete (1/1 entries completed)
+[06-Feb-2026 02:55:21 Asia/Manila] Task 65: Using date range (1 working days = 8 hrs). Completed hours: 0 hrs = 0%
+[06-Feb-2026 02:55:21 Asia/Manila] Task 65 progress updated: 0 completed hrs, 0% complete (0/0 entries completed)
+[06-Feb-2026 02:55:45 Asia/Manila] Task 65: Using date range (1 working days = 8 hrs). Completed hours: 4 hrs = 50%
+[06-Feb-2026 02:55:45 Asia/Manila] Task 65 progress updated: 4 completed hrs, 50% complete (1/1 entries completed)
+[06-Feb-2026 02:56:01 Asia/Manila] Task 64: Using date range (1 working days = 8 hrs). Completed hours: 4 hrs = 50%
+[06-Feb-2026 02:56:01 Asia/Manila] Task 64 progress updated: 4 completed hrs, 50% complete (1/1 entries completed)
+[06-Feb-2026 03:06:24 Asia/Manila] Task 67: Using date range (1 working days = 8 hrs). Completed hours: 4 hrs = 50%
+[06-Feb-2026 03:06:24 Asia/Manila] Task 67 progress updated: 4 completed hrs, 50% complete (1/1 entries completed)
+[06-Feb-2026 03:06:54 Asia/Manila] Task 67: Using date range (1 working days = 8 hrs). Completed hours: 16 hrs = 100%
+[06-Feb-2026 03:06:54 Asia/Manila] Task 67 progress updated: 16 completed hrs, 100% complete (2/2 entries completed)
+[06-Feb-2026 03:44:03 Asia/Manila] ==== PROFILE PICTURE UPLOAD ATTEMPT ====
+[06-Feb-2026 03:44:03 Asia/Manila] File error code: 0
+[06-Feb-2026 03:44:03 Asia/Manila] File type: image/png
+[06-Feb-2026 03:44:03 Asia/Manila] File size: 26360
+[06-Feb-2026 03:44:03 Asia/Manila] File name: Screenshot 2024-02-04 092036.png
+[06-Feb-2026 03:44:03 Asia/Manila] Temp file: C:\xampp\tmp\phpB706.tmp
+[06-Feb-2026 03:44:03 Asia/Manila] Temp file exists: YES
+[06-Feb-2026 03:44:03 Asia/Manila] Upload dir writable: YES
+[06-Feb-2026 03:44:03 Asia/Manila] Target file path: ../uploads/profile_pictures/profile_44_1770320643.png
+[06-Feb-2026 03:44:03 Asia/Manila] File successfully moved to: ../uploads/profile_pictures/profile_44_1770320643.png
+[06-Feb-2026 03:44:03 Asia/Manila] File exists at location: YES
+[06-Feb-2026 03:44:03 Asia/Manila] Web path: uploads/profile_pictures/profile_44_1770320643.png
+[06-Feb-2026 03:44:03 Asia/Manila] Database updated successfully
+[06-Feb-2026 03:44:03 Asia/Manila] User data refreshed. Profile picture: uploads/profile_pictures/profile_44_1770320643.png
+[06-Feb-2026 03:44:03 Asia/Manila] SUCCESS: Profile picture updated
+[06-Feb-2026 03:45:15 Asia/Manila] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\bench_ojt_journey\user\notifications.php:69) in C:\xampp\htdocs\bench_ojt_journey\config\config.php on line 38
+[06-Feb-2026 03:45:15 Asia/Manila] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\bench_ojt_journey\user\notifications.php:69) in C:\xampp\htdocs\bench_ojt_journey\config\config.php on line 39
+[06-Feb-2026 03:45:15 Asia/Manila] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\bench_ojt_journey\user\notifications.php:69) in C:\xampp\htdocs\bench_ojt_journey\config\config.php on line 40
+[06-Feb-2026 03:45:36 Asia/Manila] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in C:\xampp\htdocs\bench_ojt_journey\user\progress.php on line 501
+[06-Feb-2026 03:45:59 Asia/Manila] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\bench_ojt_journey\user\notifications.php:69) in C:\xampp\htdocs\bench_ojt_journey\config\config.php on line 38
+[06-Feb-2026 03:45:59 Asia/Manila] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\bench_ojt_journey\user\notifications.php:69) in C:\xampp\htdocs\bench_ojt_journey\config\config.php on line 39
+[06-Feb-2026 03:45:59 Asia/Manila] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\bench_ojt_journey\user\notifications.php:69) in C:\xampp\htdocs\bench_ojt_journey\config\config.php on line 40
+[06-Feb-2026 03:47:07 Asia/Manila] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\bench_ojt_journey\user\notifications.php:69) in C:\xampp\htdocs\bench_ojt_journey\config\config.php on line 38
+[06-Feb-2026 03:47:07 Asia/Manila] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\bench_ojt_journey\user\notifications.php:69) in C:\xampp\htdocs\bench_ojt_journey\config\config.php on line 39
+[06-Feb-2026 03:47:07 Asia/Manila] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\bench_ojt_journey\user\notifications.php:69) in C:\xampp\htdocs\bench_ojt_journey\config\config.php on line 40
+[06-Feb-2026 03:55:10 Asia/Manila] ==== PROFILE PICTURE UPLOAD ATTEMPT ====
+[06-Feb-2026 03:55:10 Asia/Manila] File error code: 0
+[06-Feb-2026 03:55:10 Asia/Manila] File type: image/png
+[06-Feb-2026 03:55:10 Asia/Manila] File size: 609076
+[06-Feb-2026 03:55:10 Asia/Manila] File name: Screenshot 2023-10-28 141609.png
+[06-Feb-2026 03:55:10 Asia/Manila] Temp file: C:\xampp\tmp\phpE3B4.tmp
+[06-Feb-2026 03:55:10 Asia/Manila] Temp file exists: YES
+[06-Feb-2026 03:55:10 Asia/Manila] Upload dir writable: YES
+[06-Feb-2026 03:55:10 Asia/Manila] Target file path: ../uploads/profile_pictures/profile_44_1770321310.png
+[06-Feb-2026 03:55:10 Asia/Manila] File successfully moved to: ../uploads/profile_pictures/profile_44_1770321310.png
+[06-Feb-2026 03:55:10 Asia/Manila] File exists at location: YES
+[06-Feb-2026 03:55:10 Asia/Manila] Web path: uploads/profile_pictures/profile_44_1770321310.png
+[06-Feb-2026 03:55:10 Asia/Manila] Database updated successfully
+[06-Feb-2026 03:55:10 Asia/Manila] User data refreshed. Profile picture: uploads/profile_pictures/profile_44_1770321310.png
+[06-Feb-2026 03:55:10 Asia/Manila] SUCCESS: Profile picture updated
+[06-Feb-2026 03:56:05 Asia/Manila] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in C:\xampp\htdocs\bench_ojt_journey\user\progress.php on line 501
+[06-Feb-2026 03:59:15 Asia/Manila] Task 69: Using date range (1 working days = 8 hrs). Completed hours: 12 hrs = 100%
+[06-Feb-2026 03:59:15 Asia/Manila] Task 69 progress updated: 12 completed hrs, 100% complete (1/1 entries completed)
+[06-Feb-2026 04:13:53 Asia/Manila] Task 70: Using date range (1 working days = 8 hrs). Completed hours: 4 hrs = 50%
+[06-Feb-2026 04:13:53 Asia/Manila] Task 70 progress updated: 4 completed hrs, 50% complete (1/1 entries completed)
+[06-Feb-2026 04:21:43 Asia/Manila] Task 72: Using date range (1 working days = 8 hrs). Completed hours: 12 hrs = 100%
+[06-Feb-2026 04:21:43 Asia/Manila] Task 72 progress updated: 12 completed hrs, 100% complete (1/1 entries completed)
+[06-Feb-2026 05:42:12 Asia/Manila] ==== PROFILE PICTURE UPLOAD ATTEMPT ====
+[06-Feb-2026 05:42:12 Asia/Manila] File error code: 0
+[06-Feb-2026 05:42:12 Asia/Manila] File type: image/png
+[06-Feb-2026 05:42:12 Asia/Manila] File size: 21185
+[06-Feb-2026 05:42:12 Asia/Manila] File name: Screenshot 2023-10-28 165739.png
+[06-Feb-2026 05:42:12 Asia/Manila] Temp file: C:\xampp\tmp\phpE438.tmp
+[06-Feb-2026 05:42:12 Asia/Manila] Temp file exists: YES
+[06-Feb-2026 05:42:12 Asia/Manila] Upload dir writable: YES
+[06-Feb-2026 05:42:12 Asia/Manila] Target file path: ../uploads/profile_pictures/profile_42_1770327732.png
+[06-Feb-2026 05:42:12 Asia/Manila] File successfully moved to: ../uploads/profile_pictures/profile_42_1770327732.png
+[06-Feb-2026 05:42:12 Asia/Manila] File exists at location: YES
+[06-Feb-2026 05:42:12 Asia/Manila] Web path: uploads/profile_pictures/profile_42_1770327732.png
+[06-Feb-2026 05:42:12 Asia/Manila] Database updated successfully
+[06-Feb-2026 05:42:12 Asia/Manila] User data refreshed. Profile picture: uploads/profile_pictures/profile_42_1770327732.png
+[06-Feb-2026 05:42:12 Asia/Manila] SUCCESS: Profile picture updated
+[06-Feb-2026 09:17:31 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function imagecreatefrompng() in C:\xampp\htdocs\bench_ojt_journey\admin\upload_profile_picture.php:113
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\admin\upload_profile_picture.php on line 113
+[06-Feb-2026 09:23:21 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function imagecreatefrompng() in C:\xampp\htdocs\bench_ojt_journey\admin\upload_profile_picture.php:113
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\admin\upload_profile_picture.php on line 113
+[06-Feb-2026 09:29:40 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function imagecreatefrompng() in C:\xampp\htdocs\bench_ojt_journey\admin\upload_profile_picture.php:177
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\admin\upload_profile_picture.php on line 177
+[06-Feb-2026 09:31:50 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function imagecreatefrompng() in C:\xampp\htdocs\bench_ojt_journey\admin\upload_profile_picture.php:177
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\admin\upload_profile_picture.php on line 177
+[06-Feb-2026 09:36:05 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function imagecreatefrompng() in C:\xampp\htdocs\bench_ojt_journey\admin\upload_profile_picture.php:153
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\admin\upload_profile_picture.php on line 153
+[06-Feb-2026 09:38:28 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function imagecreatefrompng() in C:\xampp\htdocs\bench_ojt_journey\admin\upload_profile_picture.php:153
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\admin\upload_profile_picture.php on line 153
+[06-Feb-2026 09:40:42 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function imagecreatefrompng() in C:\xampp\htdocs\bench_ojt_journey\admin\upload_profile_picture.php:177
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\admin\upload_profile_picture.php on line 177
+[06-Feb-2026 09:52:55 Asia/Manila] PHP Warning:  Undefined array key "is_active" in C:\xampp\htdocs\bench_ojt_journey\admin\admin_profile.php on line 861
+[06-Feb-2026 09:53:36 Asia/Manila] PHP Warning:  Undefined array key "is_active" in C:\xampp\htdocs\bench_ojt_journey\admin\admin_profile.php on line 861
+[06-Feb-2026 09:53:46 Asia/Manila] PHP Warning:  Undefined array key "is_active" in C:\xampp\htdocs\bench_ojt_journey\admin\admin_profile.php on line 861
+[06-Feb-2026 09:53:59 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function imagecreatefrompng() in C:\xampp\htdocs\bench_ojt_journey\admin\upload_profile_picture.php:161
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\admin\upload_profile_picture.php on line 161
+[06-Feb-2026 09:56:37 Asia/Manila] PHP Warning:  Undefined array key "is_active" in C:\xampp\htdocs\bench_ojt_journey\admin\admin_profile.php on line 861
+[06-Feb-2026 09:56:49 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function imagecreatefrompng() in C:\xampp\htdocs\bench_ojt_journey\admin\upload_profile_picture.php:161
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\admin\upload_profile_picture.php on line 161
+[06-Feb-2026 10:00:46 Asia/Manila] PHP Warning:  Undefined array key "is_active" in C:\xampp\htdocs\bench_ojt_journey\admin\admin_profile.php on line 864
+[06-Feb-2026 10:01:00 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function imagecreatefrompng() in C:\xampp\htdocs\bench_ojt_journey\admin\upload_profile_picture.php:164
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\admin\upload_profile_picture.php on line 164
+[06-Feb-2026 10:01:04 Asia/Manila] PHP Warning:  Undefined array key "is_active" in C:\xampp\htdocs\bench_ojt_journey\admin\admin_profile.php on line 864
+[06-Feb-2026 14:10:31 Asia/Manila] PHP Warning:  Undefined array key "is_active" in C:\xampp\htdocs\bench_ojt_journey\admin\admin_profile.php on line 864
+[06-Feb-2026 14:10:38 Asia/Manila] PHP Warning:  Undefined array key "is_active" in C:\xampp\htdocs\bench_ojt_journey\admin\admin_profile.php on line 864
+[06-Feb-2026 14:12:06 Asia/Manila] PHP Warning:  Undefined array key "is_active" in C:\xampp\htdocs\bench_ojt_journey\admin\admin_profile.php on line 864
+[06-Feb-2026 14:48:39 Asia/Manila] PHP Warning:  Undefined array key "is_active" in C:\xampp\htdocs\bench_ojt_journey\admin\admin_profile.php on line 864
+[06-Feb-2026 14:48:46 Asia/Manila] PHP Warning:  Undefined array key "is_active" in C:\xampp\htdocs\bench_ojt_journey\admin\admin_profile.php on line 864
+[06-Feb-2026 14:53:24 Asia/Manila] PHP Warning:  Undefined array key "is_active" in C:\xampp\htdocs\bench_ojt_journey\admin\admin_profile.php on line 864
+[06-Feb-2026 14:57:26 Asia/Manila] PHP Warning:  Undefined array key "is_active" in C:\xampp\htdocs\bench_ojt_journey\admin\admin_profile.php on line 864
+[06-Feb-2026 14:57:35 Asia/Manila] PHP Warning:  Undefined array key "is_active" in C:\xampp\htdocs\bench_ojt_journey\admin\admin_profile.php on line 864
+[06-Feb-2026 16:02:08 Asia/Manila] PHP Warning:  Undefined array key "is_active" in C:\xampp\htdocs\bench_ojt_journey\admin\admin_profile.php on line 864
+[06-Feb-2026 16:15:28 Asia/Manila] PHP Warning:  Undefined array key "is_active" in C:\xampp\htdocs\bench_ojt_journey\admin\admin_profile.php on line 864
+[06-Feb-2026 19:18:34 Asia/Manila] Password reset error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'is_active' in 'where clause'
+[06-Feb-2026 19:18:37 Asia/Manila] Password reset error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'is_active' in 'where clause'
+[06-Feb-2026 19:18:43 Asia/Manila] Password reset error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'is_active' in 'where clause'
+[06-Feb-2026 19:23:43 Asia/Manila] Password reset error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'is_active' in 'where clause'
+[06-Feb-2026 19:23:56 Asia/Manila] Password reset error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'is_active' in 'where clause'
+[06-Feb-2026 19:24:07 Asia/Manila] Password reset error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'is_active' in 'where clause'
+[06-Feb-2026 19:24:08 Asia/Manila] Password reset error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'is_active' in 'where clause'
+[06-Feb-2026 19:24:08 Asia/Manila] Password reset error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'is_active' in 'where clause'
+[06-Feb-2026 19:24:08 Asia/Manila] Password reset error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'is_active' in 'where clause'
+[06-Feb-2026 19:24:08 Asia/Manila] Password reset error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'is_active' in 'where clause'
+[06-Feb-2026 19:24:29 Asia/Manila] Password reset error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'is_active' in 'where clause'
+[06-Feb-2026 19:25:22 Asia/Manila] Password reset error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'is_active' in 'where clause'
+[06-Feb-2026 19:27:19 Asia/Manila] Password reset error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'is_active' in 'where clause'
+[06-Feb-2026 19:27:20 Asia/Manila] Password reset error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'is_active' in 'where clause'
+[06-Feb-2026 19:29:35 Asia/Manila] Password reset error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'is_active' in 'where clause'
+[06-Feb-2026 19:32:46 Asia/Manila] Password reset error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'is_active' in 'where clause'
+[06-Feb-2026 19:32:56 Asia/Manila] Password reset error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'is_active' in 'where clause'
+[06-Feb-2026 21:43:49 Asia/Manila] PHP Warning:  fsockopen(): SSL operation failed with code 1. OpenSSL Error messages:
+error:0A000086:SSL routines::certificate verify failed in C:\xampp\htdocs\bench_ojt_journey\config\EmailHandler.php on line 118
+[06-Feb-2026 21:43:49 Asia/Manila] PHP Warning:  fsockopen(): Failed to enable crypto in C:\xampp\htdocs\bench_ojt_journey\config\EmailHandler.php on line 118
+[06-Feb-2026 21:43:49 Asia/Manila] PHP Warning:  fsockopen(): Unable to connect to ssl://smtp.gmail.com:465 (Unknown error) in C:\xampp\htdocs\bench_ojt_journey\config\EmailHandler.php on line 118
+[06-Feb-2026 21:47:14 Asia/Manila] PHP Warning:  fsockopen(): SSL operation failed with code 1. OpenSSL Error messages:
+error:0A000086:SSL routines::certificate verify failed in C:\xampp\htdocs\bench_ojt_journey\config\EmailHandler.php on line 118
+[06-Feb-2026 21:47:14 Asia/Manila] PHP Warning:  fsockopen(): Failed to enable crypto in C:\xampp\htdocs\bench_ojt_journey\config\EmailHandler.php on line 118
+[06-Feb-2026 21:47:14 Asia/Manila] PHP Warning:  fsockopen(): Unable to connect to ssl://smtp.gmail.com:465 (Unknown error) in C:\xampp\htdocs\bench_ojt_journey\config\EmailHandler.php on line 118
+[06-Feb-2026 21:49:53 Asia/Manila] PHP Warning:  fsockopen(): SSL operation failed with code 1. OpenSSL Error messages:
+error:0A000086:SSL routines::certificate verify failed in C:\xampp\htdocs\bench_ojt_journey\config\EmailHandler.php on line 118
+[06-Feb-2026 21:49:53 Asia/Manila] PHP Warning:  fsockopen(): Failed to enable crypto in C:\xampp\htdocs\bench_ojt_journey\config\EmailHandler.php on line 118
+[06-Feb-2026 21:49:53 Asia/Manila] PHP Warning:  fsockopen(): Unable to connect to ssl://smtp.gmail.com:465 (Unknown error) in C:\xampp\htdocs\bench_ojt_journey\config\EmailHandler.php on line 118
+[06-Feb-2026 21:51:52 Asia/Manila] PHP Warning:  fsockopen(): SSL operation failed with code 1. OpenSSL Error messages:
+error:0A000086:SSL routines::certificate verify failed in C:\xampp\htdocs\bench_ojt_journey\config\EmailHandler.php on line 118
+[06-Feb-2026 21:51:52 Asia/Manila] PHP Warning:  fsockopen(): Failed to enable crypto in C:\xampp\htdocs\bench_ojt_journey\config\EmailHandler.php on line 118
+[06-Feb-2026 21:51:52 Asia/Manila] PHP Warning:  fsockopen(): Unable to connect to ssl://smtp.gmail.com:465 (Unknown error) in C:\xampp\htdocs\bench_ojt_journey\config\EmailHandler.php on line 118
+[06-Feb-2026 21:57:21 Asia/Manila] === PASSWORD RESET REQUEST STARTED ===
+[06-Feb-2026 21:57:21 Asia/Manila] Request Method: POST
+[06-Feb-2026 21:57:21 Asia/Manila] POST Data: Array
+(
+    [csrf_token] => 263919000f8b579dea2367f16ab98e0055a22238a45aa49192862c40e46903a8
+    [email] => lipangbenjoy41@gmail.com
+)
+
+[06-Feb-2026 21:57:21 Asia/Manila] Email after sanitization: lipangbenjoy41@gmail.com
+[06-Feb-2026 21:57:21 Asia/Manila] PDO connection established
+[06-Feb-2026 21:57:22 Asia/Manila] Admin check result: Found
+[06-Feb-2026 21:57:22 Asia/Manila] User found: Array
+(
+    [id] => 9
+    [name] => benjoy d. lipanag
+    [email] => lipangbenjoy41@gmail.com
+)
+
+[06-Feb-2026 21:57:22 Asia/Manila] Generated OTP: 735766
+[06-Feb-2026 21:57:22 Asia/Manila] OTP expires at: 2026-02-06 22:07:22
+[06-Feb-2026 21:57:22 Asia/Manila] Deleted old OTPs: Success
+[06-Feb-2026 21:57:22 Asia/Manila] Inserted new OTP: Success
+[06-Feb-2026 21:57:22 Asia/Manila] Attempting to send email via EmailHandler...
+[06-Feb-2026 21:57:22 Asia/Manila] PHP Warning:  fsockopen(): SSL operation failed with code 1. OpenSSL Error messages:
+error:0A000086:SSL routines::certificate verify failed in C:\xampp\htdocs\bench_ojt_journey\config\EmailHandler.php on line 118
+[06-Feb-2026 21:57:22 Asia/Manila] PHP Warning:  fsockopen(): Failed to enable crypto in C:\xampp\htdocs\bench_ojt_journey\config\EmailHandler.php on line 118
+[06-Feb-2026 21:57:22 Asia/Manila] PHP Warning:  fsockopen(): Unable to connect to ssl://smtp.gmail.com:465 (Unknown error) in C:\xampp\htdocs\bench_ojt_journey\config\EmailHandler.php on line 118
+[06-Feb-2026 21:57:22 Asia/Manila] Email send result: Array
+(
+    [success] => 
+    [message] => SMTP connection failed:  (0)
+)
+
+[06-Feb-2026 21:57:22 Asia/Manila] Log file write: Success
+[06-Feb-2026 21:57:22 Asia/Manila] Activity logged successfully
+[06-Feb-2026 21:57:22 Asia/Manila] Running in DEVELOPMENT MODE
+[06-Feb-2026 21:57:55 Asia/Manila] PHP Warning:  fsockopen(): SSL operation failed with code 1. OpenSSL Error messages:
+error:0A000086:SSL routines::certificate verify failed in C:\xampp\htdocs\bench_ojt_journey\config\EmailHandler.php on line 118
+[06-Feb-2026 21:57:55 Asia/Manila] PHP Warning:  fsockopen(): Failed to enable crypto in C:\xampp\htdocs\bench_ojt_journey\config\EmailHandler.php on line 118
+[06-Feb-2026 21:57:55 Asia/Manila] PHP Warning:  fsockopen(): Unable to connect to ssl://smtp.gmail.com:465 (Unknown error) in C:\xampp\htdocs\bench_ojt_journey\config\EmailHandler.php on line 118
+[06-Feb-2026 21:58:17 Asia/Manila] PHP Warning:  fsockopen(): SSL operation failed with code 1. OpenSSL Error messages:
+error:0A000086:SSL routines::certificate verify failed in C:\xampp\htdocs\bench_ojt_journey\config\EmailHandler.php on line 118
+[06-Feb-2026 21:58:17 Asia/Manila] PHP Warning:  fsockopen(): Failed to enable crypto in C:\xampp\htdocs\bench_ojt_journey\config\EmailHandler.php on line 118
+[06-Feb-2026 21:58:17 Asia/Manila] PHP Warning:  fsockopen(): Unable to connect to ssl://smtp.gmail.com:465 (Unknown error) in C:\xampp\htdocs\bench_ojt_journey\config\EmailHandler.php on line 118
+[06-Feb-2026 21:59:11 Asia/Manila] === PASSWORD RESET REQUEST STARTED ===
+[06-Feb-2026 21:59:11 Asia/Manila] Request Method: POST
+[06-Feb-2026 21:59:11 Asia/Manila] POST Data: Array
+(
+    [csrf_token] => 263919000f8b579dea2367f16ab98e0055a22238a45aa49192862c40e46903a8
+    [email] => lipangbenjoy41@gmail.com
+)
+
+[06-Feb-2026 21:59:11 Asia/Manila] Email after sanitization: lipangbenjoy41@gmail.com
+[06-Feb-2026 21:59:11 Asia/Manila] PDO connection established
+[06-Feb-2026 21:59:11 Asia/Manila] Admin check result: Found
+[06-Feb-2026 21:59:11 Asia/Manila] User found: Array
+(
+    [id] => 9
+    [name] => benjoy d. lipanag
+    [email] => lipangbenjoy41@gmail.com
+)
+
+[06-Feb-2026 21:59:11 Asia/Manila] Generated OTP: 133279
+[06-Feb-2026 21:59:11 Asia/Manila] OTP expires at: 2026-02-06 22:09:11
+[06-Feb-2026 21:59:11 Asia/Manila] Deleted old OTPs: Success
+[06-Feb-2026 21:59:11 Asia/Manila] Inserted new OTP: Success
+[06-Feb-2026 21:59:11 Asia/Manila] Attempting to send email via EmailHandler...
+[06-Feb-2026 21:59:11 Asia/Manila] PHP Warning:  fsockopen(): SSL operation failed with code 1. OpenSSL Error messages:
+error:0A000086:SSL routines::certificate verify failed in C:\xampp\htdocs\bench_ojt_journey\config\EmailHandler.php on line 118
+[06-Feb-2026 21:59:11 Asia/Manila] PHP Warning:  fsockopen(): Failed to enable crypto in C:\xampp\htdocs\bench_ojt_journey\config\EmailHandler.php on line 118
+[06-Feb-2026 21:59:11 Asia/Manila] PHP Warning:  fsockopen(): Unable to connect to ssl://smtp.gmail.com:465 (Unknown error) in C:\xampp\htdocs\bench_ojt_journey\config\EmailHandler.php on line 118
+[06-Feb-2026 21:59:11 Asia/Manila] Email send result: Array
+(
+    [success] => 
+    [message] => SMTP connection failed:  (0)
+)
+
+[06-Feb-2026 21:59:11 Asia/Manila] Log file write: Success
+[06-Feb-2026 21:59:11 Asia/Manila] Activity logged successfully
+[06-Feb-2026 21:59:11 Asia/Manila] Running in DEVELOPMENT MODE
+[06-Feb-2026 22:00:00 Asia/Manila] === PASSWORD RESET REQUEST STARTED ===
+[06-Feb-2026 22:00:00 Asia/Manila] Request Method: POST
+[06-Feb-2026 22:00:00 Asia/Manila] POST Data: Array
+(
+    [csrf_token] => 263919000f8b579dea2367f16ab98e0055a22238a45aa49192862c40e46903a8
+    [email] => lipangbenjoy41@gmail.com
+)
+
+[06-Feb-2026 22:00:00 Asia/Manila] Email after sanitization: lipangbenjoy41@gmail.com
+[06-Feb-2026 22:00:00 Asia/Manila] PDO connection established
+[06-Feb-2026 22:00:00 Asia/Manila] Admin check result: Found
+[06-Feb-2026 22:00:00 Asia/Manila] User found: Array
+(
+    [id] => 9
+    [name] => benjoy d. lipanag
+    [email] => lipangbenjoy41@gmail.com
+)
+
+[06-Feb-2026 22:00:00 Asia/Manila] Generated OTP: 337017
+[06-Feb-2026 22:00:00 Asia/Manila] OTP expires at: 2026-02-06 22:10:00
+[06-Feb-2026 22:00:00 Asia/Manila] Deleted old OTPs: Success
+[06-Feb-2026 22:00:00 Asia/Manila] Inserted new OTP: Success
+[06-Feb-2026 22:00:00 Asia/Manila] Attempting to send email via EmailHandler...
+[06-Feb-2026 22:00:01 Asia/Manila] PHP Warning:  fsockopen(): SSL operation failed with code 1. OpenSSL Error messages:
+error:0A000086:SSL routines::certificate verify failed in C:\xampp\htdocs\bench_ojt_journey\config\EmailHandler.php on line 118
+[06-Feb-2026 22:00:01 Asia/Manila] PHP Warning:  fsockopen(): Failed to enable crypto in C:\xampp\htdocs\bench_ojt_journey\config\EmailHandler.php on line 118
+[06-Feb-2026 22:00:01 Asia/Manila] PHP Warning:  fsockopen(): Unable to connect to ssl://smtp.gmail.com:465 (Unknown error) in C:\xampp\htdocs\bench_ojt_journey\config\EmailHandler.php on line 118
+[06-Feb-2026 22:00:01 Asia/Manila] Email send result: Array
+(
+    [success] => 
+    [message] => SMTP connection failed:  (0)
+)
+
+[06-Feb-2026 22:00:01 Asia/Manila] Log file write: Success
+[06-Feb-2026 22:00:01 Asia/Manila] Activity logged successfully
+[06-Feb-2026 22:00:01 Asia/Manila] Running in DEVELOPMENT MODE
+[06-Feb-2026 22:03:21 Asia/Manila] === PASSWORD RESET REQUEST STARTED ===
+[06-Feb-2026 22:03:21 Asia/Manila] Request Method: POST
+[06-Feb-2026 22:03:21 Asia/Manila] POST Data: Array
+(
+    [csrf_token] => 263919000f8b579dea2367f16ab98e0055a22238a45aa49192862c40e46903a8
+    [email] => lipangbenjoy41@gmail.com
+)
+
+[06-Feb-2026 22:03:21 Asia/Manila] Email after sanitization: lipangbenjoy41@gmail.com
+[06-Feb-2026 22:03:21 Asia/Manila] PDO connection established
+[06-Feb-2026 22:03:21 Asia/Manila] Admin check result: Found
+[06-Feb-2026 22:03:21 Asia/Manila] User found: Array
+(
+    [id] => 9
+    [name] => benjoy d. lipanag
+    [email] => lipangbenjoy41@gmail.com
+)
+
+[06-Feb-2026 22:03:21 Asia/Manila] Generated OTP: 895178
+[06-Feb-2026 22:03:21 Asia/Manila] OTP expires at: 2026-02-06 22:13:21
+[06-Feb-2026 22:03:21 Asia/Manila] Deleted old OTPs: Success
+[06-Feb-2026 22:03:21 Asia/Manila] Inserted new OTP: Success
+[06-Feb-2026 22:03:21 Asia/Manila] Attempting to send email via EmailHandler...
+[06-Feb-2026 22:03:22 Asia/Manila] PHP Warning:  fsockopen(): SSL operation failed with code 1. OpenSSL Error messages:
+error:0A000086:SSL routines::certificate verify failed in C:\xampp\htdocs\bench_ojt_journey\config\EmailHandler.php on line 118
+[06-Feb-2026 22:03:22 Asia/Manila] PHP Warning:  fsockopen(): Failed to enable crypto in C:\xampp\htdocs\bench_ojt_journey\config\EmailHandler.php on line 118
+[06-Feb-2026 22:03:22 Asia/Manila] PHP Warning:  fsockopen(): Unable to connect to ssl://smtp.gmail.com:465 (Unknown error) in C:\xampp\htdocs\bench_ojt_journey\config\EmailHandler.php on line 118
+[06-Feb-2026 22:03:22 Asia/Manila] Email send result: Array
+(
+    [success] => 
+    [message] => SMTP connection failed:  (0)
+)
+
+[06-Feb-2026 22:03:22 Asia/Manila] Log file write: Success
+[06-Feb-2026 22:03:22 Asia/Manila] Activity logged successfully
+[06-Feb-2026 22:03:22 Asia/Manila] Running in DEVELOPMENT MODE
+[06-Feb-2026 22:03:59 Asia/Manila] PHP Warning:  fsockopen(): SSL operation failed with code 1. OpenSSL Error messages:
+error:0A000086:SSL routines::certificate verify failed in C:\xampp\htdocs\bench_ojt_journey\config\EmailHandler.php on line 118
+[06-Feb-2026 22:03:59 Asia/Manila] PHP Warning:  fsockopen(): Failed to enable crypto in C:\xampp\htdocs\bench_ojt_journey\config\EmailHandler.php on line 118
+[06-Feb-2026 22:03:59 Asia/Manila] PHP Warning:  fsockopen(): Unable to connect to ssl://smtp.gmail.com:465 (Unknown error) in C:\xampp\htdocs\bench_ojt_journey\config\EmailHandler.php on line 118
+[06-Feb-2026 22:10:47 Asia/Manila] === PASSWORD RESET REQUEST STARTED ===
+[06-Feb-2026 22:10:47 Asia/Manila] Request Method: POST
+[06-Feb-2026 22:10:47 Asia/Manila] POST Data: Array
+(
+    [csrf_token] => 263919000f8b579dea2367f16ab98e0055a22238a45aa49192862c40e46903a8
+    [email] => lipangbenjoy41@gmail.com
+)
+
+[06-Feb-2026 22:10:47 Asia/Manila] Email after sanitization: lipangbenjoy41@gmail.com
+[06-Feb-2026 22:10:47 Asia/Manila] PDO connection established
+[06-Feb-2026 22:10:47 Asia/Manila] Admin check result: Found
+[06-Feb-2026 22:10:47 Asia/Manila] User found: Array
+(
+    [id] => 9
+    [name] => benjoy d. lipanag
+    [email] => lipangbenjoy41@gmail.com
+)
+
+[06-Feb-2026 22:10:47 Asia/Manila] Generated OTP: 966517
+[06-Feb-2026 22:10:47 Asia/Manila] OTP expires at: 2026-02-06 22:20:47
+[06-Feb-2026 22:10:47 Asia/Manila] Deleted old OTPs: Success
+[06-Feb-2026 22:10:47 Asia/Manila] Inserted new OTP: Success
+[06-Feb-2026 22:10:47 Asia/Manila] Attempting to send email via EmailHandler...
+[06-Feb-2026 22:10:50 Asia/Manila] Email send result: Array
+(
+    [success] => 1
+    [message] => OTP sent successfully to lipangbenjoy41@gmail.com
+)
+
+[06-Feb-2026 22:10:50 Asia/Manila] Log file write: Success
+[06-Feb-2026 22:10:50 Asia/Manila] Activity logged successfully
+[06-Feb-2026 22:10:50 Asia/Manila] Running in DEVELOPMENT MODE
+[06-Feb-2026 22:12:55 Asia/Manila] === PASSWORD RESET REQUEST STARTED ===
+[06-Feb-2026 22:12:55 Asia/Manila] Request Method: POST
+[06-Feb-2026 22:12:55 Asia/Manila] POST Data: Array
+(
+    [csrf_token] => 263919000f8b579dea2367f16ab98e0055a22238a45aa49192862c40e46903a8
+    [email] => lipangbenjoy41@gmail.com
+)
+
+[06-Feb-2026 22:12:55 Asia/Manila] Email after sanitization: lipangbenjoy41@gmail.com
+[06-Feb-2026 22:12:55 Asia/Manila] PDO connection established
+[06-Feb-2026 22:12:55 Asia/Manila] Admin check result: Found
+[06-Feb-2026 22:12:55 Asia/Manila] User found: Array
+(
+    [id] => 9
+    [name] => benjoy d. lipanag
+    [email] => lipangbenjoy41@gmail.com
+)
+
+[06-Feb-2026 22:12:55 Asia/Manila] Generated OTP: 601450
+[06-Feb-2026 22:12:55 Asia/Manila] OTP expires at: 2026-02-06 22:22:55
+[06-Feb-2026 22:12:55 Asia/Manila] Deleted old OTPs: Success
+[06-Feb-2026 22:12:55 Asia/Manila] Inserted new OTP: Success
+[06-Feb-2026 22:12:55 Asia/Manila] Attempting to send email via EmailHandler...
+[06-Feb-2026 22:12:58 Asia/Manila] Email send result: Array
+(
+    [success] => 1
+    [message] => OTP sent successfully to lipangbenjoy41@gmail.com
+)
+
+[06-Feb-2026 22:12:58 Asia/Manila] Log file write: Success
+[06-Feb-2026 22:12:58 Asia/Manila] Activity logged successfully
+[06-Feb-2026 22:12:58 Asia/Manila] Running in DEVELOPMENT MODE
+[06-Feb-2026 22:16:12 Asia/Manila] === PASSWORD RESET REQUEST STARTED ===
+[06-Feb-2026 22:16:12 Asia/Manila] Request Method: POST
+[06-Feb-2026 22:16:12 Asia/Manila] POST Data: Array
+(
+    [csrf_token] => 263919000f8b579dea2367f16ab98e0055a22238a45aa49192862c40e46903a8
+    [email] => lipangbenjoy41@gmail.com
+)
+
+[06-Feb-2026 22:16:12 Asia/Manila] Email after sanitization: lipangbenjoy41@gmail.com
+[06-Feb-2026 22:16:12 Asia/Manila] PDO connection established
+[06-Feb-2026 22:16:12 Asia/Manila] Admin check result: Found
+[06-Feb-2026 22:16:12 Asia/Manila] User found: Array
+(
+    [id] => 9
+    [name] => benjoy d. lipanag
+    [email] => lipangbenjoy41@gmail.com
+)
+
+[06-Feb-2026 22:16:12 Asia/Manila] Generated OTP: 334402
+[06-Feb-2026 22:16:12 Asia/Manila] OTP expires at: 2026-02-06 22:26:12
+[06-Feb-2026 22:16:12 Asia/Manila] Deleted old OTPs: Success
+[06-Feb-2026 22:16:12 Asia/Manila] Inserted new OTP: Success
+[06-Feb-2026 22:16:12 Asia/Manila] Attempting to send email via EmailHandler...
+[06-Feb-2026 22:16:15 Asia/Manila] Email send result: Array
+(
+    [success] => 1
+    [message] => OTP sent successfully to lipangbenjoy41@gmail.com
+)
+
+[06-Feb-2026 22:16:15 Asia/Manila] Log file write: Success
+[06-Feb-2026 22:16:15 Asia/Manila] Activity logged successfully
+[06-Feb-2026 22:16:15 Asia/Manila] Running in DEVELOPMENT MODE
+[06-Feb-2026 22:16:15 Asia/Manila] Gmail IS configured and email sent - redirecting without modal
+[06-Feb-2026 22:19:57 Asia/Manila] === PASSWORD RESET REQUEST STARTED ===
+[06-Feb-2026 22:19:57 Asia/Manila] Request Method: POST
+[06-Feb-2026 22:19:57 Asia/Manila] POST Data: Array
+(
+    [csrf_token] => 22c1fc4bb0a25961c7ebe9c0e57cd8485b224d36a1508112f94a5a1c4f172cdd
+    [email] => nitanyaho01@gmail.com
+)
+
+[06-Feb-2026 22:19:57 Asia/Manila] Email after sanitization: nitanyaho01@gmail.com
+[06-Feb-2026 22:19:57 Asia/Manila] PDO connection established
+[06-Feb-2026 22:19:57 Asia/Manila] Admin check result: Not found
+[06-Feb-2026 22:19:57 Asia/Manila] User check result: Found
+[06-Feb-2026 22:19:57 Asia/Manila] User found: Array
+(
+    [id] => 46
+    [name] => nitnayaho hjah
+    [email] => nitanyaho01@gmail.com
+)
+
+[06-Feb-2026 22:19:57 Asia/Manila] Generated OTP: 677597
+[06-Feb-2026 22:19:57 Asia/Manila] OTP expires at: 2026-02-06 22:29:57
+[06-Feb-2026 22:19:57 Asia/Manila] Deleted old OTPs: Success
+[06-Feb-2026 22:19:57 Asia/Manila] Inserted new OTP: Success
+[06-Feb-2026 22:19:57 Asia/Manila] Attempting to send email via EmailHandler...
+[06-Feb-2026 22:20:00 Asia/Manila] Email send result: Array
+(
+    [success] => 1
+    [message] => OTP sent successfully to nitanyaho01@gmail.com
+)
+
+[06-Feb-2026 22:20:00 Asia/Manila] Log file write: Success
+[06-Feb-2026 22:20:00 Asia/Manila] Activity logged successfully
+[06-Feb-2026 22:20:00 Asia/Manila] Running in DEVELOPMENT MODE
+[06-Feb-2026 22:20:00 Asia/Manila] Gmail IS configured and email sent - redirecting without modal
+[07-Feb-2026 03:39:21 Asia/Manila] === PASSWORD RESET REQUEST STARTED ===
+[07-Feb-2026 03:39:21 Asia/Manila] Request Method: POST
+[07-Feb-2026 03:39:21 Asia/Manila] POST Data: Array
+(
+    [csrf_token] => 5f58b0468d96f296fdf59883634e323a98fff39f4abab4606aa4ae424a98abb3
+    [email] => btsol@gmail.com
+)
+
+[07-Feb-2026 03:39:21 Asia/Manila] Email after sanitization: btsol@gmail.com
+[07-Feb-2026 03:39:21 Asia/Manila] PDO connection established
+[07-Feb-2026 03:39:22 Asia/Manila] Admin check result: Not found
+[07-Feb-2026 03:39:22 Asia/Manila] User check result: Not found
+[07-Feb-2026 03:40:51 Asia/Manila] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in C:\xampp\htdocs\bench_ojt_journey\user\progress.php on line 501
+[07-Feb-2026 03:41:34 Asia/Manila] PHP Warning:  Undefined array key "is_active" in C:\xampp\htdocs\bench_ojt_journey\admin\admin_profile.php on line 864
+[07-Feb-2026 05:16:11 Asia/Manila] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in C:\xampp\htdocs\bench_ojt_journey\user\progress.php on line 501
+[07-Feb-2026 05:20:23 Asia/Manila] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in C:\xampp\htdocs\bench_ojt_journey\user\progress.php on line 501
+[07-Feb-2026 06:27:13 Asia/Manila] PHP Fatal error:  Cannot redeclare getUnreadNotificationCount() (previously declared in C:\xampp\htdocs\bench_ojt_journey\includes\sidebar.php:43) in C:\xampp\htdocs\bench_ojt_journey\includes\session.php on line 260
+[07-Feb-2026 06:27:24 Asia/Manila] PHP Fatal error:  Cannot redeclare getUnreadNotificationCount() (previously declared in C:\xampp\htdocs\bench_ojt_journey\includes\sidebar.php:43) in C:\xampp\htdocs\bench_ojt_journey\includes\session.php on line 260
+[07-Feb-2026 06:27:25 Asia/Manila] PHP Fatal error:  Cannot redeclare getUnreadNotificationCount() (previously declared in C:\xampp\htdocs\bench_ojt_journey\includes\sidebar.php:43) in C:\xampp\htdocs\bench_ojt_journey\includes\session.php on line 260
+[07-Feb-2026 06:27:27 Asia/Manila] PHP Fatal error:  Cannot redeclare getUnreadNotificationCount() (previously declared in C:\xampp\htdocs\bench_ojt_journey\includes\sidebar.php:43) in C:\xampp\htdocs\bench_ojt_journey\includes\session.php on line 260
+[07-Feb-2026 06:40:52 Asia/Manila] PHP Fatal error:  Cannot redeclare getUnreadNotificationCount() (previously declared in C:\xampp\htdocs\bench_ojt_journey\includes\sidebar.php:33) in C:\xampp\htdocs\bench_ojt_journey\includes\session.php on line 260
+[07-Feb-2026 06:40:54 Asia/Manila] PHP Fatal error:  Cannot redeclare getUnreadNotificationCount() (previously declared in C:\xampp\htdocs\bench_ojt_journey\includes\sidebar.php:33) in C:\xampp\htdocs\bench_ojt_journey\includes\session.php on line 260
+[07-Feb-2026 06:40:55 Asia/Manila] PHP Fatal error:  Cannot redeclare getUnreadNotificationCount() (previously declared in C:\xampp\htdocs\bench_ojt_journey\includes\sidebar.php:33) in C:\xampp\htdocs\bench_ojt_journey\includes\session.php on line 260
+[07-Feb-2026 06:42:47 Asia/Manila] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in C:\xampp\htdocs\bench_ojt_journey\user\progress.php on line 501
+[07-Feb-2026 06:45:20 Asia/Manila] Task 91: No working days calculated. Progress set to: 100%
+[07-Feb-2026 06:45:20 Asia/Manila] Task 91 progress updated: 12 completed hrs, 100% complete (1/1 entries completed)
+[07-Feb-2026 07:00:52 Asia/Manila] PHP Warning:  Undefined array key "is_active" in C:\xampp\htdocs\bench_ojt_journey\admin\admin_profile.php on line 864
+[07-Feb-2026 07:02:22 Asia/Manila] === PASSWORD RESET REQUEST STARTED ===
+[07-Feb-2026 07:02:22 Asia/Manila] Request Method: POST
+[07-Feb-2026 07:02:22 Asia/Manila] POST Data: Array
+(
+    [csrf_token] => ca7c2f360a64919ab2759c5b031d60026addc45a3e3d0d7cfb695e3a88387099
+    [email] => lipangbenjoy41@gmail.com
+)
+
+[07-Feb-2026 07:02:22 Asia/Manila] Email after sanitization: lipangbenjoy41@gmail.com
+[07-Feb-2026 07:02:22 Asia/Manila] PDO connection established
+[07-Feb-2026 07:02:22 Asia/Manila] Admin check result: Found
+[07-Feb-2026 07:02:22 Asia/Manila] User found: Array
+(
+    [id] => 9
+    [name] => benjoy d. lipanag
+    [email] => lipangbenjoy41@gmail.com
+)
+
+[07-Feb-2026 07:02:22 Asia/Manila] Generated OTP: 318816
+[07-Feb-2026 07:02:22 Asia/Manila] OTP expires at: 2026-02-07 07:12:22
+[07-Feb-2026 07:02:22 Asia/Manila] Deleted old OTPs: Success
+[07-Feb-2026 07:02:22 Asia/Manila] Inserted new OTP: Success
+[07-Feb-2026 07:02:22 Asia/Manila] Attempting to send email via EmailHandler...
+[07-Feb-2026 07:02:25 Asia/Manila] Email send result: Array
+(
+    [success] => 1
+    [message] => OTP sent successfully to lipangbenjoy41@gmail.com
+)
+
+[07-Feb-2026 07:02:25 Asia/Manila] Log file write: Success
+[07-Feb-2026 07:02:25 Asia/Manila] Activity logged successfully
+[07-Feb-2026 07:02:25 Asia/Manila] Running in DEVELOPMENT MODE
+[07-Feb-2026 07:02:25 Asia/Manila] Gmail IS configured and email sent - redirecting without modal
+[07-Feb-2026 10:12:40 Asia/Manila] PHP Warning:  Undefined array key "is_active" in C:\xampp\htdocs\bench_ojt_journey\admin\admin_profile.php on line 864
+[07-Feb-2026 10:17:09 Asia/Manila] Task 93: Using date range (67 working days = 536 hrs). Completed hours: 15 hrs = 2.8%
+[07-Feb-2026 10:17:09 Asia/Manila] Task 93 progress updated: 15 completed hrs, 2.8% complete (1/1 entries completed)
+[07-Feb-2026 10:47:56 Asia/Manila] Task 93: Using date range (67 working days = 536 hrs). Completed hours: 27 hrs = 5.04%
+[07-Feb-2026 10:47:56 Asia/Manila] Task 93 progress updated: 27 completed hrs, 5.04% complete (2/2 entries completed)
+[07-Feb-2026 11:25:34 Asia/Manila] Task 93: Using date range (67 working days = 536 hrs). Completed hours: 39 hrs = 7.28%
+[07-Feb-2026 11:25:34 Asia/Manila] Task 93 progress updated: 39 completed hrs, 7.28% complete (3/3 entries completed)
+[07-Feb-2026 11:30:56 Asia/Manila] PHP Warning:  Undefined array key "is_active" in C:\xampp\htdocs\bench_ojt_journey\admin\admin_profile.php on line 864
+[07-Feb-2026 11:35:42 Asia/Manila] Task 93: Using date range (67 working days = 536 hrs). Completed hours: 52 hrs = 9.7%
+[07-Feb-2026 11:35:42 Asia/Manila] Task 93 progress updated: 52 completed hrs, 9.7% complete (4/4 entries completed)
+[07-Feb-2026 11:37:22 Asia/Manila] PHP Warning:  Undefined array key "is_active" in C:\xampp\htdocs\bench_ojt_journey\admin\admin_profile.php on line 864
+[07-Feb-2026 11:38:03 Asia/Manila] PHP Warning:  Undefined array key "is_active" in C:\xampp\htdocs\bench_ojt_journey\admin\admin_profile.php on line 864
+[07-Feb-2026 11:42:47 Asia/Manila] Task 93: Using date range (67 working days = 536 hrs). Completed hours: 68 hrs = 12.69%
+[07-Feb-2026 11:42:47 Asia/Manila] Task 93 progress updated: 68 completed hrs, 12.69% complete (5/5 entries completed)
+[07-Feb-2026 11:47:06 Asia/Manila] PHP Warning:  Undefined array key "is_active" in C:\xampp\htdocs\bench_ojt_journey\admin\admin_profile.php on line 864
+[07-Feb-2026 13:59:57 Asia/Manila] PHP Warning:  Undefined array key "is_active" in C:\xampp\htdocs\bench_ojt_journey\admin\admin_profile.php on line 864
+[07-Feb-2026 15:41:39 Asia/Manila] PHP Warning:  Undefined array key "is_active" in C:\xampp\htdocs\bench_ojt_journey\admin\admin_profile.php on line 864
+[07-Feb-2026 16:42:32 Asia/Manila] Task 93: Using date range (67 working days = 536 hrs). Completed hours: 80 hrs = 14.93%
+[07-Feb-2026 16:42:32 Asia/Manila] Task 93 progress updated: 80 completed hrs, 14.93% complete (6/6 entries completed)
+[07-Feb-2026 17:02:29 Asia/Manila] Task 93: Using date range (67 working days = 536 hrs). Completed hours: 80 hrs = 14.93%
+[07-Feb-2026 17:02:29 Asia/Manila] Task 93 progress updated: 80 completed hrs, 14.93% complete (6/6 entries completed)
+[07-Feb-2026 17:02:51 Asia/Manila] Task 93: Using date range (67 working days = 536 hrs). Completed hours: 95 hrs = 17.72%
+[07-Feb-2026 17:02:51 Asia/Manila] Task 93 progress updated: 95 completed hrs, 17.72% complete (7/7 entries completed)
+[07-Feb-2026 17:13:42 Asia/Manila] Task 94: No working days calculated. Progress set to: 100%
+[07-Feb-2026 17:13:42 Asia/Manila] Task 94 progress updated: 12 completed hrs, 100% complete (1/1 entries completed)
+[07-Feb-2026 17:19:08 Asia/Manila] Task 95: Using date range (45 working days = 360 hrs). Completed hours: 16 hrs = 4.44%
+[07-Feb-2026 17:19:08 Asia/Manila] Task 95 progress updated: 16 completed hrs, 4.44% complete (1/1 entries completed)
+[07-Feb-2026 17:20:07 Asia/Manila] Task 95: Using date range (45 working days = 360 hrs). Completed hours: 28 hrs = 7.78%
+[07-Feb-2026 17:20:07 Asia/Manila] Task 95 progress updated: 28 completed hrs, 7.78% complete (2/2 entries completed)
+[07-Feb-2026 17:24:36 Asia/Manila] Task 96: Using date range (65 working days = 520 hrs). Completed hours: 6 hrs = 1.15%
+[07-Feb-2026 17:24:36 Asia/Manila] Task 96 progress updated: 6 completed hrs, 1.15% complete (1/1 entries completed)
+[07-Feb-2026 17:25:29 Asia/Manila] Task 96: Using date range (65 working days = 520 hrs). Completed hours: 22 hrs = 4.23%
+[07-Feb-2026 17:25:29 Asia/Manila] Task 96 progress updated: 22 completed hrs, 4.23% complete (2/2 entries completed)
+[07-Feb-2026 18:52:56 Asia/Manila] Task 96: Using date range (65 working days = 520 hrs). Completed hours: 34 hrs = 6.54%
+[07-Feb-2026 18:52:56 Asia/Manila] Task 96 progress updated: 34 completed hrs, 6.54% complete (3/3 entries completed)
+[07-Feb-2026 18:53:37 Asia/Manila] Task 96: Using date range (65 working days = 520 hrs). Completed hours: 38 hrs = 7.31%
+[07-Feb-2026 18:53:37 Asia/Manila] Task 96 progress updated: 38 completed hrs, 7.31% complete (4/4 entries completed)
+[07-Feb-2026 19:01:56 Asia/Manila] Task 96: Using date range (65 working days = 520 hrs). Completed hours: 50 hrs = 9.62%
+[07-Feb-2026 19:01:56 Asia/Manila] Task 96 progress updated: 50 completed hrs, 9.62% complete (5/5 entries completed)
+[07-Feb-2026 19:14:11 Asia/Manila] Task 96: Using date range (65 working days = 520 hrs). Completed hours: 62 hrs = 11.92%
+[07-Feb-2026 19:14:11 Asia/Manila] Task 96 progress updated: 62 completed hrs, 11.92% complete (6/6 entries completed)
+[07-Feb-2026 19:17:50 Asia/Manila] Task 96: Using date range (65 working days = 520 hrs). Completed hours: 50 hrs = 9.62%
+[07-Feb-2026 19:17:50 Asia/Manila] Task 96 progress updated: 50 completed hrs, 9.62% complete (5/5 entries completed)
+[07-Feb-2026 19:17:53 Asia/Manila] Task 96: Using date range (65 working days = 520 hrs). Completed hours: 46 hrs = 8.85%
+[07-Feb-2026 19:17:53 Asia/Manila] Task 96 progress updated: 46 completed hrs, 8.85% complete (4/4 entries completed)
+[07-Feb-2026 19:18:45 Asia/Manila] Task 96: Using date range (65 working days = 520 hrs). Completed hours: 34 hrs = 6.54%
+[07-Feb-2026 19:18:45 Asia/Manila] Task 96 progress updated: 34 completed hrs, 6.54% complete (3/3 entries completed)
+[07-Feb-2026 19:18:48 Asia/Manila] Task 96: Using date range (65 working days = 520 hrs). Completed hours: 28 hrs = 5.38%
+[07-Feb-2026 19:18:48 Asia/Manila] Task 96 progress updated: 28 completed hrs, 5.38% complete (2/2 entries completed)
+[07-Feb-2026 19:18:51 Asia/Manila] Task 96: Using date range (65 working days = 520 hrs). Completed hours: 12 hrs = 2.31%
+[07-Feb-2026 19:18:51 Asia/Manila] Task 96 progress updated: 12 completed hrs, 2.31% complete (1/1 entries completed)
+[07-Feb-2026 19:18:55 Asia/Manila] Task 96: Using date range (65 working days = 520 hrs). Completed hours: 0 hrs = 0%
+[07-Feb-2026 19:18:55 Asia/Manila] Task 96 progress updated: 0 completed hrs, 0% complete (0/0 entries completed)
+[07-Feb-2026 19:22:41 Asia/Manila] Task 97: Using date range (67 working days = 536 hrs). Completed hours: 16 hrs = 2.99%
+[07-Feb-2026 19:22:41 Asia/Manila] Task 97 progress updated: 16 completed hrs, 2.99% complete (1/1 entries completed)
+[07-Feb-2026 19:24:57 Asia/Manila] Task 97: Using date range (67 working days = 536 hrs). Completed hours: 26 hrs = 4.85%
+[07-Feb-2026 19:24:57 Asia/Manila] Task 97 progress updated: 26 completed hrs, 4.85% complete (2/2 entries completed)
+[07-Feb-2026 20:47:52 Asia/Manila] ==== PROFILE PICTURE UPLOAD ATTEMPT ====
+[07-Feb-2026 20:47:52 Asia/Manila] File error code: 0
+[07-Feb-2026 20:47:52 Asia/Manila] File type: image/png
+[07-Feb-2026 20:47:52 Asia/Manila] File size: 609076
+[07-Feb-2026 20:47:52 Asia/Manila] File name: Screenshot 2023-10-28 141609 - Copy.png
+[07-Feb-2026 20:47:52 Asia/Manila] Temp file: C:\xampp\tmp\php766A.tmp
+[07-Feb-2026 20:47:52 Asia/Manila] Temp file exists: YES
+[07-Feb-2026 20:47:52 Asia/Manila] Upload dir writable: YES
+[07-Feb-2026 20:47:52 Asia/Manila] Target file path: ../uploads/profile_pictures/profile_49_1770468472.png
+[07-Feb-2026 20:47:52 Asia/Manila] File successfully moved to: ../uploads/profile_pictures/profile_49_1770468472.png
+[07-Feb-2026 20:47:52 Asia/Manila] File exists at location: YES
+[07-Feb-2026 20:47:52 Asia/Manila] Web path: uploads/profile_pictures/profile_49_1770468472.png
+[07-Feb-2026 20:47:52 Asia/Manila] Database updated successfully
+[07-Feb-2026 20:47:52 Asia/Manila] User data refreshed. Profile picture: uploads/profile_pictures/profile_49_1770468472.png
+[07-Feb-2026 20:47:52 Asia/Manila] SUCCESS: Profile picture updated
+[08-Feb-2026 02:11:34 Asia/Manila] Task 97: Using date range (67 working days = 536 hrs). Completed hours: 42 hrs = 7.84%
+[08-Feb-2026 02:11:34 Asia/Manila] Task 97 progress updated: 42 completed hrs, 7.84% complete (3/3 entries completed)
+[08-Feb-2026 02:14:00 Asia/Manila] PHP Warning:  Undefined array key "is_active" in C:\xampp\htdocs\bench_ojt_journey\admin\admin_profile.php on line 864
+[08-Feb-2026 02:14:09 Asia/Manila] PHP Warning:  Undefined array key "is_active" in C:\xampp\htdocs\bench_ojt_journey\admin\admin_profile.php on line 864
+[08-Feb-2026 02:15:02 Asia/Manila] PHP Warning:  Undefined array key "is_active" in C:\xampp\htdocs\bench_ojt_journey\admin\admin_profile.php on line 864
+[08-Feb-2026 02:15:21 Asia/Manila] PHP Warning:  Undefined array key "is_active" in C:\xampp\htdocs\bench_ojt_journey\admin\admin_profile.php on line 864
+[08-Feb-2026 02:16:14 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function imagecreatefrompng() in C:\xampp\htdocs\bench_ojt_journey\admin\upload_profile_picture.php:164
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\admin\upload_profile_picture.php on line 164
+[08-Feb-2026 02:27:43 Asia/Manila] PHP Warning:  include(components/admin_navbar.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\admin_profile.php on line 554
+[08-Feb-2026 02:27:43 Asia/Manila] PHP Warning:  include(): Failed opening 'components/admin_navbar.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\admin_profile.php on line 554
+[08-Feb-2026 02:27:43 Asia/Manila] PHP Warning:  include(components/admin_sidebar.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\admin_profile.php on line 555
+[08-Feb-2026 02:27:43 Asia/Manila] PHP Warning:  include(): Failed opening 'components/admin_sidebar.php' for inclusion (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\bench_ojt_journey\admin\admin_profile.php on line 555
+[08-Feb-2026 02:28:29 Asia/Manila] PHP Warning:  Undefined array key "is_active" in C:\xampp\htdocs\bench_ojt_journey\admin\admin_profile.php on line 864
+[08-Feb-2026 02:34:16 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function imagecreatefrompng() in C:\xampp\htdocs\bench_ojt_journey\admin\upload_profile_picture.php:169
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\admin\upload_profile_picture.php on line 169
+[08-Feb-2026 02:36:12 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function imagecreatefrompng() in C:\xampp\htdocs\bench_ojt_journey\admin\upload_profile_picture.php:169
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\admin\upload_profile_picture.php on line 169
+[08-Feb-2026 02:43:39 Asia/Manila] Critical error: Call to undefined function imagecreatefrompng()
+[08-Feb-2026 12:31:34 Asia/Manila] PHP Warning:  Undefined array key "settings" in C:\xampp\htdocs\bench_ojt_journey\includes\sidebar.php on line 250
+[08-Feb-2026 12:31:34 Asia/Manila] PHP Warning:  Trying to access array offset on value of type null in C:\xampp\htdocs\bench_ojt_journey\includes\sidebar.php on line 250
+[08-Feb-2026 12:31:39 Asia/Manila] PHP Warning:  Undefined array key "settings" in C:\xampp\htdocs\bench_ojt_journey\includes\sidebar.php on line 250
+[08-Feb-2026 12:31:39 Asia/Manila] PHP Warning:  Trying to access array offset on value of type null in C:\xampp\htdocs\bench_ojt_journey\includes\sidebar.php on line 250
+[08-Feb-2026 13:07:38 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function generateAttendanceReport() in C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php:33
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php on line 33
+[08-Feb-2026 13:07:52 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function generateOJTReport() in C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php:36
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php on line 36
+[08-Feb-2026 13:09:01 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function generatePerformanceReport() in C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php:39
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php on line 39
+[08-Feb-2026 13:43:39 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function generateOJTReport() in C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php:36
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php on line 36
+[08-Feb-2026 13:43:50 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function generatePerformanceReport() in C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php:39
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php on line 39
+[08-Feb-2026 13:45:41 Asia/Manila] Task 102: Using date range (1 working days = 8 hrs). Completed hours: 16 hrs = 100%
+[08-Feb-2026 13:45:41 Asia/Manila] Task 102 progress updated: 16 completed hrs, 100% complete (1/1 entries completed)
+[08-Feb-2026 13:47:43 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function generateOJTReport() in C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php:36
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php on line 36
+[08-Feb-2026 17:41:36 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function generateSystemReport() in C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php:42
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php on line 42
+[08-Feb-2026 17:42:10 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function generateAttendanceReport() in C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php:33
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php on line 33
+[08-Feb-2026 17:48:10 Asia/Manila] Task 103: Using date range (65 working days = 520 hrs). Completed hours: 18 hrs = 3.46%
+[08-Feb-2026 17:48:10 Asia/Manila] Task 103 progress updated: 18 completed hrs, 3.46% complete (1/1 entries completed)
+[08-Feb-2026 21:48:25 Asia/Manila] PHP Fatal error:  Maximum execution time of 120 seconds exceeded in C:\xampp\htdocs\bench_ojt_journey\config\config.php on line 68
+[08-Feb-2026 21:48:25 Asia/Manila] PDO Connection Error: SQLSTATE[HY000] [2006] MySQL server has gone away
+[08-Feb-2026 21:48:25 Asia/Manila] PDO Connection Error: SQLSTATE[HY000] [2006] MySQL server has gone away
+[08-Feb-2026 21:48:25 Asia/Manila] PDO Connection Error: SQLSTATE[HY000] [2006] MySQL server has gone away
+[08-Feb-2026 21:48:25 Asia/Manila] PDO Connection Error: SQLSTATE[HY000] [2006] MySQL server has gone away
+[08-Feb-2026 21:50:06 Asia/Manila] PHP Fatal error:  Cannot redeclare getUnreadNotificationCount() (previously declared in C:\xampp\htdocs\bench_ojt_journey\includes\sidebar.php:33) in C:\xampp\htdocs\bench_ojt_journey\includes\session.php on line 260
+[08-Feb-2026 22:05:41 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function generateAttendanceReport() in C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php:33
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php on line 33
+[09-Feb-2026 08:31:18 Asia/Manila] Task 109: Using date range (1 working days = 8 hrs). Completed hours: 12 hrs = 100%
+[09-Feb-2026 08:31:18 Asia/Manila] Task 109 progress updated: 12 completed hrs, 100% complete (1/1 entries completed)
+[09-Feb-2026 08:46:23 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function generateAttendanceReport() in C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php:33
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php on line 33
+[09-Feb-2026 08:46:39 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function generateAttendanceReport() in C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php:33
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php on line 33
+[09-Feb-2026 08:47:18 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function generateAttendanceReport() in C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php:33
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php on line 33
+[09-Feb-2026 08:48:10 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function generateAttendanceReport() in C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php:33
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php on line 33
+[09-Feb-2026 08:51:44 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function generateAttendanceReport() in C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php:33
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php on line 33
+[09-Feb-2026 08:53:41 Asia/Manila] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'a.date' in 'order clause' in C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php:172
+Stack trace:
+#0 C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php(172): mysqli->query('SELECT a.*, u.n...')
+#1 C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php(33): generateAttendanceReport(Object(mysqli), '', '')
+#2 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php on line 172
+[09-Feb-2026 08:54:02 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function generateAttendanceReport() in C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php:33
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php on line 33
+[09-Feb-2026 08:59:06 Asia/Manila] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'a.student_id' in 'on clause' in C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php:172
+Stack trace:
+#0 C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php(172): mysqli->query('SELECT a.*, u.n...')
+#1 C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php(33): generateAttendanceReport(Object(mysqli), '', '')
+#2 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php on line 172
+[09-Feb-2026 09:01:36 Asia/Manila] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'u.status' in 'field list' in C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php:236
+Stack trace:
+#0 C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php(236): mysqli->query('SELECT u.id, u....')
+#1 C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php(36): generateOJTReport(Object(mysqli), '', '')
+#2 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php on line 236
+[09-Feb-2026 09:01:50 Asia/Manila] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'u.status' in 'field list' in C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php:236
+Stack trace:
+#0 C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php(236): mysqli->query('SELECT u.id, u....')
+#1 C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php(36): generateOJTReport(Object(mysqli), '', '')
+#2 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\admin\reports\generate_report.php on line 236
+[09-Feb-2026 09:34:09 Asia/Manila] === PASSWORD RESET REQUEST STARTED ===
+[09-Feb-2026 09:34:09 Asia/Manila] Request Method: POST
+[09-Feb-2026 09:34:09 Asia/Manila] POST Data: Array
+(
+    [csrf_token] => b17a75ee2d8803f7a10e29fe87f2536c538cd85b96931f954462dfae9e7681cf
+    [email] => lipangbenjoy41@gmail.com
+)
+
+[09-Feb-2026 09:34:09 Asia/Manila] Email after sanitization: lipangbenjoy41@gmail.com
+[09-Feb-2026 09:34:09 Asia/Manila] PDO connection established
+[09-Feb-2026 09:34:09 Asia/Manila] Admin check result: Found
+[09-Feb-2026 09:34:09 Asia/Manila] User found: Array
+(
+    [id] => 3
+    [name] => benjoy d. Lipang
+    [email] => lipangbenjoy41@gmail.com
+)
+
+[09-Feb-2026 09:34:09 Asia/Manila] Generated OTP: 689129
+[09-Feb-2026 09:34:09 Asia/Manila] OTP expires at: 2026-02-09 09:44:09
+[09-Feb-2026 09:34:09 Asia/Manila] Deleted old OTPs: Success
+[09-Feb-2026 09:34:09 Asia/Manila] Inserted new OTP: Success
+[09-Feb-2026 09:34:09 Asia/Manila] Attempting to send email via EmailHandler...
+[09-Feb-2026 09:34:12 Asia/Manila] Email send result: Array
+(
+    [success] => 1
+    [message] => OTP sent successfully to lipangbenjoy41@gmail.com
+)
+
+[09-Feb-2026 09:34:12 Asia/Manila] Log file write: Success
+[09-Feb-2026 09:34:12 Asia/Manila] Activity logged successfully
+[09-Feb-2026 09:34:12 Asia/Manila] Running in DEVELOPMENT MODE
+[09-Feb-2026 09:34:12 Asia/Manila] Gmail IS configured and email sent - redirecting without modal
+[09-Feb-2026 09:36:06 Asia/Manila] === PASSWORD RESET REQUEST STARTED ===
+[09-Feb-2026 09:36:06 Asia/Manila] Request Method: POST
+[09-Feb-2026 09:36:06 Asia/Manila] POST Data: Array
+(
+    [email] => lipangbenjoy41@gmail.com
+    [csrf_token] => b17a75ee2d8803f7a10e29fe87f2536c538cd85b96931f954462dfae9e7681cf
+)
+
+[09-Feb-2026 09:36:06 Asia/Manila] Email after sanitization: lipangbenjoy41@gmail.com
+[09-Feb-2026 09:36:06 Asia/Manila] PDO connection established
+[09-Feb-2026 09:36:06 Asia/Manila] Admin check result: Found
+[09-Feb-2026 09:36:06 Asia/Manila] User found: Array
+(
+    [id] => 3
+    [name] => benjoy d. Lipang
+    [email] => lipangbenjoy41@gmail.com
+)
+
+[09-Feb-2026 09:36:06 Asia/Manila] Generated OTP: 666420
+[09-Feb-2026 09:36:06 Asia/Manila] OTP expires at: 2026-02-09 09:46:06
+[09-Feb-2026 09:36:06 Asia/Manila] Deleted old OTPs: Success
+[09-Feb-2026 09:36:06 Asia/Manila] Inserted new OTP: Success
+[09-Feb-2026 09:36:06 Asia/Manila] Attempting to send email via EmailHandler...
+[09-Feb-2026 09:36:08 Asia/Manila] Email send result: Array
+(
+    [success] => 1
+    [message] => OTP sent successfully to lipangbenjoy41@gmail.com
+)
+
+[09-Feb-2026 09:36:08 Asia/Manila] Log file write: Success
+[09-Feb-2026 09:36:08 Asia/Manila] Activity logged successfully
+[09-Feb-2026 09:36:08 Asia/Manila] Running in DEVELOPMENT MODE
+[09-Feb-2026 09:36:08 Asia/Manila] Gmail IS configured and email sent - redirecting without modal
+[09-Feb-2026 09:36:08 Asia/Manila] === PASSWORD RESET REQUEST STARTED ===
+[09-Feb-2026 09:36:08 Asia/Manila] Request Method: POST
+[09-Feb-2026 09:36:08 Asia/Manila] POST Data: Array
+(
+    [email] => lipangbenjoy41@gmail.com
+    [csrf_token] => b17a75ee2d8803f7a10e29fe87f2536c538cd85b96931f954462dfae9e7681cf
+)
+
+[09-Feb-2026 09:36:08 Asia/Manila] Email after sanitization: lipangbenjoy41@gmail.com
+[09-Feb-2026 09:36:08 Asia/Manila] PDO connection established
+[09-Feb-2026 09:36:08 Asia/Manila] Admin check result: Found
+[09-Feb-2026 09:36:08 Asia/Manila] User found: Array
+(
+    [id] => 3
+    [name] => benjoy d. Lipang
+    [email] => lipangbenjoy41@gmail.com
+)
+
+[09-Feb-2026 09:36:08 Asia/Manila] Generated OTP: 144902
+[09-Feb-2026 09:36:08 Asia/Manila] OTP expires at: 2026-02-09 09:46:08
+[09-Feb-2026 09:36:08 Asia/Manila] Deleted old OTPs: Success
+[09-Feb-2026 09:36:08 Asia/Manila] Inserted new OTP: Success
+[09-Feb-2026 09:36:08 Asia/Manila] Attempting to send email via EmailHandler...
+[09-Feb-2026 09:36:11 Asia/Manila] Email send result: Array
+(
+    [success] => 1
+    [message] => OTP sent successfully to lipangbenjoy41@gmail.com
+)
+
+[09-Feb-2026 09:36:11 Asia/Manila] Log file write: Success
+[09-Feb-2026 09:36:11 Asia/Manila] Activity logged successfully
+[09-Feb-2026 09:36:11 Asia/Manila] Running in DEVELOPMENT MODE
+[09-Feb-2026 09:36:11 Asia/Manila] Gmail IS configured and email sent - redirecting without modal
+[09-Feb-2026 10:09:35 Asia/Manila] Login error: Table 'bench_ojt_journey.admin' doesn't exist
+[09-Feb-2026 10:31:36 Asia/Manila] PHP Deprecated:  round(): Passing null to parameter #1 ($num) of type int|float is deprecated in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 127
+[09-Feb-2026 10:51:58 Asia/Manila] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in C:\xampp\htdocs\bench_ojt_journey\user\progress.php on line 501
+[09-Feb-2026 11:08:57 Asia/Manila] Task 114: Using date range (2 working days = 16 hrs). Completed hours: 16 hrs = 100%
+[09-Feb-2026 11:08:57 Asia/Manila] Task 114 progress updated: 16 completed hrs, 100% complete (1/1 entries completed)
+[11-Feb-2026 01:01:42 Asia/Manila] === PASSWORD RESET REQUEST STARTED ===
+[11-Feb-2026 01:01:42 Asia/Manila] Request Method: POST
+[11-Feb-2026 01:01:42 Asia/Manila] POST Data: Array
+(
+    [csrf_token] => 0f2ec60f91d134a587e069c5cabbbe0dd5df010167bf11caad256164242d6a26
+    [email] => lipangbenjoy41@gmail.com
+)
+
+[11-Feb-2026 01:01:42 Asia/Manila] Email after sanitization: lipangbenjoy41@gmail.com
+[11-Feb-2026 01:01:42 Asia/Manila] PDO connection established
+[11-Feb-2026 01:01:42 Asia/Manila] Admin check result: Found
+[11-Feb-2026 01:01:42 Asia/Manila] User found: Array
+(
+    [id] => 3
+    [name] => benjoy d. Lipang
+    [email] => lipangbenjoy41@gmail.com
+)
+
+[11-Feb-2026 01:01:42 Asia/Manila] Generated OTP: 424809
+[11-Feb-2026 01:01:42 Asia/Manila] OTP expires at: 2026-02-11 01:11:42
+[11-Feb-2026 01:01:42 Asia/Manila] Deleted old OTPs: Success
+[11-Feb-2026 01:01:43 Asia/Manila] Inserted new OTP: Success
+[11-Feb-2026 01:01:43 Asia/Manila] Attempting to send email via EmailHandler...
+[11-Feb-2026 01:01:47 Asia/Manila] Email send result: Array
+(
+    [success] => 1
+    [message] => OTP sent successfully to lipangbenjoy41@gmail.com
+)
+
+[11-Feb-2026 01:01:47 Asia/Manila] Log file write: Success
+[11-Feb-2026 01:01:47 Asia/Manila] Activity logged successfully
+[11-Feb-2026 01:01:47 Asia/Manila] Running in DEVELOPMENT MODE
+[11-Feb-2026 01:01:47 Asia/Manila] Gmail IS configured and email sent - redirecting without modal
+[11-Feb-2026 08:56:42 Asia/Manila] PDO Connection Error: SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it
+[11-Feb-2026 11:09:42 Asia/Manila] ==== PROFILE PICTURE UPLOAD ATTEMPT ====
+[11-Feb-2026 11:09:42 Asia/Manila] File error code: 0
+[11-Feb-2026 11:09:42 Asia/Manila] File type: image/png
+[11-Feb-2026 11:09:42 Asia/Manila] File size: 21185
+[11-Feb-2026 11:09:42 Asia/Manila] File name: Screenshot 2023-10-28 165739.png
+[11-Feb-2026 11:09:42 Asia/Manila] Temp file: C:\xampp\tmp\php7923.tmp
+[11-Feb-2026 11:09:42 Asia/Manila] Temp file exists: YES
+[11-Feb-2026 11:09:42 Asia/Manila] Upload dir writable: YES
+[11-Feb-2026 11:09:42 Asia/Manila] Target file path: ../uploads/profile_pictures/profile_51_1770779382.png
+[11-Feb-2026 11:09:42 Asia/Manila] File successfully moved to: ../uploads/profile_pictures/profile_51_1770779382.png
+[11-Feb-2026 11:09:42 Asia/Manila] File exists at location: YES
+[11-Feb-2026 11:09:42 Asia/Manila] Web path: uploads/profile_pictures/profile_51_1770779382.png
+[11-Feb-2026 11:09:42 Asia/Manila] Database updated successfully
+[11-Feb-2026 11:09:42 Asia/Manila] User data refreshed. Profile picture: uploads/profile_pictures/profile_51_1770779382.png
+[11-Feb-2026 11:09:42 Asia/Manila] SUCCESS: Profile picture updated
+[11-Feb-2026 14:10:11 Asia/Manila] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in C:\xampp\htdocs\bench_ojt_journey\user\progress.php on line 499
+[11-Feb-2026 14:13:48 Asia/Manila] Task 120: Using date range (2 working days = 16 hrs). Completed hours: 8 hrs = 50%
+[11-Feb-2026 14:13:48 Asia/Manila] Task 120 progress updated: 8 completed hrs, 50% complete (1/1 entries completed)
+[11-Feb-2026 14:21:40 Asia/Manila] === PASSWORD RESET REQUEST STARTED ===
+[11-Feb-2026 14:21:40 Asia/Manila] Request Method: POST
+[11-Feb-2026 14:21:40 Asia/Manila] POST Data: Array
+(
+    [csrf_token] => 86af972fadf126483bc71d38cb50ac4585660d3fe258eae25c1191443f905e14
+    [email] => lipangbenjoy41@gmail.com
+)
+
+[11-Feb-2026 14:21:40 Asia/Manila] Email after sanitization: lipangbenjoy41@gmail.com
+[11-Feb-2026 14:21:40 Asia/Manila] PDO connection established
+[11-Feb-2026 14:21:40 Asia/Manila] Admin check result: Found
+[11-Feb-2026 14:21:40 Asia/Manila] User found: Array
+(
+    [id] => 3
+    [name] => benjoy d. Lipang
+    [email] => lipangbenjoy41@gmail.com
+)
+
+[11-Feb-2026 14:21:40 Asia/Manila] Generated OTP: 220327
+[11-Feb-2026 14:21:40 Asia/Manila] OTP expires at: 2026-02-11 14:31:40
+[11-Feb-2026 14:21:40 Asia/Manila] Deleted old OTPs: Success
+[11-Feb-2026 14:21:40 Asia/Manila] Inserted new OTP: Success
+[11-Feb-2026 14:21:40 Asia/Manila] Attempting to send email via EmailHandler...
+[11-Feb-2026 14:21:44 Asia/Manila] Email send result: Array
+(
+    [success] => 1
+    [message] => OTP sent successfully to lipangbenjoy41@gmail.com
+)
+
+[11-Feb-2026 14:21:44 Asia/Manila] Log file write: Success
+[11-Feb-2026 14:21:44 Asia/Manila] Activity logged successfully
+[11-Feb-2026 14:21:44 Asia/Manila] Running in DEVELOPMENT MODE
+[11-Feb-2026 14:21:44 Asia/Manila] Gmail IS configured and email sent - redirecting without modal
+[11-Feb-2026 22:35:36 Asia/Manila] ==== PROFILE PICTURE UPLOAD ATTEMPT ====
+[11-Feb-2026 22:35:36 Asia/Manila] File error code: 0
+[11-Feb-2026 22:35:36 Asia/Manila] File type: image/png
+[11-Feb-2026 22:35:36 Asia/Manila] File size: 143844
+[11-Feb-2026 22:35:36 Asia/Manila] File name: Screenshot 2023-11-14 144130.png
+[11-Feb-2026 22:35:36 Asia/Manila] Temp file: C:\xampp\tmp\php2453.tmp
+[11-Feb-2026 22:35:36 Asia/Manila] Temp file exists: YES
+[11-Feb-2026 22:35:36 Asia/Manila] Upload dir writable: YES
+[11-Feb-2026 22:35:36 Asia/Manila] Target file path: ../uploads/profile_pictures/profile_57_1770820536.png
+[11-Feb-2026 22:35:36 Asia/Manila] File successfully moved to: ../uploads/profile_pictures/profile_57_1770820536.png
+[11-Feb-2026 22:35:36 Asia/Manila] File exists at location: YES
+[11-Feb-2026 22:35:36 Asia/Manila] Web path: uploads/profile_pictures/profile_57_1770820536.png
+[11-Feb-2026 22:35:36 Asia/Manila] Database updated successfully
+[11-Feb-2026 22:35:36 Asia/Manila] User data refreshed. Profile picture: uploads/profile_pictures/profile_57_1770820536.png
+[11-Feb-2026 22:35:36 Asia/Manila] SUCCESS: Profile picture updated
+[12-Feb-2026 02:18:39 Asia/Manila] ==== PROFILE PICTURE UPLOAD ATTEMPT ====
+[12-Feb-2026 02:18:39 Asia/Manila] File error code: 0
+[12-Feb-2026 02:18:39 Asia/Manila] File type: image/png
+[12-Feb-2026 02:18:39 Asia/Manila] File size: 325059
+[12-Feb-2026 02:18:39 Asia/Manila] File name: Screenshot 2023-10-28 142415.png
+[12-Feb-2026 02:18:39 Asia/Manila] Temp file: C:\xampp\tmp\php531C.tmp
+[12-Feb-2026 02:18:39 Asia/Manila] Temp file exists: YES
+[12-Feb-2026 02:18:39 Asia/Manila] Upload dir writable: YES
+[12-Feb-2026 02:18:39 Asia/Manila] Target file path: ../uploads/profile_pictures/profile_57_1770833919.png
+[12-Feb-2026 02:18:39 Asia/Manila] File successfully moved to: ../uploads/profile_pictures/profile_57_1770833919.png
+[12-Feb-2026 02:18:39 Asia/Manila] File exists at location: YES
+[12-Feb-2026 02:18:39 Asia/Manila] Web path: uploads/profile_pictures/profile_57_1770833919.png
+[12-Feb-2026 02:18:39 Asia/Manila] Database updated successfully
+[12-Feb-2026 02:18:39 Asia/Manila] User data refreshed. Profile picture: uploads/profile_pictures/profile_57_1770833919.png
+[12-Feb-2026 02:18:39 Asia/Manila] SUCCESS: Profile picture updated
+[12-Feb-2026 09:37:09 Asia/Manila] Task 123: Using date range (2 working days = 16 hrs). Completed hours: 12 hrs = 75%
+[12-Feb-2026 09:37:09 Asia/Manila] Task 123 progress updated: 12 completed hrs, 75% complete (1/1 entries completed)
+[12-Feb-2026 09:52:52 Asia/Manila] Task 123: Using date range (2 working days = 16 hrs). Completed hours: 16 hrs = 100%
+[12-Feb-2026 09:52:52 Asia/Manila] Task 123 progress updated: 16 completed hrs, 100% complete (2/2 entries completed)
+[12-Feb-2026 09:54:49 Asia/Manila] Task 123: Using date range (2 working days = 16 hrs). Completed hours: 4 hrs = 25%
+[12-Feb-2026 09:54:49 Asia/Manila] Task 123 progress updated: 4 completed hrs, 25% complete (1/1 entries completed)
+[12-Feb-2026 09:55:13 Asia/Manila] Task 123: Using date range (2 working days = 16 hrs). Completed hours: 8 hrs = 50%
+[12-Feb-2026 09:55:13 Asia/Manila] Task 123 progress updated: 8 completed hrs, 50% complete (2/2 entries completed)
+[12-Feb-2026 10:14:47 Asia/Manila] Task 123: Using date range (2 working days = 16 hrs). Completed hours: 10 hrs = 62.5%
+[12-Feb-2026 10:14:47 Asia/Manila] Task 123 progress updated: 10 completed hrs, 62.5% complete (3/3 entries completed)
+[12-Feb-2026 10:17:01 Asia/Manila] Task 123: Using date range (2 working days = 16 hrs). Completed hours: 6 hrs = 37.5%
+[12-Feb-2026 10:17:01 Asia/Manila] Task 123 progress updated: 6 completed hrs, 37.5% complete (2/2 entries completed)
+[12-Feb-2026 10:17:03 Asia/Manila] Task 123: Using date range (2 working days = 16 hrs). Completed hours: 2 hrs = 12.5%
+[12-Feb-2026 10:17:03 Asia/Manila] Task 123 progress updated: 2 completed hrs, 12.5% complete (1/1 entries completed)
+[12-Feb-2026 10:17:05 Asia/Manila] Task 123: Using date range (2 working days = 16 hrs). Completed hours: 0 hrs = 0%
+[12-Feb-2026 10:17:05 Asia/Manila] Task 123 progress updated: 0 completed hrs, 0% complete (0/0 entries completed)
+[12-Feb-2026 10:17:35 Asia/Manila] Task 123: Using date range (2 working days = 16 hrs). Completed hours: 8 hrs = 50%
+[12-Feb-2026 10:17:35 Asia/Manila] Task 123 progress updated: 8 completed hrs, 50% complete (1/1 entries completed)
+[12-Feb-2026 10:19:17 Asia/Manila] Task 123: Using date range (2 working days = 16 hrs). Completed hours: 16 hrs = 100%
+[12-Feb-2026 10:19:17 Asia/Manila] Task 123 progress updated: 16 completed hrs, 100% complete (2/2 entries completed)
+[13-Feb-2026 11:33:57 Asia/Manila] PDO Connection Error: SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it
+[13-Feb-2026 11:35:23 Asia/Manila] ==== PROFILE PICTURE UPLOAD ATTEMPT ====
+[13-Feb-2026 11:35:23 Asia/Manila] File error code: 0
+[13-Feb-2026 11:35:23 Asia/Manila] File type: image/png
+[13-Feb-2026 11:35:23 Asia/Manila] File size: 609076
+[13-Feb-2026 11:35:23 Asia/Manila] File name: Screenshot 2023-10-28 141609 - Copy.png
+[13-Feb-2026 11:35:23 Asia/Manila] Temp file: C:\xampp\tmp\phpB963.tmp
+[13-Feb-2026 11:35:23 Asia/Manila] Temp file exists: YES
+[13-Feb-2026 11:35:23 Asia/Manila] Upload dir writable: YES
+[13-Feb-2026 11:35:23 Asia/Manila] Target file path: ../uploads/profile_pictures/profile_57_1770953723.png
+[13-Feb-2026 11:35:23 Asia/Manila] File successfully moved to: ../uploads/profile_pictures/profile_57_1770953723.png
+[13-Feb-2026 11:35:23 Asia/Manila] File exists at location: YES
+[13-Feb-2026 11:35:23 Asia/Manila] Web path: uploads/profile_pictures/profile_57_1770953723.png
+[13-Feb-2026 11:35:23 Asia/Manila] Database updated successfully
+[13-Feb-2026 11:35:23 Asia/Manila] User data refreshed. Profile picture: uploads/profile_pictures/profile_57_1770953723.png
+[13-Feb-2026 11:35:23 Asia/Manila] SUCCESS: Profile picture updated
+[16-Feb-2026 15:24:17 Asia/Manila] PDO Connection Error: SQLSTATE[HY000] [1130] Host 'localhost' is not allowed to connect to this MariaDB server
+[17-Feb-2026 15:03:03 Asia/Manila] API Error: SQLSTATE[42S02]: Base table or view not found: 1932 Table 'bench_ojt_journey.ojt_entries' doesn't exist in engine
+[17-Feb-2026 15:03:03 Asia/Manila] stats error: SQLSTATE[42S02]: Base table or view not found: 1932 Table 'bench_ojt_journey.ojt_entries' doesn't exist in engine
+[17-Feb-2026 15:03:03 Asia/Manila] get_assigned_tasks error: SQLSTATE[42S02]: Base table or view not found: 1932 Table 'bench_ojt_journey.ojt_entries' doesn't exist in engine
+[17-Feb-2026 15:03:19 Asia/Manila] API Error: SQLSTATE[42S02]: Base table or view not found: 1932 Table 'bench_ojt_journey.ojt_entries' doesn't exist in engine
+[17-Feb-2026 15:03:23 Asia/Manila] API Error: SQLSTATE[42S02]: Base table or view not found: 1932 Table 'bench_ojt_journey.ojt_entries' doesn't exist in engine
+[17-Feb-2026 15:12:24 Asia/Manila] ==== PROFILE PICTURE UPLOAD ATTEMPT ====
+[17-Feb-2026 15:12:24 Asia/Manila] File error code: 0
+[17-Feb-2026 15:12:24 Asia/Manila] File type: image/png
+[17-Feb-2026 15:12:24 Asia/Manila] File size: 717349
+[17-Feb-2026 15:12:24 Asia/Manila] File name: Screenshot 2023-11-11 143120.png
+[17-Feb-2026 15:12:24 Asia/Manila] Temp file: C:\xampp\tmp\php3596.tmp
+[17-Feb-2026 15:12:24 Asia/Manila] Temp file exists: YES
+[17-Feb-2026 15:12:24 Asia/Manila] Upload dir writable: YES
+[17-Feb-2026 15:12:24 Asia/Manila] Target file path: ../uploads/profile_pictures/profile_57_1771312344.png
+[17-Feb-2026 15:12:24 Asia/Manila] File successfully moved to: ../uploads/profile_pictures/profile_57_1771312344.png
+[17-Feb-2026 15:12:24 Asia/Manila] File exists at location: YES
+[17-Feb-2026 15:12:24 Asia/Manila] Web path: uploads/profile_pictures/profile_57_1771312344.png
+[17-Feb-2026 15:12:24 Asia/Manila] Database updated successfully
+[17-Feb-2026 15:12:24 Asia/Manila] User data refreshed. Profile picture: uploads/profile_pictures/profile_57_1771312344.png
+[17-Feb-2026 15:12:24 Asia/Manila] SUCCESS: Profile picture updated
+[17-Feb-2026 15:12:48 Asia/Manila] ==== PROFILE PICTURE UPLOAD ATTEMPT ====
+[17-Feb-2026 15:12:48 Asia/Manila] File error code: 0
+[17-Feb-2026 15:12:48 Asia/Manila] File type: image/png
+[17-Feb-2026 15:12:48 Asia/Manila] File size: 325059
+[17-Feb-2026 15:12:48 Asia/Manila] File name: Screenshot 2023-10-28 142415.png
+[17-Feb-2026 15:12:48 Asia/Manila] Temp file: C:\xampp\tmp\php9376.tmp
+[17-Feb-2026 15:12:49 Asia/Manila] Temp file exists: YES
+[17-Feb-2026 15:12:49 Asia/Manila] Upload dir writable: YES
+[17-Feb-2026 15:12:49 Asia/Manila] Target file path: ../uploads/profile_pictures/profile_57_1771312369.png
+[17-Feb-2026 15:12:49 Asia/Manila] File successfully moved to: ../uploads/profile_pictures/profile_57_1771312369.png
+[17-Feb-2026 15:12:49 Asia/Manila] File exists at location: YES
+[17-Feb-2026 15:12:49 Asia/Manila] Web path: uploads/profile_pictures/profile_57_1771312369.png
+[17-Feb-2026 15:12:49 Asia/Manila] Database updated successfully
+[17-Feb-2026 15:12:49 Asia/Manila] User data refreshed. Profile picture: uploads/profile_pictures/profile_57_1771312369.png
+[17-Feb-2026 15:12:49 Asia/Manila] SUCCESS: Profile picture updated
+[18-Feb-2026 08:33:17 Asia/Manila] ==== PROFILE PICTURE UPLOAD ATTEMPT ====
+[18-Feb-2026 08:33:17 Asia/Manila] File error code: 0
+[18-Feb-2026 08:33:17 Asia/Manila] File type: image/png
+[18-Feb-2026 08:33:17 Asia/Manila] File size: 496133
+[18-Feb-2026 08:33:17 Asia/Manila] File name: Screenshot 2023-10-28 144449 - Copy.png
+[18-Feb-2026 08:33:17 Asia/Manila] Temp file: C:\xampp\tmp\php8224.tmp
+[18-Feb-2026 08:33:17 Asia/Manila] Temp file exists: YES
+[18-Feb-2026 08:33:17 Asia/Manila] Upload dir writable: YES
+[18-Feb-2026 08:33:17 Asia/Manila] Target file path: ../uploads/profile_pictures/profile_57_1771374797.png
+[18-Feb-2026 08:33:17 Asia/Manila] File successfully moved to: ../uploads/profile_pictures/profile_57_1771374797.png
+[18-Feb-2026 08:33:17 Asia/Manila] File exists at location: YES
+[18-Feb-2026 08:33:17 Asia/Manila] Web path: uploads/profile_pictures/profile_57_1771374797.png
+[18-Feb-2026 08:33:17 Asia/Manila] Database updated successfully
+[18-Feb-2026 08:33:17 Asia/Manila] User data refreshed. Profile picture: uploads/profile_pictures/profile_57_1771374797.png
+[18-Feb-2026 08:33:17 Asia/Manila] SUCCESS: Profile picture updated
+[22-Feb-2026 15:58:15 Asia/Manila] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'bench_ojt_journey.task_activity_log' doesn't exist in engine in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php:89
+Stack trace:
+#0 C:\xampp\htdocs\bench_ojt_journey\admin\progress.php(89): mysqli->prepare('\r\n    SELECT \r\n...')
+#1 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\admin\progress.php on line 89
+[26-Feb-2026 13:59:03 Asia/Manila] PHP Warning:  Undefined variable $phase in C:\xampp\htdocs\bench_ojt_journey\user\attendance.php on line 350
+[26-Feb-2026 13:59:03 Asia/Manila] PHP Warning:  Undefined variable $phase in C:\xampp\htdocs\bench_ojt_journey\user\attendance.php on line 355
+[26-Feb-2026 13:59:03 Asia/Manila] PHP Warning:  Undefined variable $phase in C:\xampp\htdocs\bench_ojt_journey\user\attendance.php on line 360
+[26-Feb-2026 13:59:48 Asia/Manila] PHP Warning:  Undefined variable $phase in C:\xampp\htdocs\bench_ojt_journey\user\attendance.php on line 350
+[26-Feb-2026 13:59:48 Asia/Manila] PHP Warning:  Undefined variable $phase in C:\xampp\htdocs\bench_ojt_journey\user\attendance.php on line 355
+[26-Feb-2026 13:59:48 Asia/Manila] PHP Warning:  Undefined variable $phase in C:\xampp\htdocs\bench_ojt_journey\user\attendance.php on line 360
+[26-Feb-2026 13:59:53 Asia/Manila] PHP Warning:  Undefined variable $phase in C:\xampp\htdocs\bench_ojt_journey\user\attendance.php on line 350
+[26-Feb-2026 13:59:53 Asia/Manila] PHP Warning:  Undefined variable $phase in C:\xampp\htdocs\bench_ojt_journey\user\attendance.php on line 355
+[26-Feb-2026 13:59:53 Asia/Manila] PHP Warning:  Undefined variable $phase in C:\xampp\htdocs\bench_ojt_journey\user\attendance.php on line 360
+[26-Feb-2026 14:01:11 Asia/Manila] PHP Warning:  Undefined variable $phase in C:\xampp\htdocs\bench_ojt_journey\user\attendance.php on line 350
+[26-Feb-2026 14:01:11 Asia/Manila] PHP Warning:  Undefined variable $phase in C:\xampp\htdocs\bench_ojt_journey\user\attendance.php on line 355
+[26-Feb-2026 14:01:11 Asia/Manila] PHP Warning:  Undefined variable $phase in C:\xampp\htdocs\bench_ojt_journey\user\attendance.php on line 360
+[26-Feb-2026 14:01:16 Asia/Manila] PHP Warning:  Undefined variable $phase in C:\xampp\htdocs\bench_ojt_journey\user\attendance.php on line 350
+[26-Feb-2026 14:01:16 Asia/Manila] PHP Warning:  Undefined variable $phase in C:\xampp\htdocs\bench_ojt_journey\user\attendance.php on line 355
+[26-Feb-2026 14:01:16 Asia/Manila] PHP Warning:  Undefined variable $phase in C:\xampp\htdocs\bench_ojt_journey\user\attendance.php on line 360
+[03-Mar-2026 08:37:53 Asia/Manila] PHP Fatal error:  Maximum execution time of 120 seconds exceeded in C:\xampp\htdocs\bench_ojt_journey\config\config.php on line 66
+[03-Mar-2026 08:37:53 Asia/Manila] PDO Connection Error: SQLSTATE[HY000] [2006] MySQL server has gone away
+[03-Mar-2026 08:37:53 Asia/Manila] PDO Connection Error: SQLSTATE[HY000] [2006] MySQL server has gone away
