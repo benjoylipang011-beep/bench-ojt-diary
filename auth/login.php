@@ -323,17 +323,18 @@ html, body {
 }
 
 .logo-circle {
-    width: 42px;
-    height: 42px;
-    background: rgba(255, 255, 255, 0.2);
-    backdrop-filter: blur(10px);
-    border-radius: 10px;
+    width: 56px;
+    height: 56px;
+    background: #ffffff;
+    border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 22px;
-    font-weight: 700;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    padding: 6px;
+    flex-shrink: 0;
 }
 
 .brand-logo h1 {
@@ -1318,15 +1319,17 @@ html, body {
     }
 }
 
-/* Mobile logo image styles */
+/* Mobile logo image styles — match sidebar logo appearance */
 .mobile-logo-img {
-    width: 50px;
-    height: 50px;
-    border-radius: 12px;
-    object-fit: cover;
+    width: 70px;
+    height: 70px;
+    border-radius: 14px;
+    object-fit: contain;   /* show full logo, not cropped */
     object-position: center;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-    border: none;
+    background: #ffffff;   /* white background like sidebar */
+    padding: 8px;          /* breathing room around the logo */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    border: 3px solid rgba(255, 255, 255, 0.3);
     display: none;
 }
 
@@ -1344,6 +1347,7 @@ html, body {
     /* Center the logo image */
     .brand-logo {
         justify-content: center;
+        margin-bottom: 16px;
     }
     
     .brand-logo h1 {
@@ -1683,7 +1687,7 @@ html, body {
                 <div class="brand-logo">
                     <img src="../assets/images/58b1de71e2c14cdd7137b1576be80fcb_o.jpg" alt="OJT Diary Logo" class="mobile-logo-img" id="mobileLogo">
                     <div class="logo-circle" id="desktopLogo">
-                        <span>L</span>
+                        <img src="../assets/images/58b1de71e2c14cdd7137b1576be80fcb_o.jpg" alt="OJT Diary Logo" style="width:100%;height:100%;object-fit:contain;">
                     </div>
                     <h1 id="brandTitle">OJT Diary</h1>
                 </div>

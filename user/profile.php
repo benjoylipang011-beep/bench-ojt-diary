@@ -2065,7 +2065,6 @@ try {
                 }
             });
             
-            // Block the "View All" activity modal link
             const viewAllLink = document.querySelector('a[onclick*="openActivityModal"]');
             if (viewAllLink) {
                 viewAllLink.addEventListener('click', function(e) {

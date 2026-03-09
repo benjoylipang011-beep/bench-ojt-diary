@@ -125,10 +125,23 @@ $user_initials = getUserInitials($user_name, $user_email);
    SIDEBAR — INTERNAL STYLES
    ============================================================ */
 
+/* ---- CRITICAL: prevent page from being wider than viewport ---- */
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+/* When sidebar is open on mobile, lock body scroll but don't widen it */
+body.sidebar-open-lock {
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+}
+
 /* Layout */
 .sidebar-container {
     width: 280px;
     height: 100vh;
+    height: 100dvh; /* dynamic viewport height for mobile browsers */
     background: linear-gradient(180deg, #111827 0%, #1F2937 100%);
     color: #F9FAFB;
     display: flex;
@@ -140,8 +153,7 @@ $user_initials = getUserInitials($user_name, $user_email);
     box-shadow: 4px 0 25px rgba(0,0,0,.15);
     border-right: 1px solid rgba(255,255,255,.05);
     transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
-    overflow-y: auto;
-    overflow-x: hidden;
+    overflow: hidden; /* prevent outer scroll; nav scrolls internally */
 }
 
 /* Desktop: always visible */
@@ -162,6 +174,9 @@ $user_initials = getUserInitials($user_name, $user_email);
     .sidebar-container {
         transform: translateX(-100%);
         z-index: 1001;
+        width: min(280px, 85vw); /* never wider than 85% of screen */
+        height: 100vh;
+        height: 100dvh; /* handles mobile browser chrome */
     }
     .sidebar-container.mobile-open {
         transform: translateX(0);
@@ -176,7 +191,7 @@ $user_initials = getUserInitials($user_name, $user_email);
     padding: 24px;
     border-bottom: 1px solid rgba(255,255,255,.05);
     background: rgba(17,24,39,.8);
-    flex-shrink: 0;
+    flex-shrink: 0; /* never compress header */
 }
 
 /* Logo */
@@ -276,7 +291,9 @@ $user_initials = getUserInitials($user_name, $user_email);
 .sidebar-nav {
     flex: 1;
     padding: 20px 16px;
-    overflow-y: auto;
+    overflow-y: auto;      /* only nav scrolls, never the footer */
+    overflow-x: hidden;
+    min-height: 0;         /* critical: allows flex child to shrink below content size */
     scrollbar-width: thin;
     scrollbar-color: rgba(255,255,255,.1) transparent;
 }
@@ -369,6 +386,10 @@ $user_initials = getUserInitials($user_name, $user_email);
 }
 @media (max-width: 768px) {
     .nav-item.disabled:hover::before { display: none; }
+    .sidebar-header { padding: 16px; }
+    .sidebar-logo { margin-bottom: 16px; }
+    .logo-container { width: 48px; height: 48px; }
+    .user-avatar { width: 38px; height: 38px; }
 }
 
 /* Notification badge */
@@ -399,7 +420,7 @@ $user_initials = getUserInitials($user_name, $user_email);
     padding: 20px 16px;
     border-top: 1px solid rgba(255,255,255,.05);
     background: rgba(17,24,39,.8);
-    flex-shrink: 0;
+    flex-shrink: 0; /* never compress footer — always visible */
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -426,14 +447,30 @@ $user_initials = getUserInitials($user_name, $user_email);
 }
 .version-info { text-align: center; }
 .made-by {
-    color: #ffffff;
+    color: rgba(255,255,255,0.6); /* more visible against dark background */
     font-style: italic;
     letter-spacing: 0.3px;
     font-size: 11px;
     font-weight: 500;
     margin: 0;
-    padding: 8px 0 0;
+    padding: 4px 0 0;
     display: block;
+}
+
+/* Mobile: compact footer so it always fits */
+@media (max-width: 768px) {
+    .sidebar-footer {
+        padding: 14px 16px;
+        gap: 8px;
+    }
+    .logout-button {
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+    .made-by {
+        font-size: 10px;
+        color: rgba(255,255,255,0.5);
+    }
 }
 
 /* Mobile menu button */
@@ -460,12 +497,16 @@ $user_initials = getUserInitials($user_name, $user_email);
 /* Overlay */
 .sidebar-overlay {
     position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
     background: rgba(0,0,0,.5);
     z-index: 1000;
     display: none;
     opacity: 0;
     transition: opacity 0.3s ease;
+    touch-action: none; /* prevent scroll behind overlay on mobile */
 }
 .sidebar-overlay.show { display: block; opacity: 1; }
 
@@ -788,7 +829,7 @@ function toggleMobileMenu(event) {
         sidebar.classList.add('mobile-open');
         overlay.style.display = 'block';
         requestAnimationFrame(function(){ overlay.classList.add('show'); });
-        document.body.style.overflow = 'hidden';
+        document.body.classList.add('sidebar-open-lock');
         if (btn) btn.style.display = 'none';
         if (typeof lucide !== 'undefined') setTimeout(function(){ lucide.createIcons(); }, 10);
     }
@@ -802,6 +843,7 @@ function closeMobileMenu(event) {
     var btn      = document.getElementById('mobileMenuButton');
     sidebar.classList.remove('mobile-open');
     overlay.classList.remove('show');
+    document.body.classList.remove('sidebar-open-lock');
     document.body.style.overflow = '';
     setTimeout(function(){ overlay.style.display = 'none'; }, 300);
     if (btn) btn.style.display = 'flex';
