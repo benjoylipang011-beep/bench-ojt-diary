@@ -1877,11 +1877,6 @@ $page_title = "Reports & Analytics";
                     </div>
 
                     <div class="action-buttons">
-                        <button type="button" class="btn btn-secondary" onclick="resetFilters()">
-                            <i data-lucide="refresh-cw"></i>
-                            <span>Reset</span>
-                        </button>
-
                         <div class="dropdown">
                             <button type="button" class="btn btn-secondary" onclick="toggleExportDropdown()">
                                 <i data-lucide="download"></i>
@@ -2423,15 +2418,6 @@ $page_title = "Reports & Analytics";
             lucide.createIcons();
         });
         
-        function resetFilters() {
-            document.getElementById('reportType').value = 'weekly';
-            const today = new Date();
-            const firstDay = new Date(today.getFullYear(), today.getMonth(), 1);
-            const lastDay = new Date(today.getFullYear(), today.getMonth() + 1, 0);
-            document.getElementById('startDate').value = firstDay.toISOString().split('T')[0];
-            document.getElementById('endDate').value = lastDay.toISOString().split('T')[0];
-            document.getElementById('reportForm').submit();
-        }
         
         function toggleExportDropdown() {
             const dropdown = document.getElementById('exportDropdown');

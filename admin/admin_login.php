@@ -143,6 +143,41 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="icon" type="icon/image" href="../assets/images/">
     <link rel="icon" href="../assets/images/58b1de71e2c14cdd7137b1576be80fcb_o.jpg">
     <style>
+        /* ---- Logo fixes: match sidebar appearance ---- */
+        .logo-circle {
+            width: 44px;
+            height: 44px;
+            background: #ffffff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,.2);
+            border: 2px solid rgba(255,255,255,.4);
+            padding: 5px;
+            flex-shrink: 0;
+        }
+
+        .mobile-logo-img {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            object-fit: contain;
+            background: #ffffff;
+            padding: 6px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.2);
+            border: 2px solid rgba(255,255,255,.3);
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .brand-logo .logo-circle,
+            .brand-logo h1 { display: none; }
+            .mobile-logo-img { display: block; }
+            .brand-logo { justify-content: center; margin-bottom: 12px; }
+        }
+
         /* Countdown Timer Styles */
         .countdown-container {
             background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
@@ -278,9 +313,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <div class="auth-container" id="authContainer">
             <div class="brand-panel">
                 <div class="brand-logo">
-                    <img src="../assets/images/58b1de71e2c14cdd7137b1576be80fcb_o.jpg" alt="OJT Diary Logo" class="mobile-logo-img" id="mobileLogo" style="display: none;">
+                    <img src="../assets/images/58b1de71e2c14cdd7137b1576be80fcb_o.jpg" alt="OJT Diary Logo" class="mobile-logo-img" id="mobileLogo">
                     <div class="logo-circle" id="desktopLogo">
-                        <span>⚙️</span>
+                        <img src="../assets/images/58b1de71e2c14cdd7137b1576be80fcb_o.jpg" alt="OJT Diary Logo" style="width:100%;height:100%;object-fit:contain;">
                     </div>
                     <h1 id="brandTitle">OJT Admin</h1>
                 </div>

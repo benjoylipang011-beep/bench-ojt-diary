@@ -1458,3 +1458,14 @@ Stack trace:
 [03-Mar-2026 08:37:53 Asia/Manila] PHP Fatal error:  Maximum execution time of 120 seconds exceeded in C:\xampp\htdocs\bench_ojt_journey\config\config.php on line 66
 [03-Mar-2026 08:37:53 Asia/Manila] PDO Connection Error: SQLSTATE[HY000] [2006] MySQL server has gone away
 [03-Mar-2026 08:37:53 Asia/Manila] PDO Connection Error: SQLSTATE[HY000] [2006] MySQL server has gone away
+[20-Apr-2026 08:58:46 Asia/Manila] PDO Connection Error: SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it
+[20-Apr-2026 09:45:53 Asia/Manila] PHP Warning:  require_once(C:\xampp\htdocs\bench_ojt_journey\admin\reports/../../includes/ReportGenerator.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\admin\reports\index.php on line 5
+[20-Apr-2026 09:45:53 Asia/Manila] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\bench_ojt_journey\admin\reports/../../includes/ReportGenerator.php' (include_path='.;C:\php\pear') in C:\xampp\htdocs\bench_ojt_journey\admin\reports\index.php:5
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\admin\reports\index.php on line 5
+[20-Apr-2026 09:58:16 Asia/Manila] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'full_name' in 'field list' in C:\xampp\htdocs\bench_ojt_journey\test_users.php:9
+Stack trace:
+#0 C:\xampp\htdocs\bench_ojt_journey\test_users.php(9): mysqli->query('SELECT id, full...')
+#1 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\test_users.php on line 9

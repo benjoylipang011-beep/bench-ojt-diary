@@ -323,17 +323,17 @@ html, body {
 }
 
 .logo-circle {
-    width: 56px;
-    height: 56px;
+    width: 44px;
+    height: 44px;
     background: #ffffff;
-    border-radius: 12px;
+    border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
     border: 2px solid rgba(255, 255, 255, 0.4);
-    padding: 6px;
+    padding: 5px;
     flex-shrink: 0;
 }
 
@@ -1321,15 +1321,14 @@ html, body {
 
 /* Mobile logo image styles — match sidebar logo appearance */
 .mobile-logo-img {
-    width: 70px;
-    height: 70px;
-    border-radius: 14px;
-    object-fit: contain;   /* show full logo, not cropped */
-    object-position: center;
-    background: #ffffff;   /* white background like sidebar */
-    padding: 8px;          /* breathing room around the logo */
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    object-fit: contain;
+    background: #ffffff;
+    padding: 6px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-    border: 3px solid rgba(255, 255, 255, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.3);
     display: none;
 }
 

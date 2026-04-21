@@ -132,11 +132,16 @@ try {
         
         // If student, fetch OJT progress
         if ($user) {
-            // Get total completed hours from ojt_entries
+            // Get total hours from attendance (same formula as progress.php)
+            // Calculates TIMESTAMPDIFF between check_in and check_out, subtracting lunch
             $progress_sql = "
-                SELECT COALESCE(SUM(hours_spent), 0) as completed_hours 
-                FROM ojt_entries 
-                WHERE user_id = ? AND status = 'completed'
+                SELECT COALESCE(SUM(TIMESTAMPDIFF(MINUTE,
+                    CASE WHEN TIME(check_in)='00:00:00' AND lunch_in IS NOT NULL THEN lunch_in ELSE check_in END,
+                    check_out)), 0) as total_minutes
+                FROM attendance
+                WHERE user_id = ? AND check_out IS NOT NULL
+                  AND status NOT IN ('absent')
+                  AND (notes IS NULL OR notes NOT IN ('__holiday__','__suspended__'))
             ";
             
             $progress_stmt = $conn->prepare($progress_sql);
@@ -146,8 +151,9 @@ try {
                     $progress_result = $progress_stmt->get_result();
                     $progress_data = $progress_result->fetch_assoc();
                     
-                    // Add completed hours to user data
-                    $user['completed_hours'] = floatval($progress_data['completed_hours']);
+                    // Convert minutes to hours
+                    $total_minutes = floatval($progress_data['total_minutes'] ?? 0);
+                    $user['completed_hours'] = round($total_minutes / 60, 2);
                     $progress_stmt->close();
                 } else {
                     // If query fails, set completed_hours to 0
