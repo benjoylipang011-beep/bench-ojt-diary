@@ -12,15 +12,171 @@ if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
 
 $user_id          = intval($_GET['user_id']  ?? 0);
 $all_months       = !empty($_GET['all_months']);
+$all_students     = !empty($_GET['all_students']);
 $month            = intval($_GET['month']    ?? date('m'));
 $year             = intval($_GET['year']     ?? date('Y'));
 $week             = isset($_GET['week']) && $_GET['week'] !== '' ? intval($_GET['week']) : null;
 $include_progress = ($_GET['include_progress'] ?? '0') === '1';
+$include_entries  = ($_GET['include_entries']  ?? '0') === '1';
 
-if (!$user_id) die('User ID is required');
+if (!$user_id && !$all_students) die('User ID is required');
 
 $conn   = getDBConnection();
 $report = new ReportGenerator($conn);
+
+// ─────────────────────────────────────────────────────────────────────────────
+// ALL STUDENTS MODE — one worksheet per student (DTR), plus one entries sheet
+// ─────────────────────────────────────────────────────────────────────────────
+if ($all_students) {
+    $usersResult = $conn->query("SELECT id FROM users WHERE role='student' ORDER BY name ASC");
+    if (!$usersResult) die('DB error: ' . $conn->error);
+    $userIds = array_column($usersResult->fetch_all(MYSQLI_ASSOC), 'id');
+
+    $xml  = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+    $xml .= '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+        xmlns:x="urn:schemas-microsoft-com:office:excel"
+        xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+        xmlns:html="http://www.w3.org/TR/REC-html40">';
+    $xml .= getStyles();
+
+    // Cover / index sheet
+    $xml .= '<Worksheet ss:Name="All Students"><Table ss:DefaultColumnWidth="140">';
+    $xml .= row24('<Cell ss:MergeAcross="3" ss:StyleID="sTitle"><Data ss:Type="String">ALL STUDENTS — DTR REPORT</Data></Cell>');
+    $xml .= row20('<Cell ss:MergeAcross="3" ss:StyleID="sSub"><Data ss:Type="String">Generated: ' . esc(date('F j, Y h:i A')) . '</Data></Cell>');
+    $xml .= '<Row></Row>';
+    $xml .= row18('<Cell ss:StyleID="sHdr"><Data ss:Type="String">Student</Data></Cell>'
+        . '<Cell ss:StyleID="sHdr"><Data ss:Type="String">Department</Data></Cell>'
+        . '<Cell ss:StyleID="sHdr"><Data ss:Type="String">Company</Data></Cell>'
+        . '<Cell ss:StyleID="sHdr"><Data ss:Type="String">Progress</Data></Cell>');
+
+    $allEntriesData = []; // for combined entries sheet
+    $alt = false;
+    foreach ($userIds as $uid) {
+        $uid = (int)$uid;
+        $u   = $report->getUserDetails($uid);
+        if (!$u) continue;
+        $prog = $report->getUserProgress($uid);
+        $style = $alt ? 'sAlt' : 'sNorm'; $alt = !$alt;
+        $xml .= '<Row>'
+            . '<Cell ss:StyleID="' . $style . '"><Data ss:Type="String">' . esc($u['full_name']) . '</Data></Cell>'
+            . '<Cell ss:StyleID="' . $style . '"><Data ss:Type="String">' . esc($u['department_name'] ?? $u['department'] ?? '') . '</Data></Cell>'
+            . '<Cell ss:StyleID="' . $style . '"><Data ss:Type="String">' . esc($u['company'] ?? '') . '</Data></Cell>'
+            . '<Cell ss:StyleID="' . $style . '"><Data ss:Type="String">' . esc($prog['progress_percentage'] . '%') . '</Data></Cell>'
+            . '</Row>';
+    }
+    $xml .= '</Table></Worksheet>';
+
+    // One DTR worksheet per student
+    foreach ($userIds as $uid) {
+        $uid = (int)$uid;
+        $u   = $report->getUserDetails($uid);
+        if (!$u) continue;
+        $prog = $report->getUserProgress($uid);
+
+        // Safe sheet name (max 31 chars, no special chars)
+        $sheetName = mb_substr(preg_replace('/[\/\\\?\*\[\]:]/', '', $u['full_name']), 0, 31);
+
+        if ($all_months) {
+            $startDate = !empty($u['start_date']) ? $u['start_date'] : null;
+            if (!$startDate) {
+                $res = $conn->prepare("SELECT MIN(DATE(check_in)) AS first_date FROM attendance WHERE user_id=?");
+                $res->bind_param('i',$uid); $res->execute();
+                $row = $res->get_result()->fetch_assoc();
+                $startDate = $row['first_date'] ?? date('Y-m-d');
+            }
+            $startTs = strtotime($startDate);
+            $todayTs = strtotime(date('Y-m-d'));
+            $curM = (int)date('m',$startTs); $curY = (int)date('Y',$startTs);
+            $todM = (int)date('m',$todayTs); $todY = (int)date('Y',$todayTs);
+            $months = [];
+            while ($curY < $todY || ($curY === $todY && $curM <= $todM)) {
+                $ojt_entries = [];
+                if ($include_entries) {
+                    $stmt = $conn->prepare("SELECT id,title,description,entry_date,hours_spent,supervisor,approval_status,skills FROM ojt_entries WHERE user_id=? AND MONTH(entry_date)=? AND YEAR(entry_date)=? ORDER BY entry_date ASC,id ASC");
+                    $stmt->bind_param('iii',$uid,$curM,$curY); $stmt->execute();
+                    $ojt_entries = $stmt->get_result()->fetch_all(MYSQLI_ASSOC); $stmt->close();
+                }
+                $months[] = ['month'=>$curM,'year'=>$curY,'label'=>date('F Y',mktime(0,0,0,$curM,1,$curY)),
+                             'dtr'=>$report->getDTRData($uid,$curM,$curY),'summary'=>$report->getSummary($uid,$curM,$curY),
+                             'ojt_entries'=>$ojt_entries];
+                foreach ($months as &$m) { /* already appended */ } unset($m);
+                $curM++; if ($curM > 12) { $curM=1; $curY++; }
+            }
+            $periodText = date('F j, Y',$startTs).' - '.date('F j, Y',$todayTs);
+            $tableXml = buildAllMonthsSheet($months, $u, $prog, $include_progress, $periodText);
+            if ($include_entries) $allEntriesData = array_merge($allEntriesData, array_map(fn($m) => ['label' => $u['full_name'].' — '.$m['label'], 'ojt_entries' => $m['ojt_entries']], $months));
+        } else {
+            $ojt_entries = [];
+            if ($include_entries) {
+                $stmt = $conn->prepare("SELECT id,title,description,entry_date,hours_spent,supervisor,approval_status,skills FROM ojt_entries WHERE user_id=? AND MONTH(entry_date)=? AND YEAR(entry_date)=? ORDER BY entry_date ASC,id ASC");
+                $stmt->bind_param('iii',$uid,$month,$year); $stmt->execute();
+                $ojt_entries = $stmt->get_result()->fetch_all(MYSQLI_ASSOC); $stmt->close();
+            }
+            $dtr = $report->getDTRData($uid,$month,$year);
+            $summary = $report->getSummary($uid,$month,$year);
+            $periodText = date('F Y',mktime(0,0,0,$month,1,$year));
+            $tableXml = buildSingleMonthSheet($dtr,$summary,$u,$prog,$include_progress,$periodText);
+            if ($include_entries && !empty($ojt_entries))
+                $allEntriesData[] = ['label' => $u['full_name'].' — '.$periodText, 'ojt_entries' => $ojt_entries];
+        }
+
+        $xml .= '<Worksheet ss:Name="' . esc($sheetName) . '"><Table ss:DefaultColumnWidth="85">';
+        $xml .= '<Column ss:Width="72"/><Column ss:Width="88"/><Column ss:Width="88"/>';
+        $xml .= '<Column ss:Width="88"/><Column ss:Width="88"/><Column ss:Width="58"/>';
+        $xml .= '<Column ss:Width="58"/><Column ss:Width="88"/>';
+        $xml .= $tableXml;
+        $xml .= '</Table></Worksheet>';
+    }
+
+    // Combined OJT entries sheet (all students)
+    if (!empty($allEntriesData)) {
+        $hasAny = false;
+        foreach ($allEntriesData as $grp) { if (!empty($grp['ojt_entries'])) { $hasAny = true; break; } }
+        if ($hasAny) {
+            $xml .= '<Worksheet ss:Name="OJT Journal Entries"><Table ss:DefaultColumnWidth="120">';
+            $xml .= '<Column ss:Width="130"/><Column ss:Width="90"/><Column ss:Width="180"/>';
+            $xml .= '<Column ss:Width="300"/><Column ss:Width="60"/><Column ss:Width="110"/>';
+            $xml .= '<Column ss:Width="90"/><Column ss:Width="80"/>';
+            $xml .= row24('<Cell ss:MergeAcross="7" ss:StyleID="sTitle"><Data ss:Type="String">OJT JOURNAL ENTRIES — ALL STUDENTS</Data></Cell>');
+            $xml .= row18('<Cell ss:StyleID="sHdr"><Data ss:Type="String">Student</Data></Cell>'
+                . '<Cell ss:StyleID="sHdr"><Data ss:Type="String">Date</Data></Cell>'
+                . '<Cell ss:StyleID="sHdr"><Data ss:Type="String">Title</Data></Cell>'
+                . '<Cell ss:StyleID="sHdr"><Data ss:Type="String">Description</Data></Cell>'
+                . '<Cell ss:StyleID="sHdrSub"><Data ss:Type="String">Hours</Data></Cell>'
+                . '<Cell ss:StyleID="sHdr"><Data ss:Type="String">Supervisor</Data></Cell>'
+                . '<Cell ss:StyleID="sHdr"><Data ss:Type="String">Skills</Data></Cell>'
+                . '<Cell ss:StyleID="sHdr"><Data ss:Type="String">Status</Data></Cell>');
+            foreach ($allEntriesData as $grp) {
+                if (empty($grp['ojt_entries'])) continue;
+                $xml .= '<Row ss:Height="16"><Cell ss:MergeAcross="7" ss:StyleID="sMonthHdr"><Data ss:Type="String">' . esc($grp['label']) . '</Data></Cell></Row>';
+                $alt = false;
+                foreach ($grp['ojt_entries'] as $e) {
+                    $style = $alt ? 'sAlt' : 'sNorm'; $alt = !$alt;
+                    $xml .= '<Row ss:AutoFitHeight="1">'
+                        . '<Cell ss:StyleID="' . $style . '"><Data ss:Type="String">' . esc($grp['label']) . '</Data></Cell>'
+                        . '<Cell ss:StyleID="' . $style . '"><Data ss:Type="String">' . esc(date('M j, Y',strtotime($e['entry_date']))) . '</Data></Cell>'
+                        . '<Cell ss:StyleID="' . $style . '"><Data ss:Type="String">' . esc($e['title']) . '</Data></Cell>'
+                        . '<Cell ss:StyleID="' . $style . '"><Data ss:Type="String">' . esc($e['description']) . '</Data></Cell>'
+                        . '<Cell ss:StyleID="' . $style . '"><Data ss:Type="String">' . esc((string)(int)$e['hours_spent']) . '</Data></Cell>'
+                        . '<Cell ss:StyleID="' . $style . '"><Data ss:Type="String">' . esc($e['supervisor']??'') . '</Data></Cell>'
+                        . '<Cell ss:StyleID="' . $style . '"><Data ss:Type="String">' . esc($e['skills']??'') . '</Data></Cell>'
+                        . '<Cell ss:StyleID="' . $style . '"><Data ss:Type="String">' . esc(ucfirst($e['approval_status'])) . '</Data></Cell>'
+                        . '</Row>';
+                }
+                $xml .= '<Row></Row>';
+            }
+            $xml .= '</Table></Worksheet>';
+        }
+    }
+
+    $xml .= '</Workbook>';
+    $filename = 'DTR_AllStudents_' . date('YmdHis') . '.xls';
+    header('Content-Type: application/vnd.ms-excel; charset=UTF-8');
+    header('Content-Disposition: attachment; filename="' . $filename . '"');
+    header('Cache-Control: no-cache');
+    echo $xml;
+    exit;
+}
 
 $user = $report->getUserDetails($user_id);
 if (!$user) die('User not found');
@@ -44,52 +200,116 @@ if ($all_months) {
     $curM = $startM; $curY = $startY;
     while ($curY < $todayY || ($curY === $todayY && $curM <= $todayM)) {
         $allMonthsData[] = [
-            'label'   => date('F Y', mktime(0, 0, 0, $curM, 1, $curY)),
-            'dtr'     => $report->getDTRData($user_id, $curM, $curY),
-            'summary' => $report->getSummary($user_id, $curM, $curY),
+            'month'       => $curM,
+            'year'        => $curY,
+            'label'       => date('F Y', mktime(0, 0, 0, $curM, 1, $curY)),
+            'dtr'         => $report->getDTRData($user_id, $curM, $curY),
+            'summary'     => $report->getSummary($user_id, $curM, $curY),
+            'ojt_entries' => [],
         ];
         $curM++; if ($curM > 12) { $curM = 1; $curY++; }
     }
     $progress   = $report->getUserProgress($user_id);
     $periodText = date('F j, Y', $startTs) . ' - ' . date('F j, Y', $todayTs);
+    if ($include_entries) {
+        foreach ($allMonthsData as &$mEntry) {
+            $stmt = $conn->prepare("SELECT id, title, description, entry_date, hours_spent, supervisor, approval_status, skills FROM ojt_entries WHERE user_id = ? AND MONTH(entry_date) = ? AND YEAR(entry_date) = ? ORDER BY entry_date ASC, id ASC");
+            $stmt->bind_param('iii', $user_id, $mEntry['month'], $mEntry['year']); $stmt->execute();
+            $mEntry['ojt_entries'] = $stmt->get_result()->fetch_all(MYSQLI_ASSOC); $stmt->close();
+        }
+        unset($mEntry);
+    }
 
     $filename = 'DTR_AllMonths_' . preg_replace('/[^a-zA-Z0-9]/', '_', $user['full_name']) . '_' . date('YmdHis') . '.xls';
-    outputExcel(buildAllMonthsSheet($allMonthsData, $user, $progress, $include_progress, $periodText), $filename);
+    outputExcel(buildAllMonthsSheet($allMonthsData, $user, $progress, $include_progress, $periodText), $filename, $include_entries ? $allMonthsData : []);
 }
+
 
 // ─── Single month / week ──────────────────────────────────────────────────────
 $dtr        = $report->getDTRData($user_id, $month, $year, $week);
 $progress   = $report->getUserProgress($user_id);
 $summary    = $report->getSummary($user_id, $month, $year, $week);
+$ojt_entries_single = [];
+if ($include_entries) {
+    $stmt = $conn->prepare("SELECT id, title, description, entry_date, hours_spent, supervisor, approval_status, skills FROM ojt_entries WHERE user_id = ? AND MONTH(entry_date) = ? AND YEAR(entry_date) = ? ORDER BY entry_date ASC, id ASC");
+    $stmt->bind_param('iii', $user_id, $month, $year); $stmt->execute();
+    $ojt_entries_single = $stmt->get_result()->fetch_all(MYSQLI_ASSOC); $stmt->close();
+}
 $monthName  = date('F', mktime(0, 0, 0, $month, 1));
 $periodText = $week ? "Week $week of $monthName $year" : "$monthName $year";
 
 $filename = 'DTR_' . preg_replace('/[^a-zA-Z0-9]/', '_', $user['full_name']) . '_' . date('YmdHis') . '.xls';
-outputExcel(buildSingleMonthSheet($dtr, $summary, $user, $progress, $include_progress, $periodText), $filename);
+outputExcel(buildSingleMonthSheet($dtr, $summary, $user, $progress, $include_progress, $periodText), $filename, $include_entries ? [['label'=>$periodText,'ojt_entries'=>$ojt_entries_single]] : []);
 
 // =============================================================================
 // OUTPUT
 // =============================================================================
-function outputExcel($tableXml, $filename) {
+function outputExcel($tableXml, $filename, $entriesData = []) {
     $xml  = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
     $xml .= '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
         xmlns:x="urn:schemas-microsoft-com:office:excel"
         xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
         xmlns:html="http://www.w3.org/TR/REC-html40">';
     $xml .= getStyles();
-    $xml .= '<Worksheet ss:Name="DTR Report"><Table';
-    $xml .= ' ss:DefaultColumnWidth="85">';
-    // Fixed column widths
-    $xml .= '<Column ss:Width="72"/>';   // Day
-    $xml .= '<Column ss:Width="88"/>';   // Check In
-    $xml .= '<Column ss:Width="88"/>';   // Lunch Out
-    $xml .= '<Column ss:Width="88"/>';   // Lunch In
-    $xml .= '<Column ss:Width="88"/>';   // Check Out
-    $xml .= '<Column ss:Width="58"/>';   // Hours
-    $xml .= '<Column ss:Width="58"/>';   // Minutes
-    $xml .= '<Column ss:Width="88"/>';   // Status
+    $xml .= '<Worksheet ss:Name="DTR Report"><Table ss:DefaultColumnWidth="85">';
+    $xml .= '<Column ss:Width="72"/>';
+    $xml .= '<Column ss:Width="88"/>';
+    $xml .= '<Column ss:Width="88"/>';
+    $xml .= '<Column ss:Width="88"/>';
+    $xml .= '<Column ss:Width="88"/>';
+    $xml .= '<Column ss:Width="58"/>';
+    $xml .= '<Column ss:Width="58"/>';
+    $xml .= '<Column ss:Width="88"/>';
     $xml .= $tableXml;
-    $xml .= '</Table></Worksheet></Workbook>';
+    $xml .= '</Table></Worksheet>';
+
+    // ── OJT Entries worksheet (second sheet — separate from DTR) ─────────────
+    if (!empty($entriesData)) {
+        $hasAny = false;
+        foreach ($entriesData as $grp) { if (!empty($grp['ojt_entries'])) { $hasAny = true; break; } }
+        if ($hasAny) {
+            $xml .= '<Worksheet ss:Name="OJT Journal Entries"><Table ss:DefaultColumnWidth="120">';
+            $xml .= '<Column ss:Width="90"/>'; // Date
+            $xml .= '<Column ss:Width="180"/>'; // Title
+            $xml .= '<Column ss:Width="300"/>'; // Description
+            $xml .= '<Column ss:Width="60"/>'; // Hours
+            $xml .= '<Column ss:Width="110"/>'; // Supervisor
+            $xml .= '<Column ss:Width="90"/>'; // Skills
+            $xml .= '<Column ss:Width="80"/>'; // Status
+            $xml .= row24('<Cell ss:MergeAcross="6" ss:StyleID="sTitle"><Data ss:Type="String">OJT JOURNAL ENTRIES</Data></Cell>');
+            $xml .= row20('<Cell ss:MergeAcross="6" ss:StyleID="sSub"><Data ss:Type="String">— Separate from Daily Time Record —</Data></Cell>');
+            $xml .= '<Row></Row>';
+            $xml .= row18('<Cell ss:StyleID="sHdr"><Data ss:Type="String">Date</Data></Cell>'
+                . '<Cell ss:StyleID="sHdr"><Data ss:Type="String">Title</Data></Cell>'
+                . '<Cell ss:StyleID="sHdr"><Data ss:Type="String">Description</Data></Cell>'
+                . '<Cell ss:StyleID="sHdrSub"><Data ss:Type="String">Hours</Data></Cell>'
+                . '<Cell ss:StyleID="sHdr"><Data ss:Type="String">Supervisor</Data></Cell>'
+                . '<Cell ss:StyleID="sHdr"><Data ss:Type="String">Skills</Data></Cell>'
+                . '<Cell ss:StyleID="sHdr"><Data ss:Type="String">Status</Data></Cell>');
+            foreach ($entriesData as $grp) {
+                if (empty($grp['ojt_entries'])) continue;
+                // Month separator
+                $xml .= '<Row ss:Height="16"><Cell ss:MergeAcross="6" ss:StyleID="sMonthHdr"><Data ss:Type="String">' . esc($grp['label']) . '</Data></Cell></Row>';
+                $alt = false;
+                foreach ($grp['ojt_entries'] as $e) {
+                    $style = $alt ? 'sAlt' : 'sNorm'; $alt = !$alt;
+                    $xml .= '<Row ss:AutoFitHeight="1">'
+                        . '<Cell ss:StyleID="' . $style . '"><Data ss:Type="String">' . esc(date('M j, Y', strtotime($e['entry_date']))) . '</Data></Cell>'
+                        . '<Cell ss:StyleID="' . $style . '"><Data ss:Type="String">' . esc($e['title']) . '</Data></Cell>'
+                        . '<Cell ss:StyleID="' . $style . '"><Data ss:Type="String">' . esc($e['description']) . '</Data></Cell>'
+                        . '<Cell ss:StyleID="' . $style . '"><Data ss:Type="String">' . esc((string)(int)$e['hours_spent']) . '</Data></Cell>'
+                        . '<Cell ss:StyleID="' . $style . '"><Data ss:Type="String">' . esc($e['supervisor'] ?? '') . '</Data></Cell>'
+                        . '<Cell ss:StyleID="' . $style . '"><Data ss:Type="String">' . esc($e['skills'] ?? '') . '</Data></Cell>'
+                        . '<Cell ss:StyleID="' . $style . '"><Data ss:Type="String">' . esc(ucfirst($e['approval_status'])) . '</Data></Cell>'
+                        . '</Row>';
+                }
+                $xml .= '<Row></Row>';
+            }
+            $xml .= '</Table></Worksheet>';
+        }
+    }
+
+    $xml .= '</Workbook>';
 
     header('Content-Type: application/vnd.ms-excel; charset=UTF-8');
     header('Content-Disposition: attachment; filename="' . $filename . '"');
