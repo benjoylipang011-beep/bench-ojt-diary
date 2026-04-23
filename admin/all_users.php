@@ -143,6 +143,7 @@ $conn->close();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>All Users - Admin Dashboard</title>
+    <link rel="stylesheet" href="../assets/css/admin-sidebar.css">
     <link rel="stylesheet" href="../assets/css/admin-main.css">
     <link rel="stylesheet" href="../assets/css/dashboard.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -150,8 +151,10 @@ $conn->close();
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
     
     <style>
+    body {
+        font-family: 'Inter', sans-serif;
+    }
 
-    
     .users-container {
         padding: 2rem;
         max-width: 1600px;
@@ -2898,5 +2901,12 @@ $conn->close();
         setTimeout(_applyCtrl, 20);
     };
     </script>
+
+<script>
+    // Initialize Lucide icons (required for sidebar icons to render)
+    if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+    }
+</script>
 </body>
 </html>

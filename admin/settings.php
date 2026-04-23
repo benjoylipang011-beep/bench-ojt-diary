@@ -56,7 +56,11 @@ $securityStats = getSecurityStats(7);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo htmlspecialchars($pageTitle); ?> - Bench OJT Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="assets/css/admin-sidebar.css">
     <link rel="stylesheet" href="assets/css/admin-main.css">
     <link rel="stylesheet" href="assets/css/settings.css">
     
@@ -132,10 +136,6 @@ $securityStats = getSecurityStats(7);
                         <button class="settings-tab-btn active" data-tab="general">
                             <i data-lucide="sliders"></i>
                             <span>General</span>
-                        </button>
-                        <button class="settings-tab-btn" data-tab="appearance">
-                            <i data-lucide="palette"></i>
-                            <span>Appearance</span>
                         </button>
                         <button class="settings-tab-btn" data-tab="email">
                             <i data-lucide="mail"></i>
@@ -220,40 +220,6 @@ $securityStats = getSecurityStats(7);
                         </div>
                     </div>
              
-                    <div class="settings-tab-content" id="appearance">
-                        <div class="settings-section">
-                            <div class="section-header">
-                                <div class="section-icon">
-                                    <i data-lucide="palette"></i>
-                                </div>
-                                <div class="section-info">
-                                    <h2 class="section-title">Appearance</h2>
-                                    <p class="section-description">Customize the look and feel of your dashboard</p>
-                                </div>
-                            </div>
-                            
-                            <div class="theme-selector">
-                                <h3>Choose Theme</h3>
-                                <div class="theme-options">
-                                    <div class="theme-option <?php echo $user_theme === 'light' ? 'active' : ''; ?>" data-theme="light">
-                                        <div class="theme-preview light-theme">
-                                            <div class="preview-header"></div>
-                                            <div class="preview-content"></div>
-                                        </div>
-                                        <span class="theme-name">Light</span>
-                                    </div>
-                                    
-                                    <div class="theme-option <?php echo $user_theme === 'dark' ? 'active' : ''; ?>" data-theme="dark">
-                                        <div class="theme-preview dark-theme">
-                                            <div class="preview-header"></div>
-                                            <div class="preview-content"></div>
-                                        </div>
-                                        <span class="theme-name">Dark</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                     
                    
                     <div class="settings-tab-content" id="email">
@@ -521,19 +487,6 @@ $securityStats = getSecurityStats(7);
     });
     
  
-    const themeOptions = document.querySelectorAll('.theme-option');
-    themeOptions.forEach(option => {
-        option.addEventListener('click', function() {
-            themeOptions.forEach(opt => opt.classList.remove('active'));
-            this.classList.add('active');
-            
-            const selectedTheme = this.getAttribute('data-theme');
-            document.documentElement.setAttribute('data-theme', selectedTheme);
-            
-            
-            saveThemePreference(selectedTheme);
-        });
-    });
     
     
     document.querySelectorAll('.settings-form').forEach(form => {
@@ -579,22 +532,6 @@ $securityStats = getSecurityStats(7);
     });
     
   
-    function saveThemePreference(theme) {
-        const formData = new FormData();
-        formData.append('theme', theme);
-        
-        fetch('handlers/update_theme.php', {
-            method: 'POST',
-            body: formData
-        })
-        .then(response => response.json())
-        .then(data => {
-            if (data.success) {
-                showNotification('Theme updated successfully!', 'success');
-            }
-        })
-        .catch(error => console.error('Error saving theme:', error));
-    }
     
     function testEmail() {
         showNotification('Sending test email...', 'info');

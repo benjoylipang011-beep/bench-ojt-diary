@@ -974,6 +974,11 @@ $conn->close();
             align-self: flex-start;
         }
     }
+    
+    @media(max-width:1024px){
+  .main-content-wrapper{ padding-top: 3rem !important }
+}
+
     </style>
 </head>
 <body>
@@ -1243,7 +1248,7 @@ $conn->close();
                                             <div class="user-info">
                                                 <div class="user-avatar">
                                                     <?php if (!empty($task['profile_picture'])): ?>
-                                                        <img src="/BENCH_OJT_JOURNEY/<?php echo htmlspecialchars($task['profile_picture']); ?>" 
+                                                        <img src="/<?php echo htmlspecialchars($task['profile_picture']); ?>" 
                                                              alt="<?php echo htmlspecialchars($task['user_name']); ?>">
                                                     <?php else: ?>
                                                         <?php echo strtoupper(substr($task['user_name'], 0, 2)); ?>
@@ -1381,7 +1386,7 @@ $conn->close();
     
     // Function to view task details
     function viewTask(taskId) {
-        window.location.href = '/BENCH_OJT_JOURNEY/admin/task/view-task.php?id=' + taskId;
+        window.location.href = '/admin/task/view-task.php?id=' + taskId;
     }
     
     // Function to update task progress
@@ -1424,7 +1429,7 @@ $conn->close();
                 const actualHours = document.getElementById('actualHours').value;
                 const status = document.getElementById('statusSelect').value;
                 
-                return fetch('/BENCH_OJT_JOURNEY/admin/api/update-task.php', {
+                return fetch('/admin/api/update-task.php', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -1482,7 +1487,7 @@ $conn->close();
             confirmButtonText: 'Send Reminder',
             showLoaderOnConfirm: true,
             preConfirm: (message) => {
-                return fetch('/BENCH_OJT_JOURNEY/admin/api/send-reminder.php', {
+                return fetch('/admin/api/send-reminder.php', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -1524,7 +1529,7 @@ $conn->close();
             confirmButtonText: 'Export',
             showLoaderOnConfirm: true,
             preConfirm: () => {
-                return fetch('/BENCH_OJT_JOURNEY/admin/api/export-progress.php', {
+                return fetch('/admin/api/export-progress.php', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',

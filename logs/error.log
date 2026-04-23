@@ -1469,3 +1469,4 @@ Stack trace:
 #0 C:\xampp\htdocs\bench_ojt_journey\test_users.php(9): mysqli->query('SELECT id, full...')
 #1 {main}
   thrown in C:\xampp\htdocs\bench_ojt_journey\test_users.php on line 9
+[22-Apr-2026 08:52:33 Asia/Manila] Backup creation error: Table 'bench_ojt_journey.task_activity_log' doesn't exist in engine

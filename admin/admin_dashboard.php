@@ -292,6 +292,12 @@ function time_elapsed_string($datetime, $full = false) {
             color: #fff !important;
             font-size: 16px;
         }
+
+        @media (max-width: 1024px) {
+            .main-content-wrapper {
+                padding-top: 4rem !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -301,12 +307,6 @@ function time_elapsed_string($datetime, $full = false) {
             <div class="mobile-header">
                 <div class="mobile-header-title">
                     <h1>Dashboard</h1>
-                </div>
-                <div class="mobile-header-actions">
-                    <button class="notifications-btn" onclick="toggleNotifications()">
-                        <i data-lucide="bell"></i>
-                        <span class="notification-badge">3</span>
-                    </button>
                 </div>
             </div>
 
@@ -686,12 +686,6 @@ function time_elapsed_string($datetime, $full = false) {
         activityChart.data.datasets[1].data = taskData;
         activityChart.update();
     }
-
-    function toggleNotifications() {
-        console.log('Notifications toggle clicked');
-   
-    }
-    
 
     document.addEventListener('DOMContentLoaded', function() {
      

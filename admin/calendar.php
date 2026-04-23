@@ -831,6 +831,9 @@ $month_names = [
         background: var(--border);
         border-radius: 3px;
     }
+    @media(max-width:1024px){
+  .main-content-wrapper{ padding-top: 4rem !important }
+}
     </style>
 </head>
 <body>

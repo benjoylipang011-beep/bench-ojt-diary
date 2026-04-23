@@ -15,13 +15,7 @@ $admin_role = isset($_SESSION['is_super_admin']) && $_SESSION['is_super_admin'] 
 $admin_photo = isset($_SESSION['photo']) ? $_SESSION['photo'] : null;
 
 // Fix profile picture path - add base path if it doesn't exist
-if ($admin_photo && strpos($admin_photo, 'http') !== 0) {
-    // If the path doesn't start with http (not a full URL)
-    if (strpos($admin_photo, '/BENCH_OJT_JOURNEY/') !== 0) {
-        // If it doesn't already have the base path, add it
-        $admin_photo = '/BENCH_OJT_JOURNEY' . $admin_photo;
-    }
-}
+// No base path prefix needed
 
 function getAdminInitials($name, $email) {
     if (!empty($name)) {
@@ -36,7 +30,7 @@ function getAdminInitials($name, $email) {
 
 $admin_initials = getAdminInitials($admin_name, $admin_email);
 $current_page = basename($_SERVER['PHP_SELF']);
-$base_path = '/BENCH_OJT_JOURNEY/';
+$base_path = '/';
 
 // Dynamic navigation structure
 $nav_items = [
@@ -79,17 +73,17 @@ $nav_items = [
             [
                 'title' => 'My Profile',
                 'icon' => 'user-circle',
-                'url' => $base_path . 'admin/admin_profile.php'
+                'url' => $base_path . '/admin/admin_profile.php'
             ],
             [
                 'title' => 'All Users',
                 'icon' => 'users',
-                'url' => $base_path . 'admin/all_users.php'
+                'url' => $base_path . '/admin/all_users.php'
             ],
             [
                 'title' => 'Add New Admin',
                 'icon' => 'user-plus',
-                'url' => $base_path . 'admin/users/add.php'
+                'url' => $base_path . '/admin/users/add.php'
             ],
             [
                 'title' => 'User Groups',
@@ -105,7 +99,7 @@ $nav_items = [
              [
             'title' => 'Reports',
             'icon' => 'bar-chart-2',
-            'url' => $base_path . 'admin/reports/index.php'
+            'url' => $base_path . 'BENCH_OJT_JOURNEY/admin/reports/index.php'
        ],
             [
                 'title' => 'Settings',
@@ -232,7 +226,7 @@ function isActive($url) {
                 <i data-lucide="x"></i>
                 Cancel
             </button>
-            <a href="<?php echo $base_path; ?>admin/admin_logout.php" class="btn-confirm">
+            <a href="<?php echo $base_path; ?>BENCH_OJT_JOURNEY/admin/admin_logout.php" class="btn-confirm">
                 <i data-lucide="log-out"></i>
                 Logout
             </a>
@@ -321,6 +315,7 @@ function isActive($url) {
     left: 0;
     top: 0;
     height: 100vh;
+    height: 100dvh; /* dynamic viewport height for mobile browsers */
     width: var(--sidebar-width);
     background: var(--bg-sidebar);
     border-right: 1px solid var(--border-light);
@@ -460,7 +455,8 @@ function isActive($url) {
 
 /* Navigation */
 .sidebar-nav {
-    flex: 1;
+    flex: 1 1 0;
+    min-height: 0; /* critical: allows flex child to shrink below content size */
     overflow-y: auto;
     overflow-x: hidden;
     padding: var(--spacing-lg) 0;
@@ -611,6 +607,8 @@ function isActive($url) {
     padding: var(--spacing-lg);
     border-top: 1px solid var(--border-light);
     flex-shrink: 0;
+    flex-grow: 0;
+    background: var(--bg-sidebar); /* ensure it's not transparent and sits above nav scroll */
 }
 
 .logout-btn {
@@ -826,6 +824,9 @@ function isActive($url) {
     .admin-sidebar {
         transform: translateX(-100%);
         z-index: 1100;
+        height: 100vh;
+        height: 100dvh; /* respects mobile browser chrome (address bar) */
+        max-height: 100dvh;
     }
     
     .admin-sidebar.mobile-open {
@@ -946,7 +947,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // ===== LOAD SIDEBAR STATS =====
     function loadSidebarStats() {
-        const basePath = '/BENCH_OJT_JOURNEY/';
+        const basePath = '/';
         fetch(`${basePath}admin/api/get_stats.php`)
             .then(response => {
                 if (!response.ok) throw new Error('Stats fetch failed');

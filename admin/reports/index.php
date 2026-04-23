@@ -20,12 +20,17 @@ $admin_name = $_SESSION['name']  ?? 'Admin';
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OJT DTR Reports – Bench OJT Journey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="<?php echo APP_URL; ?>/assets/css/admin-sidebar.css">
 <link rel="stylesheet" href="<?php echo APP_URL; ?>/assets/css/admin-main.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 <style>
 /* ── Base ── */
 *{box-sizing:border-box}
-body{background:#f5f7fa;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;margin:0}
+body{background:#f5f7fa;font-family:'Inter',sans-serif;margin:0}
 a{text-decoration:none}
 
 /* ── Layout ── */
@@ -229,6 +234,10 @@ a{text-decoration:none}
 .dtr-entries-row td{padding:0!important;border:none!important}
 .dtr-entries-inline{padding:12px 16px;background:linear-gradient(90deg,#f0f7ff,#f8f9fb)}
 
+@media(max-width:1024px){
+  .main-content-wrapper{padding-top:4rem!important}
+}
+
 @media(max-width:768px){
   .reports-wrapper{padding:12px}
   .filter-row{grid-template-columns:1fr}
@@ -241,9 +250,8 @@ a{text-decoration:none}
     border-left:none;border-top:1px solid #dde6f5;justify-content:flex-end}
 }
 
-/* Light theme sidebar overrides */
-:root{--bg-sidebar:#fff;--text-primary:#111827;--text-secondary:#6b7280}
-.admin-sidebar{background:#fff!important;color:#111827!important}
+/* Ensure sidebar font inherits Inter */
+.admin-sidebar, .admin-sidebar *{font-family:'Inter',sans-serif}
 </style>
 </head>
 <body data-theme="light">
