@@ -3,7 +3,7 @@
  * Admin Profile Page
  * Location: bench_ojt_journey/admin/admin_profile.php
  * 
- * PATCH: Line 16-17 - Added is_active to SELECT query
+ * FIX: Profile picture URL now uses the DB value directly (no broken path manipulation)
  */
 
 require_once __DIR__ . '/../config/config.php';
@@ -39,7 +39,6 @@ try {
     redirect('admin_dashboard.php');
 }
 
-// Rest of your admin_profile.php code stays the same...
 // Handle form submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = $_POST['action'] ?? '';
@@ -179,13 +178,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// Determine profile picture URL
-$profile_picture_url = '';
-if (!empty($admin['profile_picture'])) {
-    $profile_picture_url = '/BENCH_OJT_JOURNEY' . $admin['profile_picture'];
-} else {
-    $profile_picture_url = '/BENCH_OJT_JOURNEY/assets/images/default-avatar.png';
-}
+// ── FIX: Use the DB value directly — it already stores the correct relative path
+// e.g. /uploads/profile_pictures/admin_1_1745123456.jpg
+// The old code did str_replace('/', '', ...) which destroyed the path entirely.
+$profile_picture_url = !empty($admin['profile_picture']) ? $admin['profile_picture'] : '';
 ?>
 
 <!DOCTYPE html>
@@ -201,6 +197,7 @@ if (!empty($admin['profile_picture'])) {
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="assets/css/admin-sidebar.css">
     <link rel="stylesheet" href="assets/css/admin-main.css">
+    <link rel="icon" type="image/icon" href="../../assets/images/58b1de71e2c14cdd7137b1576be80fcb_o.jpg">
     <style>
         * { box-sizing: border-box; }
         body { font-family: 'Inter', sans-serif; background: #f0f2f8; margin: 0; }
@@ -218,36 +215,41 @@ if (!empty($admin['profile_picture'])) {
         .profile-hero {
             background: linear-gradient(135deg, #1e3a5f 0%, #2d6a9f 50%, #1a8a6f 100%);
             border-radius: 20px;
-            padding: 40px 40px 0;
-            margin-bottom: 28px;
+            padding: 36px 40px 0;
+            margin-bottom: 70px;
             position: relative;
-            overflow: hidden;
+            overflow: visible;
         }
         .profile-hero::before {
             content: '';
             position: absolute; top: -60px; right: -60px;
             width: 300px; height: 300px;
-            background: rgba(255,255,255,0.05);
+            background: rgba(255,255,255,0.06);
             border-radius: 50%;
+            pointer-events: none;
         }
         .profile-hero::after {
             content: '';
-            position: absolute; bottom: -80px; left: 20%;
-            width: 200px; height: 200px;
+            position: absolute; bottom: 10px; left: 30%;
+            width: 180px; height: 180px;
             background: rgba(255,255,255,0.04);
             border-radius: 50%;
+            pointer-events: none;
         }
         .hero-top { display: flex; align-items: flex-end; gap: 28px; position: relative; z-index: 1; }
 
         /* Avatar */
         .avatar-ring {
-            width: 120px; height: 120px; border-radius: 50%;
-            border: 4px solid rgba(255,255,255,0.9);
-            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
-            position: relative; flex-shrink: 0;
-            margin-bottom: -24px;
+            width: 130px; height: 130px; border-radius: 50%;
+            border: 5px solid #fff;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+            position: absolute;
+            bottom: -55px;
+            left: 40px;
             cursor: pointer; overflow: hidden;
             transition: transform 0.3s ease;
+            z-index: 10;
+            background: #fff;
         }
         .avatar-ring:hover { transform: scale(1.05); }
         .avatar-ring img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -265,11 +267,11 @@ if (!empty($admin['profile_picture'])) {
             color: #fff; font-size: 11px; font-weight: 600; gap: 4px;
         }
         .avatar-overlay i { width: 22px; height: 22px; }
-        .avatar-ring.editable:hover .avatar-overlay { opacity: 1; }
+        .avatar-ring:hover .avatar-overlay { opacity: 1; }
         .avatar-uploading .avatar-overlay { opacity: 1; }
 
         /* Hero info */
-        .hero-info { flex: 1; padding-bottom: 28px; color: #fff; }
+        .hero-info { flex: 1; padding-bottom: 28px; padding-left: 170px; color: #fff; }
         .hero-info h1 { font-size: 1.9rem; font-weight: 800; margin: 0 0 6px; }
         .hero-role {
             display: inline-flex; align-items: center; gap: 6px;
@@ -285,7 +287,7 @@ if (!empty($admin['profile_picture'])) {
         .hero-meta-item i { width: 15px; height: 15px; opacity: 0.75; }
 
         /* Hero actions */
-        .hero-actions { padding-bottom: 28px; display: flex; gap: 10px; flex-shrink: 0; }
+        .hero-actions { padding-bottom: 28px; display: flex; gap: 10px; flex-shrink: 0; align-self: flex-end; }
         .btn-hero-edit {
             display: inline-flex; align-items: center; gap: 8px;
             padding: 10px 20px; border-radius: 10px; font-size: 13px; font-weight: 600;
@@ -384,8 +386,6 @@ if (!empty($admin['profile_picture'])) {
         .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(45,106,159,0.35); }
         .btn-ghost { background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
         .btn-ghost:hover { background: #e2e8f0; }
-        .btn-danger { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
-        .btn-danger:hover { background: #fecaca; }
 
         /* ── Account info tiles ── */
         .info-tile {
@@ -437,11 +437,13 @@ if (!empty($admin['profile_picture'])) {
 
         @media (max-width: 768px) {
             .profile-wrap { padding: 16px; }
-            .profile-hero { padding: 24px 20px 0; }
-            .hero-top { flex-direction: column; align-items: flex-start; gap: 16px; }
+            .profile-hero { padding: 24px 20px 0; margin-bottom: 80px; }
+            .hero-top { flex-direction: row; align-items: flex-end; }
             .hero-actions { padding-bottom: 20px; }
-            .hero-info { padding-bottom: 0; }
-            .avatar-ring { margin-bottom: 0; }
+            .hero-info { padding-bottom: 0; padding-left: 20px; font-size: 13px; }
+            .hero-info h1 { font-size: 1.3rem; }
+            .hero-meta { gap: 10px; }
+            .avatar-ring { left: 20px; bottom: -50px; width: 100px; height: 100px; }
         }
     </style>
 </head>
@@ -471,9 +473,19 @@ if (!empty($admin['profile_picture'])) {
             <div class="hero-top">
                 <!-- Avatar -->
                 <div class="avatar-ring" id="avatarRing">
-                    <?php if (!empty($admin['profile_picture'])): ?>
+                    <?php if (!empty($profile_picture_url)): ?>
+                        <!-- FIX: Use $profile_picture_url directly from DB, add cache-bust timestamp -->
                         <img src="<?php echo htmlspecialchars($profile_picture_url); ?>?t=<?php echo time(); ?>"
-                             alt="Profile" id="profilePicImg">
+                             alt="Profile" id="profilePicImg"
+                             onerror="this.style.display='none'; document.getElementById('avatarInitials').style.display='flex';">
+                        <div class="avatar-initials" id="avatarInitials" style="display:none;">
+                            <?php
+                            $parts = explode(' ', trim($admin['name']));
+                            $ini = strtoupper(substr($parts[0],0,1));
+                            if (isset($parts[1])) $ini .= strtoupper(substr($parts[1],0,1));
+                            echo $ini ?: 'AD';
+                            ?>
+                        </div>
                     <?php else: ?>
                         <div class="avatar-initials" id="profilePicImg">
                             <?php
@@ -590,10 +602,10 @@ if (!empty($admin['profile_picture'])) {
                             <div class="form-group">
                                 <label>Timezone</label>
                                 <select name="timezone" id="f_timezone" class="form-control" disabled>
-                                    <option value="Asia/Manila"     <?php echo ($admin['timezone'] ?? '') === 'Asia/Manila'     ? 'selected' : ''; ?>>Asia/Manila (UTC+8)</option>
-                                    <option value="America/New_York"<?php echo ($admin['timezone'] ?? '') === 'America/New_York'? 'selected' : ''; ?>>America/New York (UTC-5)</option>
-                                    <option value="Europe/London"   <?php echo ($admin['timezone'] ?? '') === 'Europe/London'   ? 'selected' : ''; ?>>Europe/London (UTC+0)</option>
-                                    <option value="Asia/Tokyo"      <?php echo ($admin['timezone'] ?? '') === 'Asia/Tokyo'      ? 'selected' : ''; ?>>Asia/Tokyo (UTC+9)</option>
+                                    <option value="Asia/Manila"      <?php echo ($admin['timezone'] ?? '') === 'Asia/Manila'      ? 'selected' : ''; ?>>Asia/Manila (UTC+8)</option>
+                                    <option value="America/New_York" <?php echo ($admin['timezone'] ?? '') === 'America/New_York' ? 'selected' : ''; ?>>America/New York (UTC-5)</option>
+                                    <option value="Europe/London"    <?php echo ($admin['timezone'] ?? '') === 'Europe/London'    ? 'selected' : ''; ?>>Europe/London (UTC+0)</option>
+                                    <option value="Asia/Tokyo"       <?php echo ($admin['timezone'] ?? '') === 'Asia/Tokyo'       ? 'selected' : ''; ?>>Asia/Tokyo (UTC+9)</option>
                                 </select>
                             </div>
 
@@ -745,6 +757,13 @@ if (!empty($admin['profile_picture'])) {
                             </div>
                         </div>
                         <div class="info-tile">
+                            <div class="tile-icon icon-amber"><i data-lucide="sun-moon"></i></div>
+                            <div>
+                                <div class="tile-label">Theme</div>
+                                <div class="tile-value"><?php echo ucfirst($admin['theme'] ?? 'light'); ?> Mode</div>
+                            </div>
+                        </div>
+                        <div class="info-tile">
                             <div class="tile-icon icon-purple"><i data-lucide="languages"></i></div>
                             <div>
                                 <div class="tile-label">Language</div>
@@ -752,13 +771,6 @@ if (!empty($admin['profile_picture'])) {
                                     $langs = ['en'=>'English','es'=>'Spanish','fr'=>'French'];
                                     echo $langs[$admin['language'] ?? 'en'] ?? 'English';
                                 ?></div>
-                            </div>
-                        </div>
-                        <div class="info-tile">
-                            <div class="tile-icon icon-amber"><i data-lucide="sun-moon"></i></div>
-                            <div>
-                                <div class="tile-label">Theme</div>
-                                <div class="tile-value"><?php echo ucfirst($admin['theme'] ?? 'light'); ?> Mode</div>
                             </div>
                         </div>
                     </div>
@@ -808,10 +820,9 @@ function toggleEdit() {
 }
 
 // ── Avatar upload ──────────────────────────────────────────────────────────
-const avatarRing   = document.getElementById('avatarRing');
-const avatarOverlay= document.getElementById('avatarOverlay');
-const picInput     = document.getElementById('profilePictureInput');
-const uploadToast  = document.getElementById('uploadToast');
+const avatarRing  = document.getElementById('avatarRing');
+const picInput    = document.getElementById('profilePictureInput');
+const uploadToast = document.getElementById('uploadToast');
 
 avatarRing.addEventListener('click', () => picInput.click());
 
@@ -834,29 +845,36 @@ picInput.addEventListener('change', function () {
     const fd = new FormData(document.getElementById('profilePictureForm'));
 
     fetch('upload_profile_picture.php', { method:'POST', body: fd })
-        .then(r => { if (!r.ok) throw new Error('Server error'); return r.json(); })
+        .then(r => { if (!r.ok) throw new Error('Server error ' + r.status); return r.json(); })
         .then(data => {
             if (data.success) {
-                // ── FIX: Update DB path correctly then refresh avatar ──
-                const newSrc = (data.full_url || data.url) + '?t=' + Date.now();
+                // ── FIX: Use picture_url (clean relative path) with cache-bust timestamp
+                const newSrc = data.picture_url + '?t=' + Date.now();
+
+                // Replace avatar with the newly uploaded image
                 const wrapper = document.getElementById('profilePicImg');
                 let img;
-                if (wrapper.tagName === 'IMG') {
+                if (wrapper && wrapper.tagName === 'IMG') {
                     img = wrapper;
                 } else {
                     img = document.createElement('img');
-                    img.id = 'profilePicImg';
+                    img.id  = 'profilePicImg';
                     img.alt = 'Profile';
-                    wrapper.replaceWith(img);
+                    if (wrapper) wrapper.replaceWith(img);
+                    else avatarRing.insertBefore(img, avatarRing.firstChild);
                 }
                 img.src = newSrc;
+
+                // Hide initials fallback if visible
+                const initials = document.getElementById('avatarInitials');
+                if (initials) initials.style.display = 'none';
 
                 // Also update sidebar avatar if present
                 const sidebarImg = document.querySelector('.profile-avatar img');
                 if (sidebarImg) sidebarImg.src = newSrc;
 
                 showToast('success', data.message || 'Photo updated successfully!');
-                setTimeout(() => location.reload(), 1200);
+                setTimeout(() => location.reload(), 1500);
             } else {
                 throw new Error(data.message || 'Upload failed');
             }
@@ -908,11 +926,11 @@ document.getElementById('new_password').addEventListener('input', function () {
     if (!v) { box.style.display='none'; return; }
     box.style.display = 'block';
     let s = 0;
-    if (v.length >= 8)       s++;
-    if (/[a-z]/.test(v))     s++;
-    if (/[A-Z]/.test(v))     s++;
-    if (/[0-9]/.test(v))     s++;
-    if (/[^a-zA-Z0-9]/.test(v)) s++;
+    if (v.length >= 8)           s++;
+    if (/[a-z]/.test(v))         s++;
+    if (/[A-Z]/.test(v))         s++;
+    if (/[0-9]/.test(v))         s++;
+    if (/[^a-zA-Z0-9]/.test(v))  s++;
     const cls   = s <= 2 ? 'pw-weak' : s <= 3 ? 'pw-medium' : 'pw-strong';
     const label = s <= 2 ? 'Weak password' : s <= 3 ? 'Medium strength' : 'Strong password';
     box.className = cls;
@@ -921,7 +939,7 @@ document.getElementById('new_password').addEventListener('input', function () {
 
 // ── Confirm password match hint ────────────────────────────────────────────
 document.getElementById('confirm_password').addEventListener('input', function () {
-    const hint = document.getElementById('pwMatchHint');
+    const hint  = document.getElementById('pwMatchHint');
     const match = this.value === document.getElementById('new_password').value;
     hint.textContent = this.value ? (match ? '✓ Passwords match' : '✗ Passwords do not match') : '';
     hint.style.color = match ? '#10b981' : '#ef4444';

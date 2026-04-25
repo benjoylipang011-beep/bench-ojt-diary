@@ -253,6 +253,16 @@ try {
             transition: all 0.3s ease;
         }
     </style>
+    <style>
+        /* Remove margins — stretch to full content area */
+        .progress-container {
+            max-width: 100% !important;
+            margin: 0 !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            padding-top: 0 !important;
+        }
+    </style>
 </head>
 <body>
     <div class="mobile-overlay" id="mobileOverlay"></div>

@@ -49,7 +49,7 @@ $end_date = isset($_GET['end_date']) && $_GET['end_date'] !== '' ? $_GET['end_da
 $format = $_GET['format'] ?? 'view';
 
 
-$stmt = $pdo->prepare("SELECT name, email, role, student_id, company, department FROM users WHERE id = ?");
+$stmt = $pdo->prepare("SELECT name, email, role, position, student_id, company, department, supervisor FROM users WHERE id = ?");
 $stmt->execute([$user_id]);
 $user_info = $stmt->fetch();
 
@@ -583,492 +583,869 @@ function fetchOjtProgress($pdo, $user_id): array {
 }
 
 function exportReportPDF($data, $report_type, $user_info, $start_date, $end_date, $report_title, $user_id, $pdo) {
-   
-    $tcpdf_path = __DIR__ . '/../vendor/tecnickcom/tcpdf/tcpdf.php';
-    
-    if (!file_exists($tcpdf_path)) {
-       
-        generatePrintableHTML($data, $report_type, $user_info, $start_date, $end_date, $report_title);
-        exit;
-    }
-    
-    require_once $tcpdf_path;
-    
-    $pdf = new TCPDF('P', 'mm', 'A4', true, 'UTF-8', false);
-    
-    
-    $pdf->SetCreator('OJT Journal System');
-    $pdf->SetAuthor($user_info['name']);
-    $pdf->SetTitle($report_title);
-    $pdf->SetSubject('OJT Report');
-    
-   
-    $pdf->setPrintHeader(false);
-    $pdf->setPrintFooter(false);
-    
-    
-    $pdf->SetMargins(15, 15, 15);
-    $pdf->SetAutoPageBreak(TRUE, 15);
-    
-  
-    $pdf->AddPage();
-    
-    
-    $pdf->SetFont('helvetica', '', 10);
-    
-  
-    $html = generatePDFHTML($data, $report_type, $user_info, $start_date, $end_date, $report_title);
-    
-   
-    $pdf->writeHTML($html, true, false, true, false, '');
-    
-    
-    $filename = sanitizeFilename($report_title . '_' . date('Y-m-d') . '.pdf');
-    $pdf->Output($filename, 'D');
+    // Always use browser print-to-PDF — avoids TCPDF/curl dependency issues
+    // and produces better output with the full CSS design.
+    generatePrintableHTML($data, $report_type, $user_info, $start_date, $end_date, $report_title);
 }
 
 function generatePDFHTML($data, $report_type, $user_info, $start_date, $end_date, $report_title) {
     ob_start();
-    ?>
-    <style>
-        body { font-family: 'Courier New', monospace; font-size: 9pt; line-height: 1.4; }
-        h2 { font-size: 11pt; margin: 15px 0 8px 0; padding-bottom: 3px; border-bottom: 2px solid #000; text-transform: uppercase; }
-        table { border-collapse: collapse; width: 100%; margin-bottom: 12px; font-size: 8pt; }
-        th { background-color: #000; color: #fff; padding: 6px 4px; text-align: left; font-weight: bold; border: 1px solid #000; }
-        td { padding: 5px 4px; border: 1px solid #ccc; }
-        .header-box { 
-            text-align: center; 
-            border-bottom: 2px dashed #000; 
-            padding-bottom: 10px; 
-            margin-bottom: 10px; 
-        }
-        .header-box h1 { 
-            font-size: 16pt; 
-            font-weight: bold; 
-            margin: 5px 0; 
-            text-transform: uppercase;
-        }
-        .header-box p { 
-            text-align: left;
-            margin: 3px 0;
-            font-size: 9pt;
-        }
-        .divider { border-top: 1px dashed #666; margin: 8px 0; }
-        .stat-grid { margin-bottom: 12px; }
-        .stat-box { 
-            background-color: #f5f5f5; 
-            padding: 8px; 
-            margin-bottom: 6px; 
-            border: 1px solid #000;
-        }
-        .stat-label { font-weight: bold; font-size: 8pt; text-transform: uppercase; }
-        .stat-value { font-size: 12pt; font-weight: bold; margin-top: 3px; }
-        .badge { 
-            padding: 2px 6px; 
-            border-radius: 2px; 
-            font-size: 7pt; 
-            font-weight: bold; 
-            display: inline-block;
-            border: 1px solid #000;
-        }
-        .badge-present { background-color: #d4edda; color: #155724; }
-        .badge-completed { background-color: #d1ecf1; color: #0c5460; }
-        .badge-in-progress { background-color: #fff3cd; color: #856404; }
-        .badge-absent { background-color: #fde8e8; color: #9b1c1c; }
-        .badge-late { background-color: #fef3c7; color: #92400e; }
-        .badge-excused { background-color: #dbeafe; color: #1e40af; }
-        .badge-holiday { background-color: #ede9fe; color: #5b21b6; }
-        .badge-suspended { background-color: #ffedd5; color: #9a3412; }
-    </style>
-    
-    <div class="header-box">
-        <h1><?php echo htmlspecialchars($report_title); ?></h1>
-        <p><strong>Student:</strong> <?php echo htmlspecialchars($user_info['name']); ?></p>
-        <p><strong>Student ID:</strong> <?php echo htmlspecialchars($user_info['student_id'] ?? 'N/A'); ?></p>
-        <p><strong>Company:</strong> <?php echo htmlspecialchars($user_info['company'] ?? 'N/A'); ?></p>
-        <p><strong>Department:</strong> <?php echo htmlspecialchars($user_info['department'] ?? 'N/A'); ?></p>
-        <p><strong>Report Period:</strong> <?php echo date('M j, Y', strtotime($start_date)) . ' - ' . date('M j, Y', strtotime($end_date)); ?></p>
-        <p><strong>Generated:</strong> <?php echo date('F j, Y g:i A'); ?></p>
-    </div>
-    
-    <?php if (!empty($data['summary'])): ?>
-    <h2>OJT Journal Summary</h2>
-    <div class="stat-grid">
-        <div class="stat-box">
-            <div class="stat-label">Total Entries</div>
-            <div class="stat-value"><?php echo $data['summary']['total_entries'] ?? 0; ?></div>
-        </div>
-        <?php if (isset($data['summary']['completed_entries'])): ?>
-        <div class="stat-box">
-            <div class="stat-label">Completed</div>
-            <div class="stat-value"><?php echo $data['summary']['completed_entries']; ?></div>
-        </div>
-        <?php endif; ?>
-    </div>
-    <?php endif; ?>
-    
-    <?php if (!empty($data['attendance_summary'])): ?>
-    <h2>Attendance Summary</h2>
-    <div class="stat-grid">
-        <div class="stat-box">
-            <div class="stat-label">Total Days Attended</div>
-            <div class="stat-value"><?php echo $data['attendance_summary']['total_days'] ?? 0; ?></div>
-        </div>
-        <div class="stat-box">
-            <div class="stat-label">Present Days</div>
-            <div class="stat-value"><?php echo $data['attendance_summary']['present_days'] ?? 0; ?></div>
-        </div>
-        <?php if (isset($data['attendance_summary']['avg_duration_minutes']) && $data['attendance_summary']['avg_duration_minutes']): ?>
-        <div class="stat-box">
-            <div class="stat-label">Average Duration</div>
-            <div class="stat-value"><?php echo number_format($data['attendance_summary']['avg_duration_minutes'] / 60, 1); ?> hrs</div>
-        </div>
-        <?php endif; ?>
-        <?php
-        $pCons   = (int)($data['ojt_consumed_minutes'] ?? 0);
-        $pConsH  = number_format($pCons / 60, 1);
-        $pReq    = (int)($data['ojt_required'] ?? 0);
-        $pPct    = $pReq > 0 ? min(100, round(($pCons / 60 / $pReq) * 100, 1)) : 0;
-        ?>
-        <div class="stat-box">
-            <div class="stat-label">Total Hours Consumed</div>
-            <div class="stat-value"><?php echo $pConsH; ?> hrs</div>
-        </div>
-        <?php if ($pReq > 0): ?>
-        <div class="stat-box" style="border: 2px solid #000;">
-            <div class="stat-label">OJT Hours Progress</div>
-            <div class="stat-value"><?php echo $pConsH; ?> / <?php echo $pReq; ?> hrs &nbsp; (<?php echo $pPct; ?>%)</div>
-            <div style="background:#ddd; height:6px; border-radius:3px; margin-top:4px; overflow:hidden;">
-                <div style="height:100%; width:<?php echo $pPct; ?>%; background:#000;"></div>
-            </div>
-            <div style="font-size:7pt; margin-top:3px;">
-                <?php if ($pPct >= 100): echo '✓ Requirement completed!';
-                else: echo number_format($pReq - ($pCons/60), 1) . ' hrs remaining'; endif; ?>
-            </div>
-        </div>
-        <?php endif; ?>
-    </div>
-    <?php endif; ?>
-    
-    <?php if (!empty($data['attendance_data'])): ?>
-    <h2>Attendance Details</h2>
-    <?php
-    // Group by week-of-month for print
-    $prtSorted = array_reverse($data['attendance_data']); // oldest first
-    $prtGroups = []; $prtOrder = [];
-    foreach ($prtSorted as $pa) {
-        $ts   = strtotime($pa['date']);
-        $wNum = (int)ceil(date('j',$ts)/7);
-        $wKey = date('Y-n',$ts).'-W'.$wNum;
-        if (!isset($prtGroups[$wKey])) {
-            $prtGroups[$wKey] = ['weekNum'=>$wNum,'month'=>date('F Y',$ts),'rows'=>[]];
-            $prtOrder[] = $wKey;
-        }
-        $prtGroups[$wKey]['rows'][] = $pa;
+
+    // ── helpers ──────────────────────────────────────────────────────────────
+    $fmtTime = function($t) {
+        if (!$t || $t === '00:00:00' || $t === '') return '';
+        return date('g:i A', strtotime($t));
+    };
+    $fmtDur = function($mins) {
+        if (!$mins || $mins <= 0) return '';
+        return floor($mins/60) . 'h ' . str_pad($mins%60, 2, '0', STR_PAD_LEFT) . 'm';
+    };
+
+    // ── Build full calendar: every day from start_date → end_date ────────────
+    $att_map = [];
+    foreach (($data['attendance_data'] ?? []) as $a) {
+        $att_map[$a['date']] = $a;
     }
-    $prtOrder = array_reverse($prtOrder);
-    foreach ($prtOrder as $pWKey):
-        $pg = $prtGroups[$pWKey];
-        $pWkMins = 0;
-        foreach ($pg['rows'] as $pa) {
-            $ds = resolveAttStatus($pa);
-            if (!attIsNoTime($ds) && ($pa['duration_minutes']??0) > 0) $pWkMins += $pa['duration_minutes'];
+
+    // Group all calendar days by month
+    $months = [];
+    $cursor = strtotime($start_date);
+    $endTs  = strtotime($end_date);
+    while ($cursor <= $endTs) {
+        $monthKey = date('Y-m', $cursor);
+        if (!isset($months[$monthKey])) $months[$monthKey] = [];
+        $months[$monthKey][] = date('Y-m-d', $cursor);
+        $cursor = strtotime('+1 day', $cursor);
+    }
+
+    // OJT progress
+    $ojt_req  = (int)($data['ojt_required'] ?? 0);
+    $ojt_cons = (int)($data['ojt_consumed_minutes'] ?? 0);
+    $ojt_h    = floor($ojt_cons / 60);
+    $ojt_m    = $ojt_cons % 60;
+    $ojt_pct  = $ojt_req > 0 ? min(100, round(($ojt_cons / 60 / $ojt_req) * 100, 1)) : 0;
+    $ojt_rem  = $ojt_req > 0 ? max(0, $ojt_req - $ojt_cons/60) : 0;
+
+    // Overall attendance counters (full period)
+    $overall = ['present'=>0,'absent'=>0,'late'=>0,'excused'=>0,'holiday'=>0,'suspended'=>0,'working_days'=>0,'total_mins'=>0];
+?>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 9pt; color: #111; background: #fff; }
+
+  /* ── Cover / Header ── */
+  .dtr-cover { text-align: center; margin-bottom: 14px; }
+  .dtr-cover h1 { font-size: 17pt; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; }
+  .dtr-cover .subtitle { font-size: 9pt; color: #555; margin-bottom: 10px; }
+  .dtr-cover .dots { letter-spacing: 6px; color: #555; }
+
+  .info-grid { width: 100%; border-collapse: collapse; margin-bottom: 8px; font-size: 9pt; }
+  .info-grid td { padding: 2px 6px 2px 0; vertical-align: top; }
+  .info-lbl { font-weight: bold; white-space: nowrap; width: 90px; }
+  .info-val { border-bottom: 1px solid #666; min-width: 160px; }
+
+  .progress-box { border: 1px solid #aaa; padding: 7px 10px; margin-bottom: 14px; font-size: 8.5pt; }
+  .progress-row { display: flex; gap: 30px; }
+  .progress-item .pl { color: #555; font-size: 7.5pt; }
+  .progress-item .pv { font-weight: bold; }
+  .pbar-bg { background: #ddd; height: 7px; border-radius: 3px; margin-top: 4px; overflow: hidden; }
+  .pbar-fill { height: 100%; background: #333; }
+
+  /* ── Month section ── */
+  .month-page { page-break-after: always; }
+  .month-page:last-of-type { page-break-after: avoid; }
+
+  .month-title { font-size: 11pt; font-weight: bold; margin: 10px 0 5px; }
+  .month-icon  { margin-right: 4px; }
+
+  /* ── DTR table ── */
+  .dtr-table { width: 100%; border-collapse: collapse; font-size: 8pt; margin-bottom: 4px; }
+  .dtr-table th {
+    background: #f0f0f0; border: 1px solid #bbb;
+    padding: 4px 3px; text-align: center; font-size: 7.5pt; font-weight: bold;
+  }
+  .dtr-table td {
+    border: 1px solid #ccc; padding: 3px 4px; text-align: center;
+    height: 18px; font-size: 8pt;
+  }
+  .dtr-table .day-cell { text-align: left; font-weight: bold; width: 52px; white-space: nowrap; }
+  .dtr-table .time-cell { width: 62px; }
+  .dtr-table .dur-cell  { width: 38px; }
+  .dtr-table .status-cell { width: 80px; font-size: 7.5pt; font-weight: bold; }
+
+  .row-restday td { color: #888; background: #fafafa; }
+  .row-restday .status-cell { color: #888; }
+  .row-absent td  { background: #fff5f5; }
+  .row-present td { background: #fff; }
+  .row-late td    { background: #fffbf0; }
+  .row-holiday td { background: #f5f0ff; }
+  .row-suspended td { background: #fff5ee; }
+
+  /* ── Total row ── */
+  .dtr-table .total-row td { background: #eee; font-weight: bold; font-size: 7.5pt; border-top: 2px solid #888; }
+
+  /* ── Month footer stats ── */
+  .month-stats { width: 100%; border-collapse: collapse; margin-top: 4px; font-size: 8pt; }
+  .month-stats td { border: 1px solid #bbb; padding: 5px 8px; text-align: center; }
+  .month-stats .ms-lbl { font-size: 7pt; text-transform: uppercase; color: #555; display: block; }
+  .month-stats .ms-val { font-size: 10.5pt; font-weight: bold; }
+  .month-stats .ms-big { font-size: 12pt; font-weight: bold; color: #1a1a1a; }
+
+  /* ── Overall summary page ── */
+  .summary-page { margin-top: 16px; }
+  .summary-divider { border: none; border-top: 1px dashed #888; margin: 12px 0; }
+  .summary-title { font-size: 11pt; font-weight: bold; text-transform: uppercase; margin-bottom: 8px; }
+  .summary-table { width: 100%; border-collapse: collapse; font-size: 9pt; margin-bottom: 12px; }
+  .summary-table td { padding: 5px 10px; border-bottom: 1px solid #e0e0e0; }
+  .summary-table .s-lbl { color: #333; }
+  .summary-table .s-val { font-weight: bold; text-align: right; }
+  .summary-table .s-sep { border-right: 1px solid #ccc; width: 50%; }
+
+  .cert-text { font-size: 8.5pt; font-style: italic; color: #333; line-height: 1.6; margin: 20px 0 30px; }
+  .sig-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  .sig-table td { width: 50%; vertical-align: bottom; padding-top: 6px; text-align: center; }
+  .sig-line { border-top: 1px solid #333; display: inline-block; width: 220px; padding-top: 4px; font-weight: bold; font-size: 9pt; text-align: center; }
+  .sig-role { font-size: 8pt; color: #555; display: block; text-align: center; }
+
+  @media print {
+    @page { size: A4 portrait; margin: 5mm; }
+    body { margin: 0; }
+    .no-print { display: none !important; }
+    .month-page { page-break-after: always; }
+    .month-page:last-child { page-break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── DOCUMENT HEADER (shown on first page only) ── -->
+<div class="dtr-cover">
+  <h1>Daily Time Record</h1>
+  <div class="subtitle"><?php echo htmlspecialchars($user_info['company'] ?? 'OBX Solution Technology'); ?></div>
+  <div style="font-size:7.5pt; color:#888; margin-top:3px; margin-bottom:2px; font-style:italic;">Made by Bench</div>
+  <div class="dots">- - - O - - -</div>
+</div>
+
+<table class="info-grid">
+  <tr>
+    <td class="info-lbl">Name:</td>
+    <td class="info-val"><?php echo htmlspecialchars($user_info['name']); ?></td>
+    <td style="width:20px;"></td>
+    <td class="info-lbl">Period:</td>
+    <td class="info-val"><?php echo date('F j, Y', strtotime($start_date)) . ' — ' . date('F j, Y', strtotime($end_date)); ?></td>
+  </tr>
+  <tr>
+    <td class="info-lbl">Department:</td>
+    <td class="info-val"><?php echo htmlspecialchars($user_info['department'] ?? 'N/A'); ?></td>
+    <td></td>
+    <td class="info-lbl">Company:</td>
+    <td class="info-val"><?php echo htmlspecialchars($user_info['company'] ?? 'N/A'); ?></td>
+  </tr>
+  <tr>
+    <td class="info-lbl">Position:</td>
+    <td class="info-val"><?php echo htmlspecialchars($user_info['position'] ?? $user_info['role'] ?? 'OJT Student'); ?></td>
+    <td></td>
+    <td class="info-lbl">Student ID:</td>
+    <td class="info-val"><?php echo htmlspecialchars($user_info['student_id'] ?? 'N/A'); ?></td>
+  </tr>
+</table>
+
+<div class="progress-box">
+  <table style="width:100%;border:none;"><tr>
+    <td style="border:none;padding:0;"><span style="font-size:7.5pt;color:#555;">Completed Hours:</span> <strong><?php echo $ojt_h.'h '.str_pad($ojt_m,2,'0',STR_PAD_LEFT).'m'; ?></strong></td>
+    <td style="border:none;padding:0;"><span style="font-size:7.5pt;color:#555;">Required:</span> <strong><?php echo $ojt_req > 0 ? $ojt_req.'h 00m' : 'N/A'; ?></strong></td>
+    <td style="border:none;padding:0;"><span style="font-size:7.5pt;color:#555;">Remaining:</span> <strong><?php echo $ojt_req > 0 ? floor($ojt_rem).'h '.str_pad(round(($ojt_rem - floor($ojt_rem))*60),2,'0',STR_PAD_LEFT).'m' : 'N/A'; ?></strong></td>
+  </tr></table>
+  <table style="width:100%;border:none;margin-top:4px;"><tr>
+    <td style="border:none;padding:0;width:80px;"><span style="font-size:7.5pt;color:#555;">Progress:</span> <strong><?php echo $ojt_pct; ?>%</strong></td>
+    <td style="border:none;padding:0;">
+      <div class="pbar-bg"><div class="pbar-fill" style="width:<?php echo $ojt_pct; ?>%;"></div></div>
+    </td>
+  </tr></table>
+</div>
+
+<?php
+// ── RENDER EACH MONTH ──────────────────────────────────────────────────────
+$monthKeys = array_keys($months);
+$lastMonthKey = end($monthKeys);
+
+foreach ($months as $monthKey => $days):
+    $isLastMonth = ($monthKey === $lastMonthKey);
+    $monthTs  = strtotime($monthKey . '-01');
+    $monthLabel = date('F Y', $monthTs);
+
+    // Month totals
+    $mPresent = $mAbsent = $mLate = $mExcused = $mHoliday = $mSuspended = $mWorkDays = $mTotalMins = 0;
+
+    // Build day rows data
+    $rowsData = [];
+    foreach ($days as $dayStr) {
+        $dow   = date('N', strtotime($dayStr)); // 1=Mon … 7=Sun
+        $isRest = ($dow == 6 || $dow == 7);     // Sat/Sun = rest
+        $att   = $att_map[$dayStr] ?? null;
+        $ds    = $att ? resolveAttStatus($att) : null;
+        $noTime = $ds ? attIsNoTime($ds) : true;
+
+        // Determine status label & row class
+        if (!$att) {
+            $statusLabel = $isRest ? 'REST DAY' : '';
+            $rowClass    = $isRest ? 'row-restday' : 'row-present';
+        } else {
+            switch ($ds) {
+                case 'present':   $statusLabel = 'PRESENT';   $rowClass = 'row-present';   break;
+                case 'late':      $statusLabel = 'LATE';       $rowClass = 'row-late';      break;
+                case 'absent':    $statusLabel = 'ABSENT';     $rowClass = 'row-absent';    break;
+                case 'excused':   $statusLabel = 'EXCUSED';    $rowClass = 'row-present';   break;
+                case 'holiday':   $statusLabel = 'HOLIDAY';    $rowClass = 'row-holiday';   break;
+                case 'suspended': $statusLabel = 'SUSPENDED';  $rowClass = 'row-suspended'; break;
+                default:          $statusLabel = strtoupper($ds); $rowClass = 'row-present';
+            }
         }
-        $pH = floor($pWkMins/60); $pM = $pWkMins%60;
-        $pWkDur = $pWkMins > 0 ? $pH.'h '.($pM>0?$pM.'m':'') : '—';
-    ?>
-    <div style="margin-bottom:2px;padding:3px 4px;background:#000;color:#fff;font-weight:bold;font-size:8pt;">
-        WEEK <?php echo $pg['weekNum']; ?> — <?php echo $pg['month']; ?> &nbsp;|&nbsp; Week Total: <?php echo $pWkDur; ?>
-    </div>
-    <table>
+
+        // Times
+        if ($att && !$noTime) {
+            if ($ds === 'excused') {
+                $et       = attExcusedTimes($att);
+                $checkIn  = $et['check_in'];
+                $lunchOut = $et['lunch_out'];
+                $lunchIn  = $et['lunch_in'];
+                $checkOut = $et['check_out'];
+                // Display uses attExcusedTimes (correctly splits AM+PM, excludes lunch break).
+                // For the running total we also use this value — it matches what fetchOjtProgress
+                // would produce for a row with real times (lunch_in→check_out only when check_in=midnight,
+                // or full span when check_in is real). Using et['dur_mins'] keeps display & total consistent.
+                $durMins  = $et['dur_mins'];
+                $durH     = $et['dur_h'];
+                $durM     = $et['dur_m'];
+            } else {
+                $checkIn  = $fmtTime($att['check_in_time']);
+                $lunchOut = $fmtTime($att['lunch_out_time']);
+                $lunchIn  = $fmtTime($att['lunch_in_time']);
+                $checkOut = $fmtTime($att['check_out_time']);
+                $durMins  = ($att['duration_minutes'] ?? 0) > 0 ? (int)$att['duration_minutes'] : 0;
+                $durH     = $durMins > 0 ? floor($durMins / 60) : '';
+                $durM     = $durMins > 0 ? str_pad($durMins % 60, 2, '0', STR_PAD_LEFT) : '';
+            }
+        } else {
+            $checkIn = $lunchOut = $lunchIn = $checkOut = '';
+            $durMins = 0; $durH = ''; $durM = '';
+        }
+
+        // Accumulate monthly counters
+        if ($att && !$isRest) {
+            if ($ds === 'present' || $ds === 'late' || $ds === 'excused') { $mWorkDays++; $mTotalMins += $durMins; }
+            if ($ds === 'present')   $mPresent++;
+            if ($ds === 'absent')    $mAbsent++;
+            if ($ds === 'late')      $mLate++;
+            if ($ds === 'excused')   $mExcused++;
+            if ($ds === 'holiday')   $mHoliday++;
+            if ($ds === 'suspended') $mSuspended++;
+        }
+
+        $rowsData[] = compact('dayStr','dow','isRest','statusLabel','rowClass','checkIn','lunchOut','lunchIn','checkOut','durH','durM','durMins');
+    }
+
+    // Accumulate overall
+    $overall['present']     += $mPresent;
+    $overall['absent']      += $mAbsent;
+    $overall['late']        += $mLate;
+    $overall['excused']     += $mExcused;
+    $overall['holiday']     += $mHoliday;
+    $overall['suspended']   += $mSuspended;
+    $overall['working_days']+= $mWorkDays;
+    $overall['total_mins']  += $mTotalMins;
+
+    $mTotH   = floor($mTotalMins / 60);
+    $mTotM   = str_pad($mTotalMins % 60, 2, '0', STR_PAD_LEFT);
+    $mTotHrs = ($mTotalMins > 0) ? ($mTotH . 'h ' . $mTotM . 'm') : '—';
+?>
+<div class="month-page">
+  <div class="month-title">📅 <?php echo $monthLabel; ?></div>
+
+  <table class="dtr-table">
+    <thead>
+      <tr>
+        <th rowspan="2" class="day-cell" style="text-align:left;">Day</th>
+        <th colspan="2">A.M.</th>
+        <th colspan="2">P.M.</th>
+        <th colspan="2">Undertime</th>
+        <th rowspan="2" class="status-cell">Status</th>
+      </tr>
+      <tr>
+        <th class="time-cell">Check In</th>
+        <th class="time-cell">Lunch Out</th>
+        <th class="time-cell">Lunch In</th>
+        <th class="time-cell">Check Out</th>
+        <th class="dur-cell">Hours</th>
+        <th class="dur-cell">Minutes</th>
+      </tr>
+    </thead>
+    <tbody>
+<?php foreach ($rowsData as $r): ?>
+      <tr class="<?php echo $r['rowClass']; ?>">
+        <td class="day-cell"><?php echo date('j D', strtotime($r['dayStr'])); ?></td>
+        <td class="time-cell"><?php echo $r['checkIn']; ?></td>
+        <td class="time-cell"><?php echo $r['lunchOut']; ?></td>
+        <td class="time-cell"><?php echo $r['lunchIn']; ?></td>
+        <td class="time-cell"><?php echo $r['checkOut']; ?></td>
+        <td class="dur-cell"><?php echo $r['durH']; ?></td>
+        <td class="dur-cell"><?php echo $r['durM']; ?></td>
+        <td class="status-cell"><?php echo $r['statusLabel']; ?></td>
+      </tr>
+<?php endforeach; ?>
+      <tr class="total-row">
+        <td class="day-cell" style="text-align:right;font-size:7pt;">TOTAL</td>
+        <td class="time-cell"></td><td class="time-cell"></td>
+        <td class="time-cell"></td><td class="time-cell"></td>
+        <td class="dur-cell"><?php echo $mTotH > 0 ? $mTotH : ''; ?></td>
+        <td class="dur-cell"><?php echo $mTotM !== '00' ? $mTotM : ($mTotH > 0 ? '00' : ''); ?></td>
+        <td class="status-cell"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Month footer stats -->
+  <table class="month-stats">
+    <tr>
+      <td><span class="ms-lbl">PRESENT</span><span class="ms-val"><?php echo $mPresent; ?></span></td>
+      <td><span class="ms-lbl">ABSENT</span><span class="ms-val"><?php echo $mAbsent; ?></span></td>
+      <td><span class="ms-lbl">LATE</span><span class="ms-val"><?php echo $mLate; ?></span></td>
+      <td><span class="ms-lbl">EXCUSED</span><span class="ms-val"><?php echo $mExcused; ?></span></td>
+      <td><span class="ms-lbl">HOLIDAY</span><span class="ms-val"><?php echo $mHoliday; ?></span></td>
+      <td><span class="ms-lbl">WORKING DAYS</span><span class="ms-val"><?php echo $mWorkDays; ?></span></td>
+      <td><span class="ms-lbl">TOTAL HOURS</span><span class="ms-big"><?php echo $mTotHrs; ?></span></td>
+    </tr>
+  </table>
+
+  <!-- Certification & Signature per month -->
+  <p class="cert-text" style="margin-top:18px;">
+    I certify on my honor that the above is a true and correct report of the hours of work performed,
+    record of which was made daily at the time of arrival and departure from office.
+  </p>
+  <?php
+  $mSupName = !empty($user_info['supervisor']) ? $user_info['supervisor'] : '';
+  if (!$mSupName) {
+      foreach (array_reverse($data['attendance_data'] ?? []) as $a) {
+          if (!empty($a['notes']) && strpos($a['notes'], '__') === false) { $mSupName = $a['notes']; break; }
+      }
+  }
+  if (!$mSupName) {
+      foreach (($data['top_activities'] ?? []) as $a) {
+          if (!empty($a['supervisor'])) { $mSupName = $a['supervisor']; break; }
+      }
+  }
+  if (!$mSupName) $mSupName = 'Supervisor / HR';
+  ?>
+  <table class="sig-table">
+    <tr>
+      <td>
+        <span class="sig-line"><?php echo htmlspecialchars($user_info['name']); ?></span>
+        <span class="sig-role">OJT Student</span>
+      </td>
+      <td>
+        <span class="sig-line"><?php echo htmlspecialchars($mSupName); ?></span>
+        <span class="sig-role">Supervisor / HR</span>
+      </td>
+    </tr>
+  </table>
+</div>
+<?php endforeach; ?>
+
+<!-- ── OVERALL SUMMARY PAGE ── -->
+<?php
+// Use the same all-time consumed minutes as the progress bar (fetchOjtProgress),
+// so both numbers always match regardless of the selected date range.
+$overallH   = floor($ojt_cons / 60);
+$overallM   = str_pad($ojt_cons % 60, 2, '0', STR_PAD_LEFT);
+$overallHrs = $overallH . 'h ' . $overallM . 'm';
+?>
+<div class="summary-page">
+  <hr class="summary-divider">
+  <div class="summary-title">Overall Summary — Full OJT Period</div>
+
+  <table class="summary-table">
+    <tr>
+      <td class="s-lbl s-sep">Present Days</td>
+      <td class="s-val s-sep"><?php echo $overall['present']; ?></td>
+      <td class="s-lbl">Absent Days</td>
+      <td class="s-val"><?php echo $overall['absent']; ?></td>
+    </tr>
+    <tr>
+      <td class="s-lbl s-sep">Late Days</td>
+      <td class="s-val s-sep"><?php echo $overall['late']; ?></td>
+      <td class="s-lbl">Excused Days</td>
+      <td class="s-val"><?php echo $overall['excused']; ?></td>
+    </tr>
+    <tr>
+      <td class="s-lbl s-sep">Holiday Days</td>
+      <td class="s-val s-sep"><?php echo $overall['holiday']; ?></td>
+      <td class="s-lbl">Total Working Days</td>
+      <td class="s-val"><?php echo $overall['working_days']; ?></td>
+    </tr>
+    <tr>
+      <td class="s-lbl s-sep">Total Hours</td>
+      <td class="s-val s-sep" style="font-size:11pt;"><?php echo $overallHrs; ?></td>
+      <td class="s-lbl">Required Hours</td>
+      <td class="s-val"><?php echo $ojt_req > 0 ? $ojt_req . 'h 00m' : 'N/A'; ?></td>
+    </tr>
+  </table>
+
+  <p class="cert-text">
+    I certify on my honor that the above is a true and correct report of the hours of work performed,
+    record of which was made daily at the time of arrival and departure from office.
+  </p>
+
+  <table class="sig-table">
+    <tr>
+      <td>
+        <span class="sig-line"><?php echo htmlspecialchars($user_info['name']); ?></span>
+        <span class="sig-role">OJT Student</span>
+      </td>
+      <td>
+        <?php
+        // Use supervisor from user profile first
+        $supName = !empty($user_info['supervisor']) ? $user_info['supervisor'] : '';
+        if (!$supName) {
+            foreach (array_reverse($data['attendance_data'] ?? []) as $a) {
+                if (!empty($a['notes']) && strpos($a['notes'], '__') === false) { $supName = $a['notes']; break; }
+            }
+        }
+        // Fallback: top activity supervisor
+        if (!$supName) {
+            foreach (($data['top_activities'] ?? []) as $a) {
+                if (!empty($a['supervisor'])) { $supName = $a['supervisor']; break; }
+            }
+        }
+        if (!$supName) $supName = 'Supervisor / HR';
+        ?>
+        <span class="sig-line"><?php echo htmlspecialchars($supName); ?></span>
+        <span class="sig-role">Supervisor / HR</span>
+      </td>
+    </tr>
+  </table>
+</div>
+
+<?php
+// ── OJT ENTRIES SECTION (below summary, on its own page) ──────────────────
+$allEntries = $data['top_activities'] ?? $data['entries'] ?? [];
+if (!empty($allEntries)):
+    // Merge top_activities and entries if both exist, deduplicate by title+date
+    $mergedEntries = [];
+    $seen = [];
+    foreach (array_merge($data['top_activities'] ?? [], $data['entries'] ?? []) as $e) {
+        $key = ($e['entry_date'] ?? '') . '|' . ($e['title'] ?? '');
+        if (!isset($seen[$key])) {
+            $seen[$key] = true;
+            $mergedEntries[] = $e;
+        }
+    }
+    // Sort by entry_date ascending
+    usort($mergedEntries, fn($a,$b) => strcmp($a['entry_date']??'', $b['entry_date']??''));
+    $grandHrs = array_sum(array_column($mergedEntries, 'hours_spent'));
+?>
+<div style="page-break-before:always; padding:0 4mm;">
+  <div style="text-align:center; margin-bottom:10px;">
+    <div style="font-size:13pt; font-weight:bold; text-transform:uppercase; letter-spacing:2px;">OJT Journal Entries</div>
+    <div style="font-size:8.5pt; color:#555;"><?php echo htmlspecialchars($user_info['name']); ?> &mdash; <?php echo date('F j, Y', strtotime($start_date)) . ' – ' . date('F j, Y', strtotime($end_date)); ?></div>
+  </div>
+
+  <?php if (empty($mergedEntries)): ?>
+    <p style="text-align:center; color:#888; font-style:italic; font-size:9pt;">No OJT journal entries found for this period.</p>
+  <?php else:
+    // Group by month
+    $eGroups = [];
+    foreach ($mergedEntries as $e) {
+        $mk = date('F Y', strtotime($e['entry_date']));
+        $eGroups[$mk][] = $e;
+    }
+    foreach ($eGroups as $monthLabel => $rows):
+        $mHrs = array_sum(array_column($rows, 'hours_spent'));
+  ?>
+    <div style="margin-bottom:12px;">
+      <div style="background:#1e293b; color:#fff; font-size:8.5pt; font-weight:bold; padding:3px 7px; margin-bottom:0;"><?php echo $monthLabel; ?> — <?php echo count($rows); ?> entr<?php echo count($rows)!==1?'ies':'y'; ?> · <?php echo number_format($mHrs,1); ?> hrs</div>
+      <table style="width:100%; border-collapse:collapse; font-size:8pt;">
         <thead>
-            <tr>
-                <th>Date</th>
-                <th>Check In</th>
-                <th>Lunch Out</th>
-                <th>Lunch In</th>
-                <th>Check Out</th>
-                <th>Duration</th>
-                <th>Status</th>
-            </tr>
+          <tr style="background:#f0f0f0;">
+            <th style="border:1px solid #bbb; padding:3px 5px; text-align:left; width:70px;">Date</th>
+            <th style="border:1px solid #bbb; padding:3px 5px; text-align:left;">Activity / Title</th>
+            <th style="border:1px solid #bbb; padding:3px 5px; text-align:left;">Description</th>
+            <th style="border:1px solid #bbb; padding:3px 5px; text-align:center; width:40px;">Hours</th>
+            <th style="border:1px solid #bbb; padding:3px 5px; text-align:center; width:65px;">Status</th>
+          </tr>
         </thead>
         <tbody>
-            <?php foreach (array_reverse($pg['rows']) as $att):
-                $ds = resolveAttStatus($att);
-                $noTime = attIsNoTime($ds);
+        <?php foreach ($rows as $i => $e):
+            $rowBg = ($i % 2 === 1) ? '#f8f8f8' : '#fff';
+            $st = $e['status'] ?? '';
+        ?>
+          <tr style="background:<?php echo $rowBg; ?>">
+            <td style="border:1px solid #ccc; padding:3px 5px; white-space:nowrap;">
+              <?php echo date('M j', strtotime($e['entry_date'])); ?><br>
+              <span style="font-size:7pt; color:#777;"><?php echo date('D', strtotime($e['entry_date'])); ?></span>
+            </td>
+            <td style="border:1px solid #ccc; padding:3px 5px; font-weight:bold;"><?php echo htmlspecialchars($e['title'] ?? ''); ?></td>
+            <td style="border:1px solid #ccc; padding:3px 5px; color:#444; font-size:7.5pt;"><?php echo htmlspecialchars($e['description'] ?? ''); ?></td>
+            <td style="border:1px solid #ccc; padding:3px 5px; text-align:center; font-weight:bold;"><?php echo number_format($e['hours_spent'], 1); ?></td>
+            <td style="border:1px solid #ccc; padding:3px 5px; text-align:center; font-size:7.5pt; font-weight:bold;"><?php echo strtoupper(str_replace('_',' ',$st)); ?></td>
+          </tr>
+        <?php endforeach; ?>
+          <tr style="background:#eee;">
+            <td colspan="3" style="border:1px solid #bbb; padding:3px 5px; text-align:right; font-weight:bold; font-size:7.5pt;">Month Total:</td>
+            <td style="border:1px solid #bbb; padding:3px 5px; text-align:center; font-weight:bold;"><?php echo number_format($mHrs,1); ?></td>
+            <td style="border:1px solid #bbb;"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Certification & Signature per month -->
+      <p style="font-style:italic; font-size:8pt; margin:10px 0 18px 0; color:#333;">
+        I certify on my honor that the above is a true and correct report of the hours of work performed,
+        record of which was made daily at the time of arrival and departure from office.
+      </p>
+      <table style="width:100%; border-collapse:collapse; margin-bottom:6px;">
+        <tr>
+          <td style="width:50%; padding-top:28px; border-top:1px solid #333; text-align:center; font-size:8.5pt;">
+            <strong><?php echo htmlspecialchars($user_info['name']); ?></strong><br>
+            <span style="font-size:8pt; color:#555;">OJT Student</span>
+          </td>
+          <td style="width:50%; padding-top:28px; border-top:1px solid #333; text-align:center; font-size:8.5pt;">
+            <?php
+            // Use supervisor from user profile first
+            $mSupName = !empty($user_info['supervisor']) ? $user_info['supervisor'] : '';
+            if (!$mSupName) {
+                foreach (array_reverse($data['attendance_data'] ?? []) as $a) {
+                    if (!empty($a['notes']) && strpos($a['notes'], '__') === false) { $mSupName = $a['notes']; break; }
+                }
+            }
+            if (!$mSupName) {
+                foreach (($data['top_activities'] ?? []) as $a) {
+                    if (!empty($a['supervisor'])) { $mSupName = $a['supervisor']; break; }
+                }
+            }
+            if (!$mSupName) $mSupName = 'Supervisor / HR';
             ?>
-            <tr>
-                <td><?php echo date('M j, Y (D)', strtotime($att['date'])); ?></td>
-                <td><?php echo (!$noTime && $att['check_in_time'] && date('H:i:s', strtotime($att['check_in_time'])) !== '00:00:00') ? date('g:i A', strtotime($att['check_in_time'])) : '—'; ?></td>
-                <td><?php echo (!$noTime && !empty($att['lunch_out_time'])) ? date('g:i A', strtotime($att['lunch_out_time'])) : '—'; ?></td>
-                <td><?php echo (!$noTime && !empty($att['lunch_in_time']))  ? date('g:i A', strtotime($att['lunch_in_time']))  : '—'; ?></td>
-                <td><?php echo (!$noTime && $att['check_out_time']) ? date('g:i A', strtotime($att['check_out_time'])) : '—'; ?></td>
-                <td>
-                    <?php if (!$noTime && ($att['duration_minutes']??0) > 0):
-                        echo floor($att['duration_minutes']/60).'h '.($att['duration_minutes']%60).'m';
-                    else: echo '—'; endif; ?>
-                </td>
-                <td><span class="badge badge-<?php echo $ds; ?>"><?php echo attBadgeLabel($ds); ?></span></td>
-            </tr>            <?php endforeach; ?>
-        </tbody>
-    </table>
-    <?php endforeach; ?>
-    <?php endif; ?>
-    
-    <?php if (!empty($data['top_activities'])): ?>
-    <h2>Top Activities</h2>
-    <table>
-        <thead>
-            <tr>
-                <th>Date</th>
-                <th>Activity</th>
-                <th>Hours</th>
-                <th>Supervisor</th>
-            </tr>
-        </thead>
-        <tbody>
-            <?php foreach ($data['top_activities'] as $activity): ?>
-            <tr>
-                <td><?php echo date('M j, Y', strtotime($activity['entry_date'])); ?></td>
-                <td><?php echo htmlspecialchars($activity['title']); ?></td>
-                <td><?php echo number_format($activity['hours_spent'], 2); ?> hrs</td>
-                <td><?php echo htmlspecialchars($activity['supervisor'] ?? 'N/A'); ?></td>
-            </tr>
-            <?php endforeach; ?>
-        </tbody>
-    </table>
-    <?php endif; ?>
-    
-    <?php if (!empty($data['entries'])): ?>
-    <h2>All Entries</h2>
-    <table>
-        <thead>
-            <tr>
-                <th>Date</th>
-                <th>Title</th>
-                <th>Hours</th>
-                <th>Status</th>
-            </tr>
-        </thead>
-        <tbody>
-            <?php foreach ($data['entries'] as $entry): ?>
-            <tr>
-                <td><?php echo date('M j, Y', strtotime($entry['entry_date'])); ?></td>
-                <td><?php echo htmlspecialchars($entry['title']); ?></td>
-                <td><?php echo number_format($entry['hours_spent'], 2); ?> hrs</td>
-                <td><span class="badge badge-<?php echo $entry['status']; ?>"><?php echo ucfirst(str_replace('_', ' ', $entry['status'])); ?></span></td>
-            </tr>
-            <?php endforeach; ?>
-        </tbody>
-    </table>
-    <?php endif; ?>
-    <?php
+            <strong><?php echo htmlspecialchars($mSupName); ?></strong><br>
+            <span style="font-size:8pt; color:#555;">Supervisor / HR</span>
+          </td>
+        </tr>
+      </table>
+    </div>
+  <?php endforeach; ?>
+
+  <!-- Grand total -->
+  <div style="text-align:right; padding:4px 6px; background:#ddd; font-weight:bold; font-size:8.5pt; border:1px solid #aaa;">
+    Grand Total: <?php echo number_format($grandHrs,1); ?> hrs &nbsp;&middot;&nbsp; <?php echo count($mergedEntries); ?> entries
+  </div>
+  <?php endif; ?>
+</div>
+<?php endif; ?>
+
+</body>
+</html>
+<?php
     return ob_get_clean();
 }
 
 function generatePrintableHTML($data, $report_type, $user_info, $start_date, $end_date, $report_title) {
     header('Content-Type: text/html; charset=utf-8');
-    ?>
-    <!DOCTYPE html>
-    <html>
-    <head>
-        <meta charset="UTF-8">
-        <title><?php echo htmlspecialchars($report_title); ?></title>
-        <style>
-            @media print {
-                @page { margin: 1cm; }
-                body { margin: 0; }
-                .no-print { display: none !important; }
-            }
-            body { font-family: 'Courier New', monospace; padding: 20px; max-width: 800px; margin: 0 auto; }
-            h1 { margin-bottom: 10px; text-align: center; text-transform: uppercase; }
-            h2 { margin-top: 25px; margin-bottom: 15px; padding-bottom: 5px; border-bottom: 2px solid #000; text-transform: uppercase; }
-            table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 0.9em; }
-            th, td { padding: 8px; border: 1px solid #ccc; text-align: left; }
-            th { background-color: #000; color: #fff; font-weight: bold; }
-            .header-box { text-align: center; padding: 15px; margin-bottom: 20px; border-bottom: 2px dashed #000; }
-            .header-box p { text-align: left; margin: 5px 0; }
-            .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px; }
-            .stat-box { background-color: #f5f5f5; padding: 12px; border: 1px solid #000; }
-            .badge { padding: 3px 8px; border-radius: 2px; font-size: 0.8em; font-weight: bold; border: 1px solid #000; }
-            .badge-present { background-color: #d4edda; color: #155724; }
-            .badge-completed { background-color: #d1ecf1; color: #0c5460; }
-            .badge-in-progress { background-color: #fff3cd; color: #856404; }
-            .no-print { margin-bottom: 20px; }
-        </style>
-    </head>
-    <body>
-        <div class="no-print">
-            <button onclick="window.print()" style="padding: 10px 20px; background: #3b82f6; color: white; border: none; border-radius: 5px; cursor: pointer; margin-right: 10px;">Print / Save as PDF</button>
-            <button onclick="window.close()" style="padding: 10px 20px; background: #6b7280; color: white; border: none; border-radius: 5px; cursor: pointer;">Close</button>
-        </div>
-        
-        <?php echo generatePDFHTML($data, $report_type, $user_info, $start_date, $end_date, $report_title); ?>
-        
-        <script>
-            // Auto-print dialog after a short delay
-            setTimeout(function() {
-                window.print();
-            }, 500);
-        </script>
-    </body>
-    </html>
-    <?php
+    echo generatePDFHTML($data, $report_type, $user_info, $start_date, $end_date, $report_title);
+    // Inject print toolbar & auto-print via JS
+    echo '
+    <div class="no-print" style="position:fixed;top:0;left:0;right:0;background:#1e3a5f;color:#fff;padding:10px 18px;display:flex;align-items:center;gap:12px;z-index:9999;font-family:Arial,sans-serif;font-size:13px;">
+      <button onclick="window.print()" style="padding:7px 18px;background:#3b82f6;color:#fff;border:none;border-radius:5px;cursor:pointer;font-weight:bold;font-size:13px;">🖨 Print / Save as PDF</button>
+      <button onclick="window.close()" style="padding:7px 14px;background:#64748b;color:#fff;border:none;border-radius:5px;cursor:pointer;font-size:13px;">✕ Close</button>
+      <span style="color:#93c5fd;font-size:12px;">Tip: In the print dialog, select <strong style="color:#fff;">Save as PDF</strong> and enable <strong style="color:#fff;">Background graphics</strong> for best results.</span>
+    </div>
+    <div style="height:50px;"></div>
+    <script>
+      document.addEventListener("DOMContentLoaded", function() {
+        // Offset body so fixed bar doesn\'t cover content
+        document.body.style.paddingTop = "55px";
+      });
+      setTimeout(function(){ window.print(); }, 800);
+    </script>';
 }
 
+
+
 function exportReportExcel($data, $report_type, $user_info, $start_date, $end_date, $report_title, $user_id, $pdo) {
-    // Set headers for Excel download
-    header('Content-Type: application/vnd.ms-excel');
+    header('Content-Type: application/vnd.ms-excel; charset=UTF-8');
     header('Content-Disposition: attachment; filename="' . sanitizeFilename($report_title . '_' . date('Y-m-d')) . '.xls"');
     header('Cache-Control: max-age=0');
-    
-    echo '<html xmlns:x="urn:schemas-microsoft-com:office:excel">';
-    echo '<head>';
-    echo '<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">';
-    echo '<!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet>';
-    echo '<x:Name>' . htmlspecialchars($report_title) . '</x:Name>';
-    echo '<x:WorksheetOptions><x:Print><x:ValidPrinterInfo/></x:Print></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]-->';
-    echo '<style>';
-    echo 'body { font-family: "Courier New", monospace; }';
-    echo 'table { border-collapse: collapse; width: 100%; margin-bottom: 15px; }';
-    echo 'th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }';
-    echo 'th { background-color: #000; color: #fff; font-weight: bold; }';
-    echo '.header { text-align: center; background-color: #f5f5f5; padding: 15px; margin-bottom: 15px; border: 2px solid #000; }';
-    echo '.header h1 { margin: 10px 0; text-transform: uppercase; }';
-    echo '.header p { text-align: left; margin: 5px 0; }';
-    echo 'h2 { margin-top: 20px; padding-bottom: 5px; border-bottom: 2px solid #000; text-transform: uppercase; }';
-    echo '</style>';
-    echo '</head>';
-    echo '<body>';
-    
-    // Header Information
-    echo '<div class="header">';
+
+    // Shared palette
+    $hdrBg    = '#1e3a5f';  // dark navy  – table headers
+    $hdrFg    = '#ffffff';
+    $accentBg = '#eff6ff';  // light blue – sheet header
+    $accentBr = '#3b82f6';
+    $rowAlt   = '#f8fafc';
+    $borderCl = '#cbd5e1';
+    $labelCl  = '#64748b';
+
+    echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+    echo '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">' . "\n";
+    echo '<head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">';
+    echo '<!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets>';
+    echo '<x:ExcelWorksheet><x:Name>' . htmlspecialchars($report_title) . '</x:Name>';
+    echo '<x:WorksheetOptions><x:Print><x:ValidPrinterInfo/></x:Print></x:WorksheetOptions>';
+    echo '</x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]-->';
+    echo '<style>
+        body, table, td, th { font-family: Arial, sans-serif; font-size: 10pt; }
+        table  { border-collapse: collapse; width: 100%; margin-bottom: 18px; }
+        th     { background-color: ' . $hdrBg . '; color: ' . $hdrFg . '; padding: 7px 9px; text-align: left; font-size: 9pt; border: 1px solid ' . $hdrBg . '; }
+        td     { padding: 6px 9px; border: 1px solid ' . $borderCl . '; vertical-align: top; color: #334155; }
+        .row-alt td { background-color: ' . $rowAlt . '; }
+        .week-hdr td { background-color: ' . $hdrBg . '; color: ' . $hdrFg . '; font-weight: bold; font-size: 9pt; padding: 5px 9px; border: 1px solid ' . $hdrBg . '; }
+        .sheet-header { background-color: ' . $hdrBg . '; color: ' . $hdrFg . '; padding: 14px 18px; margin-bottom: 16px; }
+        .sheet-header h1 { font-size: 15pt; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; color: #fff; margin: 0 0 10px; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 8px; }
+        .meta-table td { border: none; padding: 3px 14px 3px 0; color: #fff; font-size: 9pt; }
+        .meta-lbl { color: #93c5fd; font-size: 8pt; text-transform: uppercase; }
+        h2 { font-size: 11pt; color: ' . $hdrBg . '; border-left: 4px solid ' . $accentBr . '; padding-left: 8px; margin: 20px 0 8px; text-transform: uppercase; }
+        .stat-table td { border: 1px solid ' . $borderCl . '; }
+        .stat-lbl { background: #f1f5f9; color: ' . $labelCl . '; font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.3px; padding: 6px 10px; }
+        .stat-val { font-size: 13pt; font-weight: bold; color: #1e293b; padding: 4px 10px 8px; }
+        .badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 8.5pt; font-weight: bold; }
+        .badge-present    { background: #dcfce7; color: #166534; }
+        .badge-completed  { background: #dbeafe; color: #1e40af; }
+        .badge-in_progress{ background: #fef9c3; color: #854d0e; }
+        .badge-pending    { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+        .badge-absent     { background: #fee2e2; color: #991b1b; }
+        .badge-late       { background: #ffedd5; color: #9a3412; }
+        .badge-excused    { background: #dbeafe; color: #1e40af; }
+        .badge-holiday    { background: #ede9fe; color: #5b21b6; }
+        .badge-suspended  { background: #ffedd5; color: #9a3412; }
+        .progress-outer { height: 8px; background: #bfdbfe; border-radius: 4px; overflow: hidden; }
+        .progress-inner { height: 100%; background: ' . $accentBr . '; }
+        .text-muted { color: ' . $labelCl . '; font-size: 8.5pt; }
+    </style></head><body>';
+
+    // ── Sheet Header ──────────────────────────────────────────────────────────
+    echo '<div class="sheet-header">';
     echo '<h1>' . htmlspecialchars($report_title) . '</h1>';
-    echo '<p><strong>Student:</strong> ' . htmlspecialchars($user_info['name']) . '</p>';
-    echo '<p><strong>Student ID:</strong> ' . htmlspecialchars($user_info['student_id'] ?? 'N/A') . '</p>';
-    echo '<p><strong>Company:</strong> ' . htmlspecialchars($user_info['company'] ?? 'N/A') . '</p>';
-    echo '<p><strong>Department:</strong> ' . htmlspecialchars($user_info['department'] ?? 'N/A') . '</p>';
-    echo '<p><strong>Period:</strong> ' . date('M j, Y', strtotime($start_date)) . ' - ' . date('M j, Y', strtotime($end_date)) . '</p>';
-    echo '<p><strong>Generated:</strong> ' . date('F j, Y g:i A') . '</p>';
+    echo '<table class="meta-table"><tr>';
+    echo '<td><div class="meta-lbl">Student</div><strong>' . htmlspecialchars($user_info['name']) . '</strong></td>';
+    echo '<td><div class="meta-lbl">Student ID</div><strong>' . htmlspecialchars($user_info['student_id'] ?? 'N/A') . '</strong></td>';
+    echo '<td><div class="meta-lbl">Company</div><strong>' . htmlspecialchars($user_info['company'] ?? 'N/A') . '</strong></td>';
+    echo '<td><div class="meta-lbl">Department</div><strong>' . htmlspecialchars($user_info['department'] ?? 'N/A') . '</strong></td>';
+    echo '</tr><tr>';
+    echo '<td colspan="2"><div class="meta-lbl">Report Period</div><strong>' . date('M j, Y', strtotime($start_date)) . ' — ' . date('M j, Y', strtotime($end_date)) . '</strong></td>';
+    echo '<td colspan="2"><div class="meta-lbl">Generated</div><strong>' . date('F j, Y g:i A') . '</strong></td>';
+    echo '</tr></table>';
     echo '</div>';
-    echo '<br>';
-    
-    // Summary Statistics
+
+    // ── OJT Summary Cards ─────────────────────────────────────────────────────
     if (!empty($data['summary'])) {
-        echo '<h2>Summary Statistics</h2>';
-        echo '<table>';
-        echo '<tr><th>Metric</th><th>Value</th></tr>';
-        echo '<tr><td>Total Entries</td><td>' . ($data['summary']['total_entries'] ?? 0) . '</td></tr>';
-        echo '<tr><td>Total Hours</td><td>' . number_format($data['summary']['total_hours'] ?? 0, 2) . ' hours</td></tr>';
-        if (isset($data['summary']['completed_entries'])) {
-            echo '<tr><td>Completed Entries</td><td>' . $data['summary']['completed_entries'] . '</td></tr>';
+        $s   = $data['summary'];
+        $tot = max(1, (int)($s['total_entries'] ?? 0));
+        $pct = $tot > 0 ? round((($s['completed_entries'] ?? 0) / $tot) * 100) : 0;
+        echo '<h2>OJT Journal Summary</h2>';
+        echo '<table class="stat-table"><tr>';
+        foreach ([
+            ['Total Entries',   $s['total_entries'] ?? 0,                              '#3b82f6'],
+            ['Total Hours',     number_format($s['total_hours'] ?? 0, 1) . ' hrs',     '#06b6d4'],
+            ['Avg Hrs / Day',   number_format($s['avg_hours_per_day'] ?? 0, 1) . ' hrs','#8b5cf6'],
+            ['Completed',       ($s['completed_entries'] ?? 0) . ' / ' . $tot . '  (' . $pct . '%)', '#22c55e'],
+        ] as [$lbl, $val, $color]) {
+            echo '<td style="width:25%;border-top:3px solid ' . $color . ';padding:0;">';
+            echo '<div class="stat-lbl">' . $lbl . '</div>';
+            echo '<div class="stat-val" style="color:' . $color . ';">' . $val . '</div>';
+            echo '</td>';
         }
-        if (isset($data['summary']['in_progress_entries'])) {
-            echo '<tr><td>In Progress Entries</td><td>' . $data['summary']['in_progress_entries'] . '</td></tr>';
-        }
-        if (isset($data['summary']['avg_hours_per_day'])) {
-            echo '<tr><td>Average Hours per Day</td><td>' . number_format($data['summary']['avg_hours_per_day'], 2) . ' hours</td></tr>';
-        }
-        echo '</table>';
-        echo '<br><br>';
+        echo '</tr></table>';
     }
-    
-    // Attendance Summary
+
+    // ── Attendance Summary Cards ──────────────────────────────────────────────
     if (!empty($data['attendance_summary'])) {
+        $as = $data['attendance_summary'];
         echo '<h2>Attendance Summary</h2>';
-        echo '<table>';
-        echo '<tr><th>Metric</th><th>Value</th></tr>';
-        echo '<tr><td>Total Days Attended</td><td>' . ($data['attendance_summary']['total_days'] ?? 0) . '</td></tr>';
-        echo '<tr><td>Present Days</td><td>' . ($data['attendance_summary']['present_days'] ?? 0) . '</td></tr>';
-        if (isset($data['attendance_summary']['late_days'])) {
-            echo '<tr><td>Late Days</td><td>' . $data['attendance_summary']['late_days'] . '</td></tr>';
+        echo '<table class="stat-table"><tr>';
+        foreach ([
+            ['Total Days',   $as['total_days'] ?? 0,   '#3b82f6'],
+            ['Present',      $as['present_days'] ?? 0, '#22c55e'],
+            ['Late',         $as['late_days'] ?? 0,    '#f59e0b'],
+            ['Absent',       $as['absent_days'] ?? 0,  '#ef4444'],
+        ] as [$lbl, $val, $color]) {
+            echo '<td style="width:25%;border-top:3px solid ' . $color . ';padding:0;">';
+            echo '<div class="stat-lbl">' . $lbl . '</div>';
+            echo '<div class="stat-val" style="color:' . $color . ';">' . $val . '</div>';
+            echo '</td>';
         }
-        if (isset($data['attendance_summary']['absent_days'])) {
-            echo '<tr><td>Absent Days</td><td>' . $data['attendance_summary']['absent_days'] . '</td></tr>';
+        echo '</tr></table>';
+
+        $pCons = (int)($data['ojt_consumed_minutes'] ?? 0);
+        $pReq  = (int)($data['ojt_required'] ?? 0);
+        if ($pReq > 0) {
+            $pPct  = min(100, round(($pCons / 60 / $pReq) * 100, 1));
+            echo '<table><tr>';
+            echo '<td style="border:1px solid ' . $accentBr . ';border-top:3px solid ' . $accentBr . ';background:' . $accentBg . ';padding:10px 14px;">';
+            echo '<div class="meta-lbl" style="color:#1e40af;">OJT Hours Progress</div>';
+            echo '<div style="font-size:12pt;font-weight:bold;color:#1e3a5f;margin:4px 0;">' . number_format($pCons/60,1) . ' hrs / ' . $pReq . ' hrs required</div>';
+            echo '<div class="progress-outer"><div class="progress-inner" style="width:' . $pPct . '%;"></div></div>';
+            echo '<div class="text-muted" style="margin-top:4px;">';
+            echo $pPct >= 100 ? '✓ Requirement completed!' : number_format($pReq - ($pCons/60),1) . ' hrs remaining — ' . $pPct . '% complete';
+            echo '</div></td></tr></table>';
         }
-        if (isset($data['attendance_summary']['avg_duration_minutes']) && $data['attendance_summary']['avg_duration_minutes']) {
-            $avgHours = $data['attendance_summary']['avg_duration_minutes'] / 60;
-            echo '<tr><td>Average Duration per Day</td><td>' . number_format($avgHours, 2) . ' hours</td></tr>';
-        }
-        echo '</table>';
-        echo '<br><br>';
     }
-    
-    // Attendance Details
+
+    // ── Attendance Details ────────────────────────────────────────────────────
     if (!empty($data['attendance_data'])) {
         echo '<h2>Attendance Details</h2>';
-        echo '<table>';
-        echo '<tr>';
-        echo '<th>Date</th>';
-        echo '<th>Check In</th>';
-        echo '<th>Lunch Out</th>';
-        echo '<th>Lunch In</th>';
-        echo '<th>Check Out</th>';
-        echo '<th>Duration (Hours)</th>';
-        echo '<th>Duration (Minutes)</th>';
-        echo '<th>Status</th>';
-        echo '</tr>';
-        
-        foreach ($data['attendance_data'] as $att) {
-            $ds = resolveAttStatus($att);
-            $noTime = attIsNoTime($ds);
-            echo '<tr>';
-            echo '<td>' . date('M j, Y (D)', strtotime($att['date'])) . '</td>';
-            echo '<td>' . (!$noTime && $att['check_in_time'] && date('H:i:s', strtotime($att['check_in_time'])) !== '00:00:00' ? date('g:i A', strtotime($att['check_in_time'])) : '—') . '</td>';
-            echo '<td>' . (!$noTime && !empty($att['lunch_out_time']) ? date('g:i A', strtotime($att['lunch_out_time'])) : '—') . '</td>';
-            echo '<td>' . (!$noTime && !empty($att['lunch_in_time'])  ? date('g:i A', strtotime($att['lunch_in_time']))  : '—') . '</td>';
-            echo '<td>' . (!$noTime && $att['check_out_time'] ? date('g:i A', strtotime($att['check_out_time'])) : '—') . '</td>';
-            if (!$noTime && $att['duration_minutes']) {
-                echo '<td>' . number_format($att['duration_minutes'] / 60, 2) . '</td>';
-                echo '<td>' . $att['duration_minutes'] . '</td>';
-            } else {
-                echo '<td>—</td><td>—</td>';
+        $prtSorted = array_reverse($data['attendance_data']);
+        $prtGroups = []; $prtOrder = [];
+        foreach ($prtSorted as $pa) {
+            $ts   = strtotime($pa['date']);
+            $wNum = (int)ceil(date('j',$ts)/7);
+            $wKey = date('Y-n',$ts).'-W'.$wNum;
+            if (!isset($prtGroups[$wKey])) {
+                $prtGroups[$wKey] = ['weekNum'=>$wNum,'month'=>date('F Y',$ts),'rows'=>[]];
+                $prtOrder[] = $wKey;
             }
-            echo '<td>' . ucfirst($ds) . '</td>';
-            echo '</tr>';
+            $prtGroups[$wKey]['rows'][] = $pa;
+        }
+        $prtOrder = array_reverse($prtOrder);
+        echo '<table>';
+        $first = true;
+        foreach ($prtOrder as $pWKey) {
+            $pg = $prtGroups[$pWKey];
+            $pWkMins = 0;
+            foreach ($pg['rows'] as $pa) {
+                $ds = resolveAttStatus($pa);
+                if ($ds === 'excused') {
+                    $et = attExcusedTimes($pa);
+                    $pWkMins += $et['dur_mins'];
+                } elseif (!attIsNoTime($ds) && ($pa['duration_minutes']??0) > 0) {
+                    $pWkMins += (int)$pa['duration_minutes'];
+                }
+            }
+            $pH = floor($pWkMins/60); $pM = $pWkMins%60;
+            $pWkDur = $pWkMins > 0 ? $pH.'h '.($pM>0?$pM.'m':'') : '—';
+            if ($first) {
+                echo '<thead><tr><th>Date</th><th>Check In</th><th>Lunch Out</th><th>Lunch In</th><th>Check Out</th><th>Duration</th><th>Status</th></tr></thead>';
+                $first = false;
+            }
+            echo '<tbody>';
+            echo '<tr class="week-hdr"><td colspan="7">WEEK ' . $pg['weekNum'] . ' — ' . $pg['month'] . ' &nbsp;|&nbsp; Week Total: ' . $pWkDur . '</td></tr>';
+            $alt = false;
+            foreach (array_reverse($pg['rows']) as $att) {
+                $ds = resolveAttStatus($att);
+                $noTime = attIsNoTime($ds);
+                $cls = $alt ? ' class="row-alt"' : '';
+                echo '<tr' . $cls . '>';
+                echo '<td><strong>' . date('M j, Y', strtotime($att['date'])) . '</strong><br><span class="text-muted">' . date('l', strtotime($att['date'])) . '</span></td>';
+                if ($ds === 'excused') {
+                    $et = attExcusedTimes($att);
+                    echo '<td>' . $et['check_in']  . '</td>';
+                    echo '<td>' . $et['lunch_out'] . '</td>';
+                    echo '<td>' . $et['lunch_in']  . '</td>';
+                    echo '<td>' . $et['check_out'] . '</td>';
+                    echo '<td>' . $et['dur_h'] . 'h ' . $et['dur_m'] . 'm';
+                    echo '<br><span class="text-muted">' . $et['dur_mins'] . ' min</span></td>';
+                } else {
+                    echo '<td>' . (!$noTime && $att['check_in_time'] && date('H:i:s', strtotime($att['check_in_time'])) !== '00:00:00' ? date('g:i A', strtotime($att['check_in_time'])) : '—') . '</td>';
+                    echo '<td>' . (!$noTime && !empty($att['lunch_out_time']) ? date('g:i A', strtotime($att['lunch_out_time'])) : '—') . '</td>';
+                    echo '<td>' . (!$noTime && !empty($att['lunch_in_time'])  ? date('g:i A', strtotime($att['lunch_in_time']))  : '—') . '</td>';
+                    echo '<td>' . (!$noTime && $att['check_out_time'] ? date('g:i A', strtotime($att['check_out_time'])) : '—') . '</td>';
+                    echo '<td>';
+                    if (!$noTime && ($att['duration_minutes']??0) > 0) {
+                        echo floor($att['duration_minutes']/60).'h '.($att['duration_minutes']%60).'m';
+                        echo '<br><span class="text-muted">' . $att['duration_minutes'] . ' min</span>';
+                    } else { echo '—'; }
+                    echo '</td>';
+                }
+                echo '<td><span class="badge badge-' . $ds . '">' . attBadgeLabel($ds) . '</span></td>';
+                echo '</tr>';
+                $alt = !$alt;
+            }
+            echo '</tbody>';
         }
         echo '</table>';
-        echo '<br><br>';
     }
-    
-    // Top Activities
+
+    // ── Top Activities ────────────────────────────────────────────────────────
     if (!empty($data['top_activities'])) {
         echo '<h2>Top Activities</h2>';
-        echo '<table>';
-        echo '<tr><th>Date</th><th>Activity</th><th>Description</th><th>Hours</th><th>Supervisor</th></tr>';
-        foreach ($data['top_activities'] as $activity) {
-            echo '<tr>';
-            echo '<td>' . date('M j, Y', strtotime($activity['entry_date'])) . '</td>';
-            echo '<td>' . htmlspecialchars($activity['title']) . '</td>';
-            echo '<td>' . htmlspecialchars($activity['description'] ?? '') . '</td>';
-            echo '<td>' . number_format($activity['hours_spent'], 2) . '</td>';
-            echo '<td>' . htmlspecialchars($activity['supervisor'] ?? 'N/A') . '</td>';
+        echo '<table><thead><tr><th>Date</th><th>Activity</th><th>Hours</th><th>Supervisor</th><th>Status</th></tr></thead><tbody>';
+        $alt = false;
+        foreach ($data['top_activities'] as $a) {
+            $cls = $alt ? ' class="row-alt"' : '';
+            echo '<tr' . $cls . '>';
+            echo '<td>' . date('M j, Y', strtotime($a['entry_date'])) . '<br><span class="text-muted">' . date('l', strtotime($a['entry_date'])) . '</span></td>';
+            echo '<td><strong>' . htmlspecialchars($a['title']) . '</strong>';
+            if (!empty($a['description'])) echo '<br><span class="text-muted">' . htmlspecialchars($a['description']) . '</span>';
+            echo '</td>';
+            echo '<td><strong>' . number_format($a['hours_spent'], 2) . '</strong> hrs</td>';
+            echo '<td>' . htmlspecialchars($a['supervisor'] ?? 'N/A') . '</td>';
+            $st = $a['status'] ?? '';
+            echo '<td><span class="badge badge-' . $st . '">' . ucfirst(str_replace('_',' ',$st)) . '</span></td>';
             echo '</tr>';
+            $alt = !$alt;
         }
-        echo '</table>';
-        echo '<br><br>';
+        echo '</tbody></table>';
     }
-    
-    // All Entries
+
+    // ── All Entries ───────────────────────────────────────────────────────────
     if (!empty($data['entries'])) {
         echo '<h2>All Entries</h2>';
-        echo '<table>';
-        echo '<tr><th>Date</th><th>Title</th><th>Description</th><th>Hours</th><th>Status</th></tr>';
+        echo '<table><thead><tr><th>Date</th><th>Title</th><th>Description</th><th>Hours</th><th>Status</th></tr></thead><tbody>';
+        $alt = false;
         foreach ($data['entries'] as $entry) {
-            echo '<tr>';
-            echo '<td>' . date('M j, Y', strtotime($entry['entry_date'])) . '</td>';
-            echo '<td>' . htmlspecialchars($entry['title']) . '</td>';
-            echo '<td>' . htmlspecialchars($entry['description'] ?? '') . '</td>';
-            echo '<td>' . number_format($entry['hours_spent'], 2) . '</td>';
-            echo '<td>' . ucfirst(str_replace('_', ' ', $entry['status'])) . '</td>';
+            $cls = $alt ? ' class="row-alt"' : '';
+            $st  = $entry['status'] ?? '';
+            echo '<tr' . $cls . '>';
+            echo '<td>' . date('M j, Y', strtotime($entry['entry_date'])) . '<br><span class="text-muted">' . date('l', strtotime($entry['entry_date'])) . '</span></td>';
+            echo '<td><strong>' . htmlspecialchars($entry['title']) . '</strong></td>';
+            echo '<td class="text-muted">' . htmlspecialchars($entry['description'] ?? '') . '</td>';
+            echo '<td><strong>' . number_format($entry['hours_spent'], 2) . '</strong> hrs</td>';
+            echo '<td><span class="badge badge-' . $st . '">' . ucfirst(str_replace('_',' ',$st)) . '</span></td>';
             echo '</tr>';
+            $alt = !$alt;
         }
-        echo '</table>';
+        echo '</tbody></table>';
     }
-    
-    echo '</body>';
-    echo '</html>';
+
+    // ── Skills ───────────────────────────────────────────────────────────────
+    if (!empty($data['skills'])) {
+        echo '<h2>Skills Developed</h2>';
+        echo '<table><thead><tr><th>Skill</th><th>Proficiency</th><th>Date Acquired</th><th>Notes</th></tr></thead><tbody>';
+        $alt = false;
+        foreach ($data['skills'] as $skill) {
+            $cls = $alt ? ' class="row-alt"' : '';
+            $p   = intval($skill['proficiency_level']);
+            echo '<tr' . $cls . '>';
+            echo '<td><strong>' . htmlspecialchars($skill['skill_name']) . '</strong></td>';
+            echo '<td>' . $p . '/5 — ' . str_repeat('●', $p) . str_repeat('○', 5 - $p) . '</td>';
+            echo '<td>' . ($skill['acquired_date'] ? date('M j, Y', strtotime($skill['acquired_date'])) : '—') . '</td>';
+            echo '<td class="text-muted">' . htmlspecialchars($skill['notes'] ?? '') . '</td>';
+            echo '</tr>';
+            $alt = !$alt;
+        }
+        echo '</tbody></table>';
+    }
+
+    // ── Monthly Progress ──────────────────────────────────────────────────────
+    if (!empty($data['monthly_progress'])) {
+        echo '<h2>Monthly Progress</h2>';
+        echo '<table><thead><tr><th>Month</th><th>Entries</th><th>Hours</th></tr></thead><tbody>';
+        $alt = false;
+        foreach ($data['monthly_progress'] as $mp) {
+            $cls = $alt ? ' class="row-alt"' : '';
+            echo '<tr' . $cls . '>';
+            echo '<td>' . date('F Y', strtotime($mp['month'] . '-01')) . '</td>';
+            echo '<td>' . $mp['entries'] . '</td>';
+            echo '<td><strong>' . number_format($mp['hours'], 2) . '</strong> hrs</td>';
+            echo '</tr>';
+            $alt = !$alt;
+        }
+        echo '</tbody></table>';
+    }
+
+    echo '</body></html>';
 }
+
 
 function exportReportCSV($data, $report_type, $user_info, $start_date, $end_date, $report_title, $user_id, $pdo) {
     header('Content-Type: text/csv');
@@ -1115,15 +1492,28 @@ function exportReportCSV($data, $report_type, $user_info, $start_date, $end_date
         foreach ($data['attendance_data'] as $att) {
             $ds = resolveAttStatus($att);
             $noTime = attIsNoTime($ds);
-            fputcsv($output, [
-                date('M j, Y', strtotime($att['date'])),
-                (!$noTime && $att['check_in_time'] && date('H:i:s', strtotime($att['check_in_time'])) !== '00:00:00') ? date('g:i A', strtotime($att['check_in_time'])) : '—',
-                (!$noTime && !empty($att['lunch_out_time'])) ? date('g:i A', strtotime($att['lunch_out_time'])) : '—',
-                (!$noTime && !empty($att['lunch_in_time']))  ? date('g:i A', strtotime($att['lunch_in_time']))  : '—',
-                (!$noTime && $att['check_out_time']) ? date('g:i A', strtotime($att['check_out_time'])) : '—',
-                (!$noTime && $att['duration_minutes']) ? number_format($att['duration_minutes'] / 60, 2) : '—',
-                ucfirst($ds)
-            ]);
+            if ($ds === 'excused') {
+                $et = attExcusedTimes($att);
+                fputcsv($output, [
+                    date('M j, Y', strtotime($att['date'])),
+                    $et['check_in'],
+                    $et['lunch_out'],
+                    $et['lunch_in'],
+                    $et['check_out'],
+                    number_format($et['dur_mins'] / 60, 2),
+                    'Excused'
+                ]);
+            } else {
+                fputcsv($output, [
+                    date('M j, Y', strtotime($att['date'])),
+                    (!$noTime && $att['check_in_time'] && date('H:i:s', strtotime($att['check_in_time'])) !== '00:00:00') ? date('g:i A', strtotime($att['check_in_time'])) : '—',
+                    (!$noTime && !empty($att['lunch_out_time'])) ? date('g:i A', strtotime($att['lunch_out_time'])) : '—',
+                    (!$noTime && !empty($att['lunch_in_time']))  ? date('g:i A', strtotime($att['lunch_in_time']))  : '—',
+                    (!$noTime && $att['check_out_time']) ? date('g:i A', strtotime($att['check_out_time'])) : '—',
+                    (!$noTime && $att['duration_minutes']) ? number_format($att['duration_minutes'] / 60, 2) : '—',
+                    ucfirst($ds)
+                ]);
+            }
         }
         fputcsv($output, []);
     }
@@ -1163,7 +1553,47 @@ function resolveAttStatus(array $att): string {
     return $att['status'] ?? 'absent';
 }
 function attIsNoTime(string $s): bool {
-    return in_array($s, ['absent', 'excused', 'holiday', 'suspended']);
+    // 'excused' is intentionally excluded: excused days still show default times (8h credit)
+    return in_array($s, ['absent', 'holiday', 'suspended']);
+}
+
+/**
+ * For an excused attendance row, return display times.
+ * Uses the row's real stored times if present, otherwise falls back to
+ * the standard default: Check-In 7:50 AM, Lunch-Out 12:00 PM, Lunch-In 1:00 PM, Check-Out 5:00 PM.
+ * Duration is always CALCULATED from the actual times used (AM session + PM session).
+ * 7:50->12:00 = 4h10m + 1:00->5:00 = 4h00m = 8h10m total.
+ */
+function attExcusedTimes(array $att): array {
+    $hasRealCheckIn  = !empty($att['check_in_time'])  && date('H:i:s', strtotime($att['check_in_time'])) !== '00:00:00';
+    $hasRealCheckOut = !empty($att['check_out_time']);
+
+    if ($hasRealCheckIn && $hasRealCheckOut) {
+        $ciStr = $att['check_in_time'];
+        $coStr = $att['check_out_time'];
+        $loStr = !empty($att['lunch_out_time']) ? $att['lunch_out_time'] : '12:00:00';
+        $liStr = !empty($att['lunch_in_time'])  ? $att['lunch_in_time']  : '13:00:00';
+    } else {
+        $ciStr = '07:50:00';
+        $loStr = '12:00:00';
+        $liStr = '13:00:00';
+        $coStr = '17:00:00';
+    }
+
+    // AM session (check_in to lunch_out) + PM session (lunch_in to check_out)
+    $amMins    = (int)round((strtotime($loStr) - strtotime($ciStr)) / 60);
+    $pmMins    = (int)round((strtotime($coStr) - strtotime($liStr)) / 60);
+    $totalMins = max(0, $amMins) + max(0, $pmMins);
+
+    return [
+        'check_in'  => date('g:i A', strtotime($ciStr)),
+        'lunch_out' => date('g:i A', strtotime($loStr)),
+        'lunch_in'  => date('g:i A', strtotime($liStr)),
+        'check_out' => date('g:i A', strtotime($coStr)),
+        'dur_h'     => (string)floor($totalMins / 60),
+        'dur_m'     => str_pad($totalMins % 60, 2, '0', STR_PAD_LEFT),
+        'dur_mins'  => $totalMins,
+    ];
 }
 function attBadgeLabel(string $s): string {
     return match($s) {
@@ -1209,9 +1639,12 @@ $page_title = "Reports & Analytics";
             color: var(--text-primary);
         }
 
+        .main-content {
+            padding: 0 !important;
+        }
         .reports-container {
-            max-width: 1400px;
-            margin: 0 auto;
+            max-width: 100%;
+            margin: 0;
             padding: 2rem;
         }
 
@@ -1746,6 +2179,7 @@ $page_title = "Reports & Analytics";
         @media (max-width: 768px) {
             .reports-container {
                 padding: 0.5rem;
+                padding-top: 60px !important;
             }
 
             .report-card {
@@ -2079,7 +2513,12 @@ $page_title = "Reports & Analytics";
                         $wkMins = 0;
                         foreach ($wg['rows'] as $pa) {
                             $ds = resolveAttStatus($pa);
-                            if (!attIsNoTime($ds) && ($pa['duration_minutes']??0)>0) $wkMins += $pa['duration_minutes'];
+                            if ($ds === 'excused') {
+                                $et = attExcusedTimes($pa);
+                                $wkMins += $et['dur_mins'];
+                            } elseif (!attIsNoTime($ds) && ($pa['duration_minutes']??0)>0) {
+                                $wkMins += $pa['duration_minutes'];
+                            }
                         }
                         $wH = floor($wkMins/60); $wM = $wkMins%60;
                         $wkDur = $wkMins > 0 ? $wH.'h '.($wM>0?$wM.'m':'') : '—';
@@ -2124,25 +2563,39 @@ $page_title = "Reports & Analytics";
                                 ?>
                                 <tr>
                                     <td><?= date('M j, Y (D)', strtotime($att['date'])) ?></td>
-                                    <td><?php if (!$noTime && $att['check_in_time'] && date('H:i:s', strtotime($att['check_in_time'])) !== '00:00:00'): ?>
+                                    <?php
+                                    if ($ds === 'excused') {
+                                        $et = attExcusedTimes($att);
+                                        $ci = $et['check_in']; $lo = $et['lunch_out']; $li = $et['lunch_in']; $co = $et['check_out'];
+                                        $dh = $et['dur_h']; $dm = $et['dur_m']; $dmins = $et['dur_mins'];
+                                    } else {
+                                        $ci = (!$noTime && $att['check_in_time'] && date('H:i:s', strtotime($att['check_in_time'])) !== '00:00:00') ? date('g:i A', strtotime($att['check_in_time'])) : null;
+                                        $lo = (!$noTime && !empty($att['lunch_out_time'])) ? date('g:i A', strtotime($att['lunch_out_time'])) : null;
+                                        $li = (!$noTime && !empty($att['lunch_in_time']))  ? date('g:i A', strtotime($att['lunch_in_time'])) : null;
+                                        $co = (!$noTime && $att['check_out_time']) ? date('g:i A', strtotime($att['check_out_time'])) : null;
+                                        $dmins = (!$noTime && ($att['duration_minutes']??0)>0) ? (int)$att['duration_minutes'] : 0;
+                                        $dh = $dmins > 0 ? floor($dmins/60) : null;
+                                        $dm = $dmins > 0 ? $dmins%60 : null;
+                                    }
+                                    ?>
+                                    <td><?php if ($ci): ?>
                                         <i data-lucide="log-in" style="width:14px;height:14px;color:#22c55e;vertical-align:middle;"></i>
-                                        <?= date('g:i A', strtotime($att['check_in_time'])) ?>
+                                        <?= $ci ?>
                                     <?php else: ?><span style="color:#9ca3af;">—</span><?php endif; ?></td>
-                                    <td><?php if (!$noTime && !empty($att['lunch_out_time'])): ?>
+                                    <td><?php if ($lo): ?>
                                         <i data-lucide="coffee" style="width:14px;height:14px;color:#f59e0b;vertical-align:middle;"></i>
-                                        <?= date('g:i A', strtotime($att['lunch_out_time'])) ?>
+                                        <?= $lo ?>
                                     <?php else: ?><span style="color:#9ca3af;">—</span><?php endif; ?></td>
-                                    <td><?php if (!$noTime && !empty($att['lunch_in_time'])): ?>
+                                    <td><?php if ($li): ?>
                                         <i data-lucide="sunrise" style="width:14px;height:14px;color:#10b981;vertical-align:middle;"></i>
-                                        <?= date('g:i A', strtotime($att['lunch_in_time'])) ?>
+                                        <?= $li ?>
                                     <?php else: ?><span style="color:#9ca3af;">—</span><?php endif; ?></td>
-                                    <td><?php if (!$noTime && $att['check_out_time']): ?>
+                                    <td><?php if ($co): ?>
                                         <i data-lucide="log-out" style="width:14px;height:14px;color:#ef4444;vertical-align:middle;"></i>
-                                        <?= date('g:i A', strtotime($att['check_out_time'])) ?>
+                                        <?= $co ?>
                                     <?php else: ?><span style="color:#9ca3af;">—</span><?php endif; ?></td>
-                                    <td><?php if (!$noTime && ($att['duration_minutes']??0)>0):
-                                        $h=floor($att['duration_minutes']/60); $m=$att['duration_minutes']%60;
-                                        echo "<strong>{$h}h {$m}m</strong>";
+                                    <td><?php if ($dh !== null):
+                                        echo "<strong>{$dh}h {$dm}m</strong>";
                                     else: ?><span style="color:#9ca3af;">—</span><?php endif; ?></td>
                                     <td>
                                         <span class="status-badge status-<?= $ds ?>" style="background:<?= $sb ?>;color:<?= $sc ?>;">
@@ -2426,22 +2879,40 @@ $page_title = "Reports & Analytics";
         
         function exportReport(format) {
             const reportType = document.getElementById('reportType').value;
-            const startDate = document.getElementById('startDate').value;
-            const endDate = document.getElementById('endDate').value;
+            const startDate  = document.getElementById('startDate') ? document.getElementById('startDate').value : '';
+            const endDate    = document.getElementById('endDate')   ? document.getElementById('endDate').value   : '';
             document.getElementById('exportDropdown').style.display = 'none';
-            const exportBtn = document.querySelector('.dropdown .btn-secondary');
-            const originalText = exportBtn.innerHTML;
-            exportBtn.innerHTML = '<i data-lucide="loader" class="spinning"></i> <span>Exporting...</span>';
-            lucide.createIcons();
-            window.location.href = `reports.php?type=${reportType}&start_date=${startDate}&end_date=${endDate}&format=${format}`;
-            setTimeout(() => {
-                exportBtn.innerHTML = originalText;
+
+            const url = `reports.php?type=${reportType}&start_date=${startDate}&end_date=${endDate}&format=${format}`;
+
+            if (format === 'pdf') {
+                // Open styled print window — user clicks "Print" then saves as PDF
+                window.open(url, '_blank', 'width=900,height=700,scrollbars=yes,resizable=yes');
+            } else {
+                // Excel / CSV — direct download, no navigation away
+                const exportBtn = document.querySelector('.dropdown .btn-secondary');
+                const originalText = exportBtn.innerHTML;
+                exportBtn.innerHTML = '<i data-lucide="loader" class="spinning"></i> <span>Exporting...</span>';
                 lucide.createIcons();
-            }, 2000);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = '';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => {
+                    exportBtn.innerHTML = originalText;
+                    lucide.createIcons();
+                }, 2000);
+            }
         }
         
-        function printReport() { 
-            window.print(); 
+        function printReport() {
+            const reportType = document.getElementById('reportType').value;
+            const startDate  = document.getElementById('startDate') ? document.getElementById('startDate').value : '';
+            const endDate    = document.getElementById('endDate')   ? document.getElementById('endDate').value   : '';
+            const url = `reports.php?type=${reportType}&start_date=${startDate}&end_date=${endDate}&format=pdf`;
+            window.open(url, '_blank', 'width=900,height=700,scrollbars=yes,resizable=yes');
         }
         
         document.addEventListener('click', function(event) {

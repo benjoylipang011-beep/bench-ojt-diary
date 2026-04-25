@@ -43,6 +43,16 @@ try {
     <link rel="stylesheet" href="/BENCH_OJT_JOURNEY/assets/css/style.css">
   
     <link rel="stylesheet" href="../assets/css/settings.css">
+    <style>
+        /* Remove left/right margins — stretch to full content area */
+        .settings-container {
+            max-width: 100% !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+    </style>
 </head>
 <body>
     <?php include '../includes/sidebar.php'; ?>

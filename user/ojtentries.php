@@ -345,6 +345,90 @@ try {
             color: #cbd5e1;
         }
 
+        /* Image Lightbox */
+        #imageLightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background: rgba(0,0,0,0.88);
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 16px;
+        }
+        #imageLightbox.open { display: flex; }
+        #lightboxImg {
+            max-width: 90vw;
+            max-height: 80vh;
+            border-radius: 10px;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+            object-fit: contain;
+            cursor: zoom-out;
+        }
+        #lightboxActions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .lightbox-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 20px;
+            border-radius: 9px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .lightbox-btn.download {
+            background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+            color: #fff;
+            box-shadow: 0 3px 10px rgba(16,185,129,0.35);
+        }
+        .lightbox-btn.download:hover { filter: brightness(1.1); }
+        .lightbox-btn.close-lb {
+            background: rgba(255,255,255,0.12);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .lightbox-btn.close-lb:hover { background: rgba(255,255,255,0.22); }
+        .image-preview-item img { cursor: zoom-in; }
+
+        /* Upload choice buttons */
+        .upload-choice-row {
+            display: flex;
+            gap: 10px;
+        }
+        .upload-choice-btn {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 16px 10px;
+            border: 2px dashed #d1fae5;
+            border-radius: 12px;
+            background: #f0fdf4;
+            color: #065f46;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .upload-choice-btn:hover {
+            border-color: #10b981;
+            background: #d1fae5;
+            box-shadow: 0 2px 8px rgba(16,185,129,0.2);
+        }
+        .upload-choice-btn i { color: #10b981; }
+        @media (max-width: 480px) {
+            .upload-choice-row { flex-direction: column; }
+        }
+
     </style>
 </head>
 <body>
@@ -535,13 +619,20 @@ try {
                     </div>
                     
                     <div class="form-group">
-                        <label for="imageUpload">Upload Images (Optional)</label>
-                        <div class="image-upload-area" id="imageUploadArea">
-                            <i data-lucide="cloud-upload" style="width: 32px; height: 32px;"></i>
-                            <p>Drag and drop images here or click to browse</p>
-                            <small>PNG, JPG, GIF up to 5MB each (multiple files allowed)</small>
+                        <label>Upload Images (Optional)</label>
+                        <div class="upload-choice-row">
+                            <button type="button" class="upload-choice-btn" id="btnOpenCamera">
+                                <i data-lucide="camera" style="width:22px;height:22px;"></i>
+                                <span>Open Camera</span>
+                            </button>
+                            <button type="button" class="upload-choice-btn" id="btnChooseFile">
+                                <i data-lucide="image" style="width:22px;height:22px;"></i>
+                                <span>Choose from Device</span>
+                            </button>
                         </div>
-                        <input type="file" id="imageUpload" multiple accept="image/*" style="display: none;">
+
+                        <!-- gallery picker -->
+                        <input type="file" id="imageUpload" multiple accept="image/*" style="display:none;">
                     </div>
                     
                     <div id="imagePreviewContainer" class="image-preview-container" style="display: none;">
@@ -842,8 +933,17 @@ try {
             document.getElementById('status').value = entry.status;
             document.getElementById('supervisor').value = entry.supervisor || '';
             document.getElementById('skills').value = entry.skills || '';
-            
-        
+
+            // Restore the linked task dropdown to the entry's saved task_id
+            const linkedTaskSelect = document.getElementById('linkedTaskSelect');
+            if (linkedTaskSelect) {
+                linkedTaskSelect.value = entry.task_id ? String(entry.task_id) : '';
+            }
+            const linkedTaskHint = document.getElementById('linkedTaskHint');
+            if (linkedTaskHint) {
+                linkedTaskHint.style.display = (entry.task_id) ? 'block' : 'none';
+            }
+
             selectedImages = [];
             
           
@@ -857,7 +957,9 @@ try {
                         previewContainer.style.display = 'block';
                         previewGrid.innerHTML = existingImages.map((img, index) => `
                             <div class="image-preview-item">
-                                <img src="/BENCH_OJT_JOURNEY/uploads/${img}" alt="Existing image">
+                                <img src="/uploads/${img}" alt="Existing image"
+                                     onclick="openLightbox('/uploads/${img}', '${img}')"
+                                     title="Click to zoom">
                                 <button type="button" class="remove-image-btn" onclick="removeExistingImage('${img}')" title="Remove">
                                     <i data-lucide="x"></i>
                                 </button>
@@ -873,7 +975,9 @@ try {
                         previewContainer.style.display = 'block';
                         previewGrid.innerHTML = `
                             <div class="image-preview-item">
-                                <img src="/BENCH_OJT_JOURNEY/uploads/${entry.image_path}" alt="Existing image">
+                                <img src="/uploads/${entry.image_path}" alt="Existing image"
+                                     onclick="openLightbox('/uploads/${entry.image_path}', '${entry.image_path}')"
+                                     title="Click to zoom">
                                 <button type="button" class="remove-image-btn" onclick="removeExistingImage('${entry.image_path}')" title="Remove">
                                     <i data-lucide="x"></i>
                                 </button>
@@ -925,7 +1029,7 @@ try {
                         <h4 style="color: #475569; font-weight: 600; margin-bottom: 0.75rem;">Images</h4>
                         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem;">
                             ${images.map(img => `
-                                <img src="/BENCH_OJT_JOURNEY/uploads/${img}" alt="Entry image" style="width: 100%; height: 150px; object-fit: cover; border-radius: 8px;">
+                                <img src="/uploads/${img}" alt="Entry image" style="width: 100%; height: 150px; object-fit: cover; border-radius: 8px;">
                             `).join('')}
                         </div>
                     </div>
@@ -1232,9 +1336,12 @@ try {
             
             previewContainer.style.display = 'block';
             previewGrid.innerHTML = selectedImages.map((file, index) => {
+                const objUrl = URL.createObjectURL(file);
                 return `
                     <div class="image-preview-item">
-                        <img src="${URL.createObjectURL(file)}" alt="Preview ${index + 1}">
+                        <img src="${objUrl}" alt="Preview ${index + 1}"
+                             onclick="openLightbox('${objUrl}', '${file.name.replace(/'/g, '')}')"
+                             title="Click to zoom">
                         <button type="button" class="remove-image-btn" onclick="removeImage(${index})" title="Remove">
                             <i data-lucide="x"></i>
                         </button>
@@ -1279,36 +1386,22 @@ try {
             addEntryBtn.addEventListener('click', openAddModal);
             addFirstEntryBtn.addEventListener('click', openAddModal);
             
-            const imageUploadArea = document.getElementById('imageUploadArea');
             const imageUpload = document.getElementById('imageUpload');
-            
-            imageUploadArea.addEventListener('click', () => imageUpload.click());
-            
+
+            // Gallery / device button
+            document.getElementById('btnChooseFile').addEventListener('click', () => imageUpload.click());
+
             imageUpload.addEventListener('change', (e) => {
                 handleImageSelection(e.target.files);
+                e.target.value = '';
             });
-            
-            imageUploadArea.addEventListener('dragover', (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                imageUploadArea.style.background = '#f0f9ff';
-                imageUploadArea.style.borderColor = '#3b82f6';
-            });
-            
-            imageUploadArea.addEventListener('dragleave', (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                imageUploadArea.style.background = '';
-                imageUploadArea.style.borderColor = '';
-            });
-            
-            imageUploadArea.addEventListener('drop', (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                imageUploadArea.style.background = '';
-                imageUploadArea.style.borderColor = '';
-                handleImageSelection(e.dataTransfer.files);
-            });
+
+            // ── Camera button → open browser camera ──────────────────────
+            document.getElementById('btnOpenCamera').addEventListener('click', openCameraModal);
+            document.getElementById('btnCameraClose').addEventListener('click', closeCameraModal);
+            document.getElementById('btnCapture').addEventListener('click', capturePhoto);
+            document.getElementById('btnFlipCamera').addEventListener('click', flipCamera);
+
             
             entryForm.addEventListener('submit', handleFormSubmit);
             
@@ -1488,6 +1581,9 @@ function renderAssignedTasks() {
 
                 hint.style.display = 'block';
 
+                // When EDITING, only link the task — do NOT overwrite the entry's own data
+                if (isEditing) return;
+
                 const task = assignedTasks.find(t => String(t.id) === String(taskId));
                 if (!task) return;
 
@@ -1534,7 +1630,144 @@ function renderAssignedTasks() {
             }
         };
 
+
+        // ── Camera Modal ─────────────────────────────────────────────
+        let cameraStream = null;
+        let currentFacingMode = 'environment'; // rear camera by default
+
+        async function openCameraModal() {
+            const modal = document.getElementById('cameraModal');
+            const errEl = document.getElementById('cameraError');
+            errEl.style.display = 'none';
+            modal.style.display = 'flex';
+            lucide.createIcons();
+            await startCamera(currentFacingMode);
+        }
+
+        async function startCamera(facingMode) {
+            const video  = document.getElementById('cameraVideo');
+            const errEl  = document.getElementById('cameraError');
+
+            // Stop any existing stream first
+            if (cameraStream) {
+                cameraStream.getTracks().forEach(t => t.stop());
+                cameraStream = null;
+            }
+
+            try {
+                cameraStream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: facingMode, width: { ideal: 1280 }, height: { ideal: 720 } },
+                    audio: false
+                });
+                video.srcObject = cameraStream;
+            } catch (err) {
+                console.error('Camera error:', err);
+                let msg = 'Could not access camera.';
+                if (err.name === 'NotAllowedError')  msg = 'Camera permission denied. Please allow camera access in your browser settings.';
+                if (err.name === 'NotFoundError')    msg = 'No camera found on this device.';
+                if (err.name === 'NotReadableError') msg = 'Camera is already in use by another app.';
+                errEl.textContent = msg;
+                errEl.style.display = 'block';
+            }
+        }
+
+        function closeCameraModal() {
+            if (cameraStream) {
+                cameraStream.getTracks().forEach(t => t.stop());
+                cameraStream = null;
+            }
+            document.getElementById('cameraModal').style.display = 'none';
+            document.getElementById('cameraVideo').srcObject = null;
+        }
+
+        async function flipCamera() {
+            currentFacingMode = (currentFacingMode === 'environment') ? 'user' : 'environment';
+            await startCamera(currentFacingMode);
+        }
+
+        function capturePhoto() {
+            const video  = document.getElementById('cameraVideo');
+            const canvas = document.getElementById('cameraCanvas');
+            if (!cameraStream) return;
+
+            canvas.width  = video.videoWidth  || 1280;
+            canvas.height = video.videoHeight || 720;
+            canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+
+            canvas.toBlob(blob => {
+                if (!blob) return;
+                const filename = 'camera_' + Date.now() + '.jpg';
+                const file = new File([blob], filename, { type: 'image/jpeg' });
+                handleImageSelection([file]);
+                closeCameraModal();
+            }, 'image/jpeg', 0.92);
+        }
+
+        // ── Image Lightbox ──────────────────────────────────────
+        function openLightbox(src, filename) {
+            const lb = document.getElementById('imageLightbox');
+            const img = document.getElementById('lightboxImg');
+            const dl  = document.getElementById('lightboxDownload');
+            img.src = src;
+            dl.href = src;
+            dl.download = filename || 'image.png';
+            lb.classList.add('open');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function closeLightboxBtn() {
+            document.getElementById('imageLightbox').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function closeLightbox(e) {
+            // Only close if clicking the backdrop itself, not the image/buttons
+            if (e.target === document.getElementById('imageLightbox')) {
+                closeLightboxBtn();
+            }
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeLightboxBtn();
+        });
+
         document.addEventListener('DOMContentLoaded', initPage);
     </script>
+
+    <!-- Camera Modal -->
+    <div id="cameraModal" style="display:none;position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,0.92);align-items:center;justify-content:center;flex-direction:column;gap:14px;">
+        <div style="position:relative;width:min(95vw,600px);">
+            <video id="cameraVideo" autoplay playsinline style="width:100%;border-radius:14px;display:block;background:#000;"></video>
+            <div style="position:absolute;top:10px;right:10px;display:flex;gap:8px;">
+                <button id="btnFlipCamera" title="Flip camera" style="background:rgba(0,0,0,0.5);border:none;color:#fff;border-radius:50%;width:38px;height:38px;cursor:pointer;display:flex;align-items:center;justify-content:center;">
+                    <i data-lucide="refresh-cw" style="width:18px;height:18px;"></i>
+                </button>
+            </div>
+        </div>
+        <canvas id="cameraCanvas" style="display:none;"></canvas>
+        <div style="display:flex;gap:12px;align-items:center;">
+            <button id="btnCapture" style="background:linear-gradient(135deg,#34d399,#10b981);color:#fff;border:none;border-radius:50px;padding:12px 32px;font-size:1rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px;box-shadow:0 4px 16px rgba(16,185,129,0.4);">
+                <i data-lucide="aperture" style="width:20px;height:20px;"></i> Capture
+            </button>
+            <button id="btnCameraClose" style="background:rgba(255,255,255,0.12);color:#fff;border:1px solid rgba(255,255,255,0.2);border-radius:50px;padding:12px 24px;font-size:0.9rem;font-weight:600;cursor:pointer;">
+                Cancel
+            </button>
+        </div>
+        <p id="cameraError" style="color:#f87171;font-size:0.85rem;display:none;text-align:center;padding:0 20px;"></p>
+    </div>
+
+    <!-- Image Lightbox -->
+    <div id="imageLightbox" onclick="closeLightbox(event)">
+        <img id="lightboxImg" src="" alt="Zoomed image">
+        <div id="lightboxActions">
+            <a id="lightboxDownload" class="lightbox-btn download" download>
+                <i data-lucide="download"></i> Download
+            </a>
+            <button class="lightbox-btn close-lb" onclick="closeLightboxBtn()">
+                <i data-lucide="x"></i> Close
+            </button>
+        </div>
+    </div>
 </body>
 </html>

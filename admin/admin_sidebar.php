@@ -73,12 +73,12 @@ $nav_items = [
             [
                 'title' => 'My Profile',
                 'icon' => 'user-circle',
-                'url' => $base_path . '/admin/admin_profile.php'
+                'url' => $base_path . 'bench_ojt_journey/admin/admin_profile.php'
             ],
             [
                 'title' => 'All Users',
                 'icon' => 'users',
-                'url' => $base_path . '/admin/all_users.php'
+                'url' => $base_path . 'bench_ojt_journey/admin/all_users.php'
             ],
             [
                 'title' => 'Add New Admin',

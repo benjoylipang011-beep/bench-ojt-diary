@@ -149,7 +149,7 @@ $conn->close();
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
-    
+     <link rel="icon" type="image/icon" href="../../assets/images/58b1de71e2c14cdd7137b1576be80fcb_o.jpg">
     <style>
     body {
         font-family: 'Inter', sans-serif;
@@ -1729,7 +1729,14 @@ $conn->close();
                     user.attendance.forEach(att => {
                         const ds = (att.status === 'absent' && att.notes === '__holiday__') ? 'holiday' : (att.status === 'absent' && att.notes === '__suspended__') ? 'suspended' : att.status;
                         if (att.check_in && att.check_out && ds !== 'absent' && ds !== 'holiday' && ds !== 'suspended') {
-                            const diff = (new Date(att.check_out) - new Date(att.check_in)) / 60000;
+                            // Fix: afternoon-only records store check_in as a midnight sentinel (00:00:00).
+                            // For those, count from lunch_in to check_out instead of from midnight.
+                            const ciDate = new Date(att.check_in.replace(' ', 'T'));
+                            const isAfternoonOnly = ciDate.getHours() === 0 && ciDate.getMinutes() === 0 && ciDate.getSeconds() === 0;
+                            const effectiveIn = (isAfternoonOnly && att.lunch_in)
+                                ? new Date(att.lunch_in.replace(' ', 'T'))
+                                : ciDate;
+                            const diff = (new Date(att.check_out.replace(' ', 'T')) - effectiveIn) / 60000;
                             if (diff > 0) attTotalMinutes += diff;
                         }
                     });
@@ -2066,12 +2073,7 @@ $conn->close();
 
                 html += '</div>'; // end groups container
 
-                // ── Grand total bar ──────────────────────────────────────────────────────
-                const totalDurDisplay = formatDuration(totalDurationMinutes > 0 ? totalDurationMinutes : null);
-                html += '<div style="display:flex;align-items:center;justify-content:space-between;margin-top:0.75rem;padding:0.75rem 1rem;background:linear-gradient(135deg,rgba(29,89,95,0.12),rgba(61,196,110,0.12));border:1px solid rgba(61,196,110,0.3);border-radius:8px;">';
-                html += '<span style="font-size:0.8rem;font-weight:700;color:#1d595f;letter-spacing:0.05em;"><i class="fas fa-clock" style="margin-right:0.4rem;"></i>TOTAL DURATION</span>';
-                html += '<span id="totalDurationValue" style="font-size:1rem;font-weight:800;color:#3dc46e;">' + totalDurDisplay + '</span>';
-                html += '</div>';
+
                 html += '</div>'; // end margin-top wrapper
                 
                 html += '</div>';
@@ -2800,17 +2802,7 @@ $conn->close();
         return diff > 0 ? diff : 0;
     }
 
-    function recalcTotalDuration() {
-        const cells = document.querySelectorAll('#modalUserDetails [data-duration-minutes]');
-        let total = 0;
-        cells.forEach(cell => { total += parseFloat(cell.getAttribute('data-duration-minutes')) || 0; });
-        const el = document.getElementById('totalDurationValue');
-        if (!el) return;
-        if (total <= 0) { el.innerHTML = '<span style="color:#9ca3af;">—</span>'; return; }
-        const h = Math.floor(total / 60);
-        const m = Math.round(total % 60);
-        el.textContent = h === 0 ? m + 'm' : h + 'h ' + (m > 0 ? m + 'm' : '');
-    }
+
 
     function computeDurationDisplay(checkIn, checkOut, status) {
         if (!checkIn || !checkOut || status === 'absent' || status === 'holiday' || status === 'suspended') return '<span style="color:#9ca3af;">—</span>';

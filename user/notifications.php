@@ -107,8 +107,12 @@ ob_start();
         /* ── Page ── */
         .dashboard-container {
             font-family: var(--font) !important;
-            max-width: 860px;
-            margin: 0 auto;
+            max-width: 100%;
+        }
+        /* Reset font on sidebar to match other pages — prevents Plus Jakarta Sans bleed */
+        .sidebar-container,
+        .sidebar-container * {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
         }
 
         /* ── Page Header ── */
@@ -334,7 +338,8 @@ ob_start();
             white-space: nowrap;
         }
 
-        .notification-badge {
+        /* Scoped to page content only — does NOT affect sidebar's .notification-badge */
+        .notifications-page-content .notification-badge {
             display: inline-flex !important;
             align-items: center;
             padding: 2px 9px !important;
@@ -793,7 +798,7 @@ ob_start();
     
     <main class="main-content" id="mainContent">
      
-        <div class="dashboard-container">
+        <div class="dashboard-container notifications-page-content">
             <div class="page-header">
                 <div class="header-content">
                     <h1 class="page-title">Notifications</h1>

@@ -189,16 +189,20 @@ function isNoTimeStatus(string $displayStatus): bool {
             font-size: 1rem;
         }
 
+        /* ── Desktop: remove side/top margins ─────────────────── */
+        .main-content {
+            padding: 0 !important;
+        }
+        .attendance-container {
+            max-width: 100% !important;
+            margin: 0 !important;
+            padding: 24px !important;
+        }
+
         /* ── Mobile Fixes ──────────────────────────────────────── */
         @media (max-width: 768px) {
-            /* Remove wide side margins — override external CSS + main-content padding */
-            .main-content {
-                padding-left: 0 !important;
-                padding-right: 0 !important;
-            }
             .attendance-container {
-                padding: 8px 8px !important;
-                max-width: 100%;
+                padding: 8px !important;
             }
             .attendance-status-card,
             .attendance-history {

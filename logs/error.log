@@ -1470,3 +1470,136 @@ Stack trace:
 #1 {main}
   thrown in C:\xampp\htdocs\bench_ojt_journey\test_users.php on line 9
 [22-Apr-2026 08:52:33 Asia/Manila] Backup creation error: Table 'bench_ojt_journey.task_activity_log' doesn't exist in engine
+[23-Apr-2026 09:05:28 Asia/Manila] PHP Fatal error:  Cannot redeclare function exportReportPDF() (previously declared in C:\xampp\htdocs\bench_ojt_journey\user\reports.php:585) in C:\xampp\htdocs\bench_ojt_journey\user\user_export_functions.php on line 576
+[23-Apr-2026 09:06:26 Asia/Manila] PHP Warning:  require_once(C:\xampp\htdocs\bench_ojt_journey\user\user_export_functions.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\user\reports.php on line 56
+[23-Apr-2026 09:06:26 Asia/Manila] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\bench_ojt_journey\user/user_export_functions.php' (include_path='.;C:\php\pear') in C:\xampp\htdocs\bench_ojt_journey\user\reports.php:56
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\user\reports.php on line 56
+[23-Apr-2026 09:06:27 Asia/Manila] PHP Warning:  require_once(C:\xampp\htdocs\bench_ojt_journey\user\user_export_functions.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\user\reports.php on line 56
+[23-Apr-2026 09:06:27 Asia/Manila] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\bench_ojt_journey\user/user_export_functions.php' (include_path='.;C:\php\pear') in C:\xampp\htdocs\bench_ojt_journey\user\reports.php:56
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\user\reports.php on line 56
+[23-Apr-2026 09:06:27 Asia/Manila] PHP Warning:  require_once(C:\xampp\htdocs\bench_ojt_journey\user\user_export_functions.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\user\reports.php on line 56
+[23-Apr-2026 09:06:27 Asia/Manila] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\bench_ojt_journey\user/user_export_functions.php' (include_path='.;C:\php\pear') in C:\xampp\htdocs\bench_ojt_journey\user\reports.php:56
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\user\reports.php on line 56
+[23-Apr-2026 09:06:27 Asia/Manila] PHP Warning:  require_once(C:\xampp\htdocs\bench_ojt_journey\user\user_export_functions.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\user\reports.php on line 56
+[23-Apr-2026 09:06:27 Asia/Manila] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\bench_ojt_journey\user/user_export_functions.php' (include_path='.;C:\php\pear') in C:\xampp\htdocs\bench_ojt_journey\user\reports.php:56
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\user\reports.php on line 56
+[23-Apr-2026 09:07:24 Asia/Manila] PHP Warning:  require_once(C:\xampp\htdocs\bench_ojt_journey\user/user_export_functions.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\bench_ojt_journey\user\reports.php on line 56
+[23-Apr-2026 09:07:24 Asia/Manila] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\bench_ojt_journey\user/user_export_functions.php' (include_path='.;C:\php\pear') in C:\xampp\htdocs\bench_ojt_journey\user\reports.php:56
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\user\reports.php on line 56
+[23-Apr-2026 09:10:35 Asia/Manila] PHP Fatal error:  Cannot redeclare function exportReportPDF() (previously declared in C:\xampp\htdocs\bench_ojt_journey\user\reports.php:585) in C:\xampp\htdocs\bench_ojt_journey\user\user_export_functions.php on line 576
+[23-Apr-2026 09:10:39 Asia/Manila] PHP Fatal error:  Cannot redeclare function exportReportPDF() (previously declared in C:\xampp\htdocs\bench_ojt_journey\user\reports.php:585) in C:\xampp\htdocs\bench_ojt_journey\user\user_export_functions.php on line 576
+[23-Apr-2026 09:14:53 Asia/Manila] PHP Fatal error:  Uncaught Error: Undefined constant "CURLOPT_CONNECTTIMEOUT" in C:\xampp\htdocs\bench_ojt_journey\vendor\tecnickcom\tcpdf\include\tcpdf_static.php:115
+Stack trace:
+#0 C:\xampp\htdocs\bench_ojt_journey\vendor\tecnickcom\tcpdf\include\tcpdf_static.php(2511): [constant expression]()
+#1 C:\xampp\htdocs\bench_ojt_journey\vendor\tecnickcom\tcpdf\tcpdf.php(2160): TCPDF_STATIC::getPageSizeFromFormat('A4')
+#2 C:\xampp\htdocs\bench_ojt_journey\vendor\tecnickcom\tcpdf\tcpdf.php(1965): TCPDF->setPageFormat('A4', 'P')
+#3 C:\xampp\htdocs\bench_ojt_journey\user\reports.php(597): TCPDF->__construct('P', 'mm', 'A4', true, 'UTF-8', false)
+#4 C:\xampp\htdocs\bench_ojt_journey\user\reports.php(118): exportReportPDF(Array, 'weekly', Array, '2026-01-02', '2026-04-23', 'Weekly OJT Repo...', 57, Object(PDO))
+#5 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\vendor\tecnickcom\tcpdf\include\tcpdf_static.php on line 115
+[23-Apr-2026 09:15:00 Asia/Manila] PHP Fatal error:  Uncaught Error: Undefined constant "CURLOPT_CONNECTTIMEOUT" in C:\xampp\htdocs\bench_ojt_journey\vendor\tecnickcom\tcpdf\include\tcpdf_static.php:115
+Stack trace:
+#0 C:\xampp\htdocs\bench_ojt_journey\vendor\tecnickcom\tcpdf\include\tcpdf_static.php(2511): [constant expression]()
+#1 C:\xampp\htdocs\bench_ojt_journey\vendor\tecnickcom\tcpdf\tcpdf.php(2160): TCPDF_STATIC::getPageSizeFromFormat('A4')
+#2 C:\xampp\htdocs\bench_ojt_journey\vendor\tecnickcom\tcpdf\tcpdf.php(1965): TCPDF->setPageFormat('A4', 'P')
+#3 C:\xampp\htdocs\bench_ojt_journey\user\reports.php(597): TCPDF->__construct('P', 'mm', 'A4', true, 'UTF-8', false)
+#4 C:\xampp\htdocs\bench_ojt_journey\user\reports.php(118): exportReportPDF(Array, 'weekly', Array, '2026-01-02', '2026-04-23', 'Weekly OJT Repo...', 57, Object(PDO))
+#5 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\vendor\tecnickcom\tcpdf\include\tcpdf_static.php on line 115
+[23-Apr-2026 09:15:02 Asia/Manila] PHP Fatal error:  Uncaught Error: Undefined constant "CURLOPT_CONNECTTIMEOUT" in C:\xampp\htdocs\bench_ojt_journey\vendor\tecnickcom\tcpdf\include\tcpdf_static.php:115
+Stack trace:
+#0 C:\xampp\htdocs\bench_ojt_journey\vendor\tecnickcom\tcpdf\include\tcpdf_static.php(2511): [constant expression]()
+#1 C:\xampp\htdocs\bench_ojt_journey\vendor\tecnickcom\tcpdf\tcpdf.php(2160): TCPDF_STATIC::getPageSizeFromFormat('A4')
+#2 C:\xampp\htdocs\bench_ojt_journey\vendor\tecnickcom\tcpdf\tcpdf.php(1965): TCPDF->setPageFormat('A4', 'P')
+#3 C:\xampp\htdocs\bench_ojt_journey\user\reports.php(597): TCPDF->__construct('P', 'mm', 'A4', true, 'UTF-8', false)
+#4 C:\xampp\htdocs\bench_ojt_journey\user\reports.php(118): exportReportPDF(Array, 'weekly', Array, '2026-01-02', '2026-04-23', 'Weekly OJT Repo...', 57, Object(PDO))
+#5 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\vendor\tecnickcom\tcpdf\include\tcpdf_static.php on line 115
+[23-Apr-2026 09:16:14 Asia/Manila] PHP Fatal error:  Uncaught Error: Undefined constant "CURLOPT_CONNECTTIMEOUT" in C:\xampp\htdocs\bench_ojt_journey\vendor\tecnickcom\tcpdf\include\tcpdf_static.php:115
+Stack trace:
+#0 C:\xampp\htdocs\bench_ojt_journey\vendor\tecnickcom\tcpdf\include\tcpdf_static.php(2511): [constant expression]()
+#1 C:\xampp\htdocs\bench_ojt_journey\vendor\tecnickcom\tcpdf\tcpdf.php(2160): TCPDF_STATIC::getPageSizeFromFormat('A4')
+#2 C:\xampp\htdocs\bench_ojt_journey\vendor\tecnickcom\tcpdf\tcpdf.php(1965): TCPDF->setPageFormat('A4', 'P')
+#3 C:\xampp\htdocs\bench_ojt_journey\user\reports.php(597): TCPDF->__construct('P', 'mm', 'A4', true, 'UTF-8', false)
+#4 C:\xampp\htdocs\bench_ojt_journey\user\reports.php(118): exportReportPDF(Array, 'weekly', Array, '2026-01-02', '2026-04-23', 'Weekly OJT Repo...', 57, Object(PDO))
+#5 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\vendor\tecnickcom\tcpdf\include\tcpdf_static.php on line 115
+[23-Apr-2026 09:16:15 Asia/Manila] PHP Fatal error:  Uncaught Error: Undefined constant "CURLOPT_CONNECTTIMEOUT" in C:\xampp\htdocs\bench_ojt_journey\vendor\tecnickcom\tcpdf\include\tcpdf_static.php:115
+Stack trace:
+#0 C:\xampp\htdocs\bench_ojt_journey\vendor\tecnickcom\tcpdf\include\tcpdf_static.php(2511): [constant expression]()
+#1 C:\xampp\htdocs\bench_ojt_journey\vendor\tecnickcom\tcpdf\tcpdf.php(2160): TCPDF_STATIC::getPageSizeFromFormat('A4')
+#2 C:\xampp\htdocs\bench_ojt_journey\vendor\tecnickcom\tcpdf\tcpdf.php(1965): TCPDF->setPageFormat('A4', 'P')
+#3 C:\xampp\htdocs\bench_ojt_journey\user\reports.php(597): TCPDF->__construct('P', 'mm', 'A4', true, 'UTF-8', false)
+#4 C:\xampp\htdocs\bench_ojt_journey\user\reports.php(118): exportReportPDF(Array, 'weekly', Array, '2026-01-02', '2026-04-23', 'Weekly OJT Repo...', 57, Object(PDO))
+#5 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\vendor\tecnickcom\tcpdf\include\tcpdf_static.php on line 115
+[23-Apr-2026 09:17:23 Asia/Manila] PHP Fatal error:  Uncaught Error: Undefined constant "CURLOPT_CONNECTTIMEOUT" in C:\xampp\htdocs\bench_ojt_journey\vendor\tecnickcom\tcpdf\include\tcpdf_static.php:115
+Stack trace:
+#0 C:\xampp\htdocs\bench_ojt_journey\vendor\tecnickcom\tcpdf\include\tcpdf_static.php(2511): [constant expression]()
+#1 C:\xampp\htdocs\bench_ojt_journey\vendor\tecnickcom\tcpdf\tcpdf.php(2160): TCPDF_STATIC::getPageSizeFromFormat('A4')
+#2 C:\xampp\htdocs\bench_ojt_journey\vendor\tecnickcom\tcpdf\tcpdf.php(1965): TCPDF->setPageFormat('A4', 'P')
+#3 C:\xampp\htdocs\bench_ojt_journey\user\reports.php(597): TCPDF->__construct('P', 'mm', 'A4', true, 'UTF-8', false)
+#4 C:\xampp\htdocs\bench_ojt_journey\user\reports.php(118): exportReportPDF(Array, 'weekly', Array, '2026-01-02', '2026-04-23', 'Weekly OJT Repo...', 57, Object(PDO))
+#5 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\vendor\tecnickcom\tcpdf\include\tcpdf_static.php on line 115
+[23-Apr-2026 10:20:16 Asia/Manila] PHP Fatal error:  Uncaught Error: Undefined constant "CURLOPT_CONNECTTIMEOUT" in C:\xampp\htdocs\bench_ojt_journey\vendor\tecnickcom\tcpdf\include\tcpdf_static.php:115
+Stack trace:
+#0 C:\xampp\htdocs\bench_ojt_journey\vendor\tecnickcom\tcpdf\include\tcpdf_static.php(2511): [constant expression]()
+#1 C:\xampp\htdocs\bench_ojt_journey\vendor\tecnickcom\tcpdf\tcpdf.php(2160): TCPDF_STATIC::getPageSizeFromFormat('A4')
+#2 C:\xampp\htdocs\bench_ojt_journey\vendor\tecnickcom\tcpdf\tcpdf.php(1965): TCPDF->setPageFormat('A4', 'P')
+#3 C:\xampp\htdocs\bench_ojt_journey\user\reports.php(597): TCPDF->__construct('P', 'mm', 'A4', true, 'UTF-8', false)
+#4 C:\xampp\htdocs\bench_ojt_journey\user\reports.php(118): exportReportPDF(Array, 'weekly', Array, '2026-01-02', '2026-04-23', 'Weekly OJT Repo...', 57, Object(PDO))
+#5 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\vendor\tecnickcom\tcpdf\include\tcpdf_static.php on line 115
+[23-Apr-2026 10:20:45 Asia/Manila] PHP Fatal error:  Uncaught Error: Undefined constant "CURLOPT_CONNECTTIMEOUT" in C:\xampp\htdocs\bench_ojt_journey\vendor\tecnickcom\tcpdf\include\tcpdf_static.php:115
+Stack trace:
+#0 C:\xampp\htdocs\bench_ojt_journey\vendor\tecnickcom\tcpdf\include\tcpdf_static.php(2511): [constant expression]()
+#1 C:\xampp\htdocs\bench_ojt_journey\vendor\tecnickcom\tcpdf\tcpdf.php(2160): TCPDF_STATIC::getPageSizeFromFormat('A4')
+#2 C:\xampp\htdocs\bench_ojt_journey\vendor\tecnickcom\tcpdf\tcpdf.php(1965): TCPDF->setPageFormat('A4', 'P')
+#3 C:\xampp\htdocs\bench_ojt_journey\user\reports.php(597): TCPDF->__construct('P', 'mm', 'A4', true, 'UTF-8', false)
+#4 C:\xampp\htdocs\bench_ojt_journey\user\reports.php(118): exportReportPDF(Array, 'weekly', Array, '2026-01-02', '2026-04-23', 'Weekly OJT Repo...', 57, Object(PDO))
+#5 {main}
+  thrown in C:\xampp\htdocs\bench_ojt_journey\vendor\tecnickcom\tcpdf\include\tcpdf_static.php on line 115
+[23-Apr-2026 16:27:44 Asia/Manila] === PASSWORD RESET REQUEST STARTED ===
+[23-Apr-2026 16:27:44 Asia/Manila] Request Method: POST
+[23-Apr-2026 16:27:44 Asia/Manila] POST Data: Array
+(
+    [csrf_token] => ffff523c1a268a2f4d6e45bc50981f0a7857b1d8e5e5cb2113fd9df16480805e
+    [email] => lipangbenjoy41@gmail.com
+)
+
+[23-Apr-2026 16:27:44 Asia/Manila] Email after sanitization: lipangbenjoy41@gmail.com
+[23-Apr-2026 16:27:44 Asia/Manila] PDO connection established
+[23-Apr-2026 16:27:44 Asia/Manila] Admin check result: Found
+[23-Apr-2026 16:27:44 Asia/Manila] User found: Array
+(
+    [id] => 3
+    [name] => benjoy d. Lipang
+    [email] => lipangbenjoy41@gmail.com
+)
+
+[23-Apr-2026 16:27:44 Asia/Manila] Generated OTP: 446705
+[23-Apr-2026 16:27:44 Asia/Manila] OTP expires at: 2026-04-23 16:37:44
+[23-Apr-2026 16:27:44 Asia/Manila] Deleted old OTPs: Success
+[23-Apr-2026 16:27:44 Asia/Manila] Inserted new OTP: Success
+[23-Apr-2026 16:27:44 Asia/Manila] Attempting to send email via EmailHandler...
+[23-Apr-2026 16:27:48 Asia/Manila] Email send result: Array
+(
+    [success] => 1
+    [message] => OTP sent successfully to lipangbenjoy41@gmail.com
+)
+
+[23-Apr-2026 16:27:48 Asia/Manila] Log file write: Success
+[23-Apr-2026 16:27:48 Asia/Manila] Activity logged successfully
+[23-Apr-2026 16:27:48 Asia/Manila] Running in DEVELOPMENT MODE
+[23-Apr-2026 16:27:48 Asia/Manila] Gmail IS configured and email sent - redirecting without modal

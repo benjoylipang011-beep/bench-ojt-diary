@@ -6,6 +6,7 @@ require_once __DIR__ . '/../../includes/session.php';
 require_once __DIR__ . '/../../includes/ReportGenerator.php';
 require_once __DIR__ . '/includes/report_functions.php';
 
+
 requireAdmin();
 
 $conn       = getDBConnection();
